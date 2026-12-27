@@ -2,17 +2,18 @@
 // A perspective projection with a hand-composed opening view. The only
 // relationships drawn between markers are those in the directory.
 class Network {
- constructor(c,nodes,links,select){
+ constructor(c,nodes,links,select,connect){
   const ctx=c.getContext('2d',{alpha:false}),el=id=>document.getElementById(id);
   const bounds={ // x, y, depth
+   nime:[630,98,65],exp:[811,444,35],pcah:[658,62,58],eva:[593,46,16],sys:[748,46,85],aims:[521,88,18],dem:[879,74,0],icm:[837,61,49],tove:[672,135,-55],pasq:[779,363,-10],mir:[593,114,-62],gra:[555,20,-46],cesc:[785,22,18],nano:[482,55,105],dav:[914,39,10],jose:[699,25,23],
    on:[232,104,55],tri:[245,320,32],dis:[397,106,-99],lb:[663,480,23],om:[113,214,-86],sim:[82,114,-60],oct:[410,267,-125],sub:[463,554,88],
    ir:[719,150,70],we:[893,184,-110],son:[554,251,170],plus:[606,178,50],ars:[837,377,32],prix:[925,416,-120],ber:[146,394,106],tes:[273,434,132],mu:[754,282,-86],jp:[815,218,-24],ven:[529,469,60],mus:[565,398,-75],dk:[325,222,88],gar:[278,163,-141],cod:[99,496,-45],ga:[760,554,-54],outer:[452,355,70],fold:[191,231,-22],180:[610,522,150],
    vf:[536,558,91],uva:[608,597,-87],ctm:[314,536,0],listen:[380,573,55],ato:[387,424,-96],kr:[336,467,-98],af:[835,522,86],nu:[899,549,-50],fil:[766,94,-30],rhi:[900,302,84],spat:[674,110,5],ref:[228,51,-54],nts:[110,303,96],trip:[36,320,-126],img:[330,40,72],per:[387,68,-86],bul:[431,39,100],ekl:[480,91,-30],
    wata:[290,268,164],nobu:[210,283,-60],dash:[196,367,-134],jeff:[254,384,9],lau:[170,83,-28],poly:[241,200,182],azu:[386,165,33],aud:[148,164,-50],fdw:[334,126,17],dj:[151,259,-141],mell:[190,156,27],call:[117,125,61],dss:[366,261,-64],doz:[366,324,105],vftl:[422,300,-100],batu:[460,216,90],hau:[313,368,86],
    ike:[638,338,113],max:[716,518,85],aut:[701,422,-151],noto:[652,565,-69],cat:[516,362,56],km:[494,413,-56],bill:[425,457,114],em:[383,503,-49],im:[453,503,44],dm:[806,294,109],ky:[837,142,-82],fra:[872,243,37],hek:[929,231,-67],spa:[146,549,-40],car:[394,382,147],mark:[455,137,130],ned:[745,464,-37],char:[60,183,9],nick:[51,68,63],nik:[406,612,1],cris:[523,151,-61],ant:[578,116,37],alan:[726,327,-63],mar:[687,244,120],vin:[807,598,19],ger:[901,340,-52],tad:[598,444,30],hoor:[518,614,-72],paola:[711,53,13],abe:[802,52,140],jin:[947,128,68],jan:[261,580,12],ele:[956,233,87],ava:[686,242,55],emap:[916,330,25],thib:[896,279,85],matt:[663,608,-20],shawn:[390,224,106]
   };
-  const tiers=['dk','mu','son','ars','ir','outer','180','tes','ber','ato','we','fold','ven','ctm','lb','sub','tri','ga','on','oct','gar','dis','nts','jp','plus','om','cod','sim','nu','prix','ike','wata','cat','hau','spat','rhi','ref','fil','vf','mus','img','trip','km','nobu','poly','uva','fdw','dash','fra','jeff','dm','azu','bul','per','ky','dss','cris','listen'];
-  const short={mu:'MUTEK',dk:'Dekmantel',tri:'Triangle Agency',ven:'Biennale di Venezia',we:'WeSA',om:'OMNI',cod:'Codex',dss:'Dekmantel Soundsystem',uva:'UVA',rhi:'Rhizomatiks',nts:'NTS',prix:'Prix Ars',noto:'Alva Noto',outer:'Outer Agency'};
+  const tiers=['dk','mu','son','ars','ir','outer','180','tes','ber','ato','we','fold','ven','ctm','lb','sub','tri','ga','on','oct','gar','dis','nime','nts','jp','plus','om','cod','sim','nu','prix','exp','ike','wata','cat','hau','spat','rhi','ref','fil','vf','mus','img','trip','km','nobu','poly','uva','fdw','dash','fra','jeff','dm','azu','bul','per','ky','dss','cris','listen'];
+  const short={exp:'Expanded',sys:'SysMus',aims:'AIMS',mu:'MUTEK',dk:'Dekmantel',tri:'Triangle Agency',ven:'Biennale di Venezia',we:'WeSA',om:'OMNI',cod:'Codex',dss:'Dekmantel Soundsystem',uva:'UVA',rhi:'Rhizomatiks',nts:'NTS',prix:'Prix Ars',noto:'Alva Noto',outer:'Outer Agency'};
   let seed=37;
   const random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
   const tau=2*Math.PI,normal=()=>Math.sqrt(-2*Math.log(1-random()))*Math.sin(tau*random());
@@ -45,7 +46,7 @@ class Network {
    for(let j=0;j<Math.round(14+strength*74);j++)e.grains.push([random(),normal()*random(),normal()*random(),random()*.8+.35,random()*.38+.08]);
   }
   let W=0,H=0,dpr=1,scale=1,rx=0,ry=0,panX=0,panY=0,showDoc=true,showSug=true;
-  let spin=false,active=true,dirty=true,live=nodes,focus=null,over=null,inspected=false,cache=new Map(),neighbours=new Set(),visualEdges=[],hoverItems=[],filtered=false;
+  let spin=false,active=true,dirty=true,live=nodes,focus=null,over=null,inspected=false,cache=new Map(),neighbours=new Set(),visualEdges=[],hoverItems=[],curves=[],selectedPair=null,filtered=false;
   let prev=0,frame=0;
   const paint=()=>{dirty=true;if(!frame&&active)frame=requestAnimationFrame(draw)};
   const zoom=(s,x=W/2,y=H/2)=>{
@@ -90,7 +91,8 @@ class Network {
    if(!inspected)live.forEach(n=>{if(!cache.has(n))cache.set(n,n.pos)});
    paint();
   }
-  this.set=(group,n,doc,sug,visible)=>{
+  this.set=(group,n,doc,sug,visible,pair)=>{
+   selectedPair=pair;
    active=visible;live=group;showDoc=doc;showSug=sug;
    if(focus!==n){reset();inspected=!!n}
    focus=n;over=null;el('tooltip').hidden=true;
@@ -110,8 +112,9 @@ class Network {
    const yf=clamp(sy,sx*.35,sx*3.2)*scale;
    const cx=W/2+panX-(phone?0:5),cy=H/2+panY;
    const cosY=Math.cos(ry),sinY=Math.sin(ry),cosX=Math.cos(rx),sinX=Math.sin(rx);
-   const light=over||focus;
-   const adjacent=light?new Set([light,...visualEdges.filter(e=>e.a===light||e.b===light).map(e=>e.a===light?e.b:e.a)]):null;
+   const trace=over?.a?over:(!over?selectedPair:null);
+   const light=trace?null:(over||focus);
+   const adjacent=trace?new Set([trace.a,trace.b]):light?new Set([light,...visualEdges.filter(e=>e.a===light||e.b===light).map(e=>e.a===light?e.b:e.a)]):null;
    const hd=inspected&&focus;
    const layer=order.filter(n=>cache.has(n));
    for(let n of layer){
@@ -124,12 +127,14 @@ class Network {
    const visible=e=>cache.has(e.a)&&cache.has(e.b);
    ctx.lineCap='round';ctx.strokeStyle='#c5c5c5';ctx.fillStyle='#fff';
    // Cubic wisps share their endpoints and direction with one real connection.
+   curves=[];
    for(let e of visualEdges){
     if(!visible(e))continue;
-    const a=e.a,b=e.b,x=a.x,y=a.y,dx=b.x-x,dy=b.y-y,dist=Math.hypot(dx,dy),strong=light&&(a===light||b===light);
-    const amp=light?(strong?1.75:.16):1;
+    const a=e.a,b=e.b,x=a.x,y=a.y,dx=b.x-x,dy=b.y-y,dist=Math.hypot(dx,dy),strong=trace?e===trace:light&&(a===light||b===light);
+    const amp=trace?(strong?2.6:.28):light?(strong?1.75:.16):1;
     const bend=e.curve*(hd?.38:1),u=x+dx*.31-dy*bend,v=y+dy*.31+dx*bend,h=x+dx*.7-dy*bend*.86,k=y+dy*.7+dx*bend*.86;
-    ctx.lineWidth=strong?1.12:.68;
+    curves.push({e,x,y,u,v,h,k,endX:b.x,endY:b.y});
+    ctx.lineWidth=trace&&strong?1.95:strong?1.12:.68;
     ctx.globalAlpha=Math.min(.88,(e.suggested?.33:.49)*amp*(strong?1:clamp(285/dist,.45,1)));
     if(e.suggested)ctx.setLineDash([3.5,5.5]);
     ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(u,v,h,k,b.x,b.y);ctx.stroke();
@@ -158,7 +163,7 @@ class Network {
    }
    hoverItems=[];const taken=[];
    for(let n of layer){
-    const pick=n===light,bright=!adjacent||adjacent.has(n),x=n.x,y=n.y;
+    const pick=n===light||!!trace&&adjacent.has(n),bright=!adjacent||adjacent.has(n),x=n.x,y=n.y;
     if(x<-20||y<-20||x>W+20||y>H+20)continue;
     const r=pick?Math.max(5,n.r+1.2):n.r;
     ctx.globalAlpha=bright?1:.36;ctx.fillStyle='#000';dot(x,y,r+1.5);
@@ -167,7 +172,7 @@ class Network {
      ctx.strokeStyle=pick?'#fff':'#aaa';ctx.lineWidth=pick?.95:.55;
      ring(x,y,r+(pick?6:3.3));
     }
-    if(bright){taken.push([x-r-3,y-r-4,r*2+6,r*2+8])}
+    if(bright||over){taken.push([x-r-3,y-r-4,r*2+6,r*2+8])}
     hoverItems.push({n,x,y,r:phone?15:10});
    }
    ctx.globalAlpha=1;
@@ -194,24 +199,42 @@ class Network {
     drawn++;
     const [x,y]=position;boxes.push([x-4,y-3,w+8,h+6]);hoverItems.push({n,x:x-2,y:y-4,w:w+4,h:h+8});
     ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3.6;ctx.strokeStyle='#000e';
-    ctx.globalAlpha=over&&!adjacent.has(n)?.37:1;ctx.strokeText(title,x,y+h*.5);
+    ctx.globalAlpha=(over||trace)&&!adjacent.has(n)?.4:1;ctx.strokeText(title,x,y+h*.5);
     ctx.fillStyle=important||primary||filtered?'#fff':minor?'#bdbdbd':'#e2e2e2';
     ctx.fillText(title,x,y+h*.5);ctx.globalAlpha=1;
    }
   }
   const pointers=new Map();let pressed,lastX,lastY,startX,startY,moved=false,pinch=0,pan=false;
   const pos=e=>{let b=c.getBoundingClientRect();return [e.clientX-b.x,e.clientY-b.y]};
-  const hit=(x,y)=>{
+  // Use distances to sampled cubic segments so a finger can hit a thin line.
+  function lineAt(x,y,wide){
+    let found=null,best=(wide?13:6)**2;
+    for(const c of curves){
+      const {e,x:x0,y:y0,u,v,h,k,endX:x1,endY:y1}=c;
+      if(x<Math.min(x0,u,h,x1)-14||x>Math.max(x0,u,h,x1)+14||y<Math.min(y0,v,k,y1)-14||y>Math.max(y0,v,k,y1)+14)continue;
+      let ax=x0,ay=y0;
+      const resolution=Math.max(12,Math.min(70,Math.ceil(Math.hypot(x1-x0,y1-y0)/14)));
+      for(let i=1;i<=resolution;i++){
+        const t=i/resolution,s=1-t,tx=s*s*s*x0+3*s*s*t*u+3*s*t*t*h+t*t*t*x1,ty=s*s*s*y0+3*s*s*t*v+3*s*t*t*k+t*t*t*y1;
+        const dx=tx-ax,dy=ty-ay,len=dx*dx+dy*dy;
+        const w=len?clamp(((x-ax)*dx+(y-ay)*dy)/len,0,1):0;
+        const dist=(x-ax-w*dx)**2+(y-ay-w*dy)**2;
+        if(dist<best){best=dist;found=e}ax=tx;ay=ty;
+      }
+    }
+    return found;
+  }
+  const hit=(x,y,wide=false)=>{
     let nearest=null,min=1e9;
     for(let it of hoverItems){
      if(it.w){if(x>=it.x&&x<=it.x+it.w&&y>=it.y&&y<=it.y+it.h)return it.n}
      else{let d=Math.hypot(x-it.x,y-it.y);if(d<it.r&&d<min){min=d;nearest=it.n}}
-    }return nearest;
+    }return nearest||lineAt(x,y,wide);
   };
   function hide(){over=null;el('tooltip').hidden=true;paint()}
   c.onpointerdown=e=>{
    if(e.button>1)return;
-   const [x,y]=pos(e);pressed=hit(x,y);pointers.set(e.pointerId,[x,y]);c.setPointerCapture(e.pointerId);
+   const [x,y]=pos(e);pressed=hit(x,y,e.pointerType!=='mouse');pointers.set(e.pointerId,[x,y]);c.setPointerCapture(e.pointerId);
    lastX=startX=x;lastY=startY=y;pan=e.shiftKey||e.button===1;
    moved=pointers.size>1;pinch=0;hide();c.style.cursor='grabbing';
   };
@@ -236,9 +259,9 @@ class Network {
    if(over!==n){over=n;paint()}
    c.style.cursor=n?'pointer':'grab';tip.hidden=!n;
    if(n){
-    tip.replaceChildren(n.name);const info=document.createElement('small');
+    tip.replaceChildren(n.a?n.a.name+' — '+n.b.name:n.name);const info=document.createElement('small');
     const conn=focus?.links.find(e=>e.node===n);
-    info.textContent=conn?conn.label:n.types.join(' / ')+' · '+n.place+' · '+n.degree+' links';tip.append(info);
+    info.textContent=n.a?(n.suggested?'比較候補　':'')+n.label:conn?conn.label:n.types.join(' / ')+' · '+n.place+' · '+n.degree+' links';tip.append(info);
     tip.style.left=clamp(x+14,5,W-tip.offsetWidth-6)+'px';tip.style.top=(y>tip.offsetHeight+18?y-tip.offsetHeight-13:y+16)+'px';
    }
   };
@@ -247,7 +270,7 @@ class Network {
    let [x,y]=pos(e);pointers.delete(e.pointerId);
    if(pointers.size){[lastX,lastY]=[...pointers.values()][0];return}
    c.style.cursor='grab';
-   if(!moved){select(pressed?.id||'')}
+   if(!moved){if(pressed?.a)connect(pressed,focus);else select(pressed?.id||'')}pressed=null;
   };
   c.onpointercancel=e=>{pointers.delete(e.pointerId);hide()};
   c.onpointerleave=hide;

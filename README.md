@@ -2,11 +2,11 @@
 
 An independent, interactive reference for electronic music, live audiovisual work and media art. The network links organisations, people, studios and releases through published credits. Editorial leads are kept separate from documented relationships.
 
-- **Map** — select any point, rotate and zoom, or follow the sources for a connection.
+- **Map** — select any point or line, rotate and zoom, or follow the sources for a connection.
 - **Index** — search, filter by place, category and tags, and sort by name, place or connections.
 - **People** — trace public credits from a person or institution, or find documented paths between two entries. Shared credits do not imply a personal acquaintance.
 - **Funding** — distinguish fees and grants, production partnerships, operating support, submission conditions and independent funding options.
-- **Access** — compare open calls, album and demo policies, mix and radio routes, and booking contacts.
+- **Access** — compare open calls, conference submissions, album and demo policies, mix and radio routes, and booking contacts.
 - **Timeline** — browse 2027 and 2028. Editorial reminders are distinguished from official dates.
 
 Research snapshot on 27 December 2026. Check the linked organisers for current eligibility, deadlines and artist representation. This directory has no affiliation with the listed organisations.
