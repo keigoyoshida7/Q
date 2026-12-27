@@ -17,3 +17,10 @@ The site is static. Open `index.html` in a modern browser. No API keys, build st
 ## Data
 
 `directory.js` contains the source registry, profiles, connections, support, submission routes and calendar. Each assertion is linked to a primary record or credited report. An edge marked `~` is an editorial comparison and is excluded from path finding. Follow individual sources to verify current terms. Dates in the calendar are recorded in local time. `Review` rows are editorial reminders. Application windows with known dates are checked against the browser clock. The entries are a curated snapshot, with no automatic scraping or live roster sync.
+
+## Geography
+
+The default Globe draws a local orthographic projection of the 1:110m Natural Earth country dataset (public domain). Credits are grouped at city / country level. Selected venues include public addresses for Google Maps searches. The Google Maps iframe loads on demand. The alternate Network view shows individual credits. Q.kml is a static export for Google Earth or My Maps. Its coordinates are approximate, including public venues, and are unsuitable for navigation. An artist's activity region does not identify a private address.
+
+- [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
+- [Country polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson)

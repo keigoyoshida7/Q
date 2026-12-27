@@ -10,10 +10,13 @@
 <meta property="og:description" content="An interactive map of sound and media art. Artists, organisations, open calls and recordings across 2027–2028.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64'/%3E%3Ctext x='10' y='49' font-size='55' fill='white' font-family='serif'%3EQ%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=2">
-<script defer src="directory.js?v=2"></script>
-<script defer src="network.js?v=2"></script>
-<script defer src="atlas.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=3">
+<script defer src="directory.js?v=3"></script>
+<script defer src="places.js?v=3"></script>
+<script defer src="earth.js?v=3"></script>
+<script defer src="globe.js?v=3"></script>
+<script defer src="network.js?v=3"></script>
+<script defer src="atlas.js?v=3"></script>
 </head>
 <body>
 <header>
@@ -44,7 +47,10 @@
   </aside>
   <main>
     <section id="map" aria-label="3Dの関係図">
-      <canvas id="sky" tabindex="0" aria-label="関係図。ドラッグで回転、スクロールで拡大。検索とIndexから全件を選択できます。"></canvas>
+      <canvas id="world" tabindex="0" aria-label="地球儀。ドラッグまたは矢印で回転、スクロール・ピンチで拡大。都市と線を押すと詳細を表示します。"></canvas>
+      <canvas hidden id="sky" tabindex="0" aria-label="関係図。ドラッグで回転、スクロールで拡大。検索とIndexから全件を選択できます。"></canvas>
+      <div class="modes" aria-label="地図の表示形式"><button data-mode="globe">Globe</button><button data-mode="network">Network</button></div>
+      <div class="regions"><button data-region="world">World</button><button data-region="europe">Europe</button><button data-region="asia">Asia</button><button data-region="america">N. America</button><button data-region="south">Oceania</button></div>
       <div class="switches">
         <button id="solid" aria-pressed="true" title="出典のある関係"><i></i>Documented</button>
         <button id="dotted" aria-pressed="true" title="編集上の比較候補"><i></i>Suggested</button>
@@ -55,7 +61,7 @@
         <button id="recenter" title="視点を戻す" aria-label="視点を戻す"><svg width="16" height="16" viewBox="0 0 20 20"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/></svg></button>
       </div>
       <div class="tips"><span>Drag <em>回転</em></span><span class="desktop">Scroll <em>拡大</em></span><span class="touch">Pinch <em>拡大</em></span><span>点 <em>詳細</em>　線 <em>接点</em></span></div>
-      <div id="scale">100%</div>
+      <a class="kml" href="Q.kml" download="Q.kml" title="Google Earth・マイマップ用の地図を保存">KML ↓</a><div id="scale">100%</div>
       <div id="tooltip" hidden></div>
       <div class="nothing" id="noMap" hidden></div>
     </section>
@@ -70,7 +76,9 @@
   <h2>Sound &amp; Media Art</h2>
   <p>公演のラインナップ、レコードの参加名義、展示の制作クレジットから、人と場所の関係を読むための地図です。</p>
   <h3>Map &nbsp; / &nbsp; 関係図</h3>
-  <p>白い点を選ぶと、その名前につながる線と出典が表示されます。線を押すと、2つの項目を結ぶ活動と出典を確認できます。実線は記録のある関係、破線は作風や発表方法から選んだ比較候補です。共演や過去の掲載は、現在の契約や推薦を意味しません。</p>
+  <p>Globeは国と都市から探す地球儀です。白い点は都市、白抜きは国の代表点です。数字はその地域に関係する項目数です。線は公開記録の接点や比較候補をまとめたもので、旅程は示しません。複数都市にまたがる項目の線は代表地域から描きます。同じ地域内の関係はピンの一覧やNetworkで読めます。</p>
+  <p>会場は公開住所へのGoogleマップ検索を掲載。個人のピンは活動地域の目安です。Googleマップは選択したときだけ外部から読み込みます。KMLは会場の概略位置と地域の代表点、公開記録による線を収録します。国境は <a class="ext" target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth ↗</a> の縮尺1億1千万分の1の概略です。</p>
+  <p>Networkの白い点を選ぶと、その名前につながる線と出典が表示されます。線を押すと、2つの項目を結ぶ活動と出典を確認できます。実線は記録のある関係、破線は作風や発表方法から選んだ比較候補です。共演や過去の掲載は、現在の契約や推薦を意味しません。</p>
   <p>点の配置は関連する活動を近くに置いた模式図です。大きな点と文字は主な拠点を示します。周囲の細かい粒子は図の質感で、人数や評価を表しません。ドラッグまたは矢印キーで回転、ホイールやピンチで拡大できます。</p>
   <h3>Index &nbsp; / &nbsp; 索引</h3>
   <p>カテゴリは複数選べます。タグのORはいずれか、ANDはすべてに一致する項目を表示。Locationは拠点や活動と関係の深い地域です。Curatorsにはディレクターや企画に関わるエージェントも含め、役割を各項目に記しました。</p>

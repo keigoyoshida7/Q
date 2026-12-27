@@ -32,7 +32,7 @@ items.forEach(n=>{
  n.funds=FUNDS.filter(f=>f[0].split(' ').includes(n.id));
  if(n.funds.some(f=>f[1]==='作家・研究者向け')&&!n.tags.includes('Funding'))n.tags.push('Funding');
  n.tags=unique(n.tags);
- n.search=norm([n.name,n.types.includes('Conference')?'学会 論文 研究':'',...n.funds.flatMap(f=>f.slice(1,6)),n.place,aliases[n.id],...n.loc.map(p=>placeJP[p]),...n.types,...n.tags,n.body,n.note,...n.access.flat(),...n.links.map(e=>e.label),...n.dates.map(d=>d[4])].join(' '));
+ n.search=norm([n.name,...n.loc.flatMap(c=>PLACES[c]?.slice(2,4)||[]),...((VENUES[n.id]||[]).slice(0,2)),n.types.includes('Conference')?'学会 論文 研究':'',...n.funds.flatMap(f=>f.slice(1,6)),n.place,aliases[n.id],...n.loc.map(p=>placeJP[p]),...n.types,...n.tags,n.body,n.note,...n.access.flat(),...n.links.map(e=>e.label),...n.dates.map(d=>d[4])].join(' '));
 });
 const tags=unique(['Open Call','Conference','AV','Funding','Album','Demo','Mix','Booking','Techno','Installation','Sound Art','Radio','Spatial','Research',...items.flatMap(n=>n.tags)]);
 const cities=unique(items.flatMap(n=>n.loc)).sort(az);
@@ -40,6 +40,7 @@ const zero=()=>({cats:[],tags:[],and:false,q:'',city:''});
 let s={...zero(),from:'ky',to:'',fund:'',fsort:'kind',view:'map',id:'',format:'Open Call',year:'All',kind:'All',sort:'name',rsort:'route',go:'',doc:true,sug:true,only:false};
 const layout=$('#layout'),page=$('#page'),panel=$('#details'),rail=$('#filters'),search=$('#search'),hits=$('#hits');
 const chart=new Network($('#sky'),items,edges,choose,openPair);
+const globe=new Globe($('#world'),showArea,showArc,()=>choose(''));
 const pick=(values,selected)=>values.map(v=>'<option '+(v===selected?'selected':'')+'>'+esc(v)+'</option>').join('');
 const tag=(t,sel=false)=>'<button class="tag" data-tag="'+esc(t)+'" aria-pressed="'+sel+'">'+esc(t)+'</button>';
 const ext=(k,label='')=>'<a class="ext" target="_blank" rel="noopener noreferrer" href="'+esc(SOURCES[k][1])+'">'+esc(label||SOURCES[k][0])+'<span>↗</span></a>';
@@ -50,7 +51,8 @@ function read(){
  const [key,qs]=location.hash.slice(1).split('?'),[view,id]=key.split('/'),p=new URLSearchParams(qs);
  const accept=(k,list,def)=>list.includes(p.get(k))?p.get(k):def;
  const multi=(k,pool)=>unique((p.get(k)||'').split(',').filter(v=>pool.includes(v)));
- s={...s,peer:accept('link',Object.keys(idx),''),from:accept('from',Object.keys(idx),'ky'),to:accept('to',Object.keys(idx),''),fund:accept('fund',fundTypes,''),fsort:accept('fsort',['name','entry'],'kind'),view:Object.hasOwn(titles,view)?view:'map',id:Object.hasOwn(idx,id)?id:'',q:p.get('q')||'',tags:multi('tags',tags),cats:multi('category',Object.keys(categories)),and:p.get('match')==='all',city:accept('city',cities,''),
+ const path=(p.get('arc')||'').split('|');
+ s={...s,mode:accept('mode',['globe','network'],'globe'),pin:accept('pin',Object.keys(PLACES),''),arc:path.length===2&&path.every(k=>Object.hasOwn(PLACES,k))?path.sort().join('|'):'',peer:accept('link',Object.keys(idx),''),from:accept('from',Object.keys(idx),'ky'),to:accept('to',Object.keys(idx),''),fund:accept('fund',fundTypes,''),fsort:accept('fsort',['name','entry'],'kind'),view:Object.hasOwn(titles,view)?view:'map',id:Object.hasOwn(idx,id)?id:'',q:p.get('q')||'',tags:multi('tags',tags),cats:multi('category',Object.keys(categories)),and:p.get('match')==='all',city:accept('city',cities,''),
  format:accept('format',formats,formats[0]),year:accept('year',['2027','2028'],'All'),kind:accept('kind',Object.keys(ptype),'All'),sort:accept('sort',['city','links','name','type'],'name'),rsort:accept('order',['name','route','deadline'],'route'),go:p.get('scope')==='active'?'active':'',doc:p.get('doc')!=='0',sug:p.get('sug')!=='0',only:p.get('only')==='1'};
 }
 function address(){
@@ -63,7 +65,7 @@ function address(){
  if(s.id&&s.peer)put('link',s.peer);
  if(s.view==='timeline'){put('year',s.year!=='All'?s.year:'');put('kind',s.kind!=='All'?s.kind:'')}
  if(s.view==='index')put('sort',s.sort!=='name'?s.sort:'');
- if(s.view==='map'){put('doc',s.doc?'':'0');put('sug',s.sug?'':'0');put('only',s.only?'1':'')}
+ if(s.view==='map'){put('mode',s.mode==='network'?'network':'');put('pin',s.pin);put('arc',s.arc);put('doc',s.doc?'':'0');put('sug',s.sug?'':'0');put('only',s.only?'1':'')}
  return '#'+s.view+(s.id?'/'+s.id:'')+(p.size?'?'+p.toString():'');
 }
 function save(replace=false){
@@ -78,17 +80,18 @@ function mobile(open){
  rail.classList.toggle('open',open);$('#mask').hidden=!open;$('#openFilter').setAttribute('aria-expanded',open);if(!open)hits.hidden=true;
 }
 function reset(all=false){
- Object.assign(s,zero(),{id:'',only:false,fund:'',year:'All',kind:'All',go:'',doc:true,sug:true});
- if(all){s.view='map';s.from='ky';s.to='';s.fsort='kind';s.format=formats[0];s.sort='name';s.rsort='route'}
- chart.reset();mobile(false);render();
+ Object.assign(s,zero(),{pin:'',arc:'',id:'',only:false,fund:'',year:'All',kind:'All',go:'',doc:true,sug:true});
+ if(all){s.view='map';s.mode='globe';s.from='ky';s.to='';s.fsort='kind';s.format=formats[0];s.sort='name';s.rsort='route'}
+ chart.reset();globe.reset();mobile(false);render();
 }
 function change(which){
  if(which==='access'&&s.cats.length===1&&s.cats[0]==='Conference')s.format='Conference';
- s.id='';s.view=which;mobile(false);render();
+ s.pin=s.arc='';s.id='';s.view=which;mobile(false);render();
 }
 function choose(id){
  s.peer='';
- if(!id){if(s.id){s.id='';render(false,true)}return}
+ if(!id){if(s.id||s.pin||s.arc){s.id=s.pin=s.arc='';render(false,true)}return}
+ s.pin=s.arc='';
  if(!Object.hasOwn(idx,id))return;
  if(!match(idx[id])&&s.view!=='people')Object.assign(s,zero(),{only:false});
  s.id=id;mobile(false);render(false,true);
@@ -96,8 +99,8 @@ function choose(id){
 }
 function changeFilter(){
  if(s.view==='access'&&s.cats.length===1&&s.cats[0]==='Conference')s.format='Conference';
- s.id='';s.only=false;hits.hidden=true;
- chart.reset();render();
+ s.pin=s.arc='';s.id='';s.only=false;hits.hidden=true;
+ chart.reset();globe.reset();render();
 }
 function drawFilters(nodes){
  const total=items.length;
@@ -274,7 +277,7 @@ function between(a,b){
 function openPair(e,anchor){
  if(!e)return;
  const a=anchor===e.b?e.b:e.a,b=a===e.a?e.b:e.a;
- s.id=a.id;s.peer=b.id;mobile(false);render(false,true);
+ s.pin=s.arc='';s.id=a.id;s.peer=b.id;mobile(false);render(false,true);
  panel.querySelector('h2').focus({preventScroll:true});
 }
 function relationship(a,b,e){
@@ -300,16 +303,68 @@ function relationship(a,b,e){
  (both.length?'<h3>Funding & Support</h3>'+both.map(f=>fundCard(f,true)).join(''):'')+
  '<h3>Profiles</h3>'+context(a)+context(b);
 }
+const locations=n=>n.loc.filter(k=>Object.hasOwn(PLACES,k));
+const placeLabel=k=>{const p=PLACES[k];return p[4]?p[2]+'　/　'+p[3]:k+'　/　'+p[2]+' · '+p[3]};
+const placeQuery=k=>{const p=PLACES[k];return p[4]?p[2]:k+', '+p[2]};
+function showArea(m){
+ if(m.nodes.length===1){choose(m.nodes[0].id);return}
+ s.id='';s.peer='';s.pin=m.key;s.arc='';mobile(false);render();
+}
+function showArc(g){
+ if(g.links.length===1){openPair(g.links[0]);return}
+ s.id='';s.peer='';s.pin='';s.arc=g.key;mobile(false);render();
+}
+function mapsLink(place,label='Google Maps'){
+ return '<a class="gm" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(place)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+}
+function mapPreview(place,level){
+ return '<details class="preview" data-address="'+esc(place)+'" data-level="'+level+'"><summary>Google マップで位置を表示</summary><div class="iframe"></div></details>';
+}
+document.addEventListener('toggle',e=>{
+ const a=e.target;
+ if(!a.matches?.('details.preview')||!a.open||a.querySelector('iframe'))return;
+ const f=document.createElement('iframe');f.title='Google Maps · '+a.dataset.address;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;
+ f.src='https://maps.google.com/maps?q='+encodeURIComponent(a.dataset.address)+'&z='+a.dataset.level+'&output=embed';
+ a.querySelector('.iframe').append(f);
+},true);
+function geography(n){
+ const keys=locations(n),v=VENUES[n.id];
+ if(!keys.length)return '<div class="micro">Online　/　固定の所在地なし</div>';
+ const k=keys[0],p=PLACES[k];
+ const text=v?v[1]:placeQuery(k),scope=v?'Venue':p[4]?'Country':'City';
+ const detail=v?'<div class="vaddr">'+esc(v[0])+'<small>'+esc(v[1])+'</small></div>':'';
+ return '<section class="geoInfo"><div class="meta">'+scope+'　/　'+esc(p[3])+(v?'':' · 活動地域の目安')+'</div>'+detail+
+ '<div class="placelinks">'+mapsLink(text)+(v?ext(v[4],'会場情報'):'')+
+ keys.map(key=>'<button data-pin="'+esc(key)+'">'+esc(key)+' 一覧 →</button>').join('')+'</div>'+mapPreview(text,v?16:p[4]?5:11)+'</section>';
+}
+function areaPanel(nodes){
+ const pin=s.pin,route=s.arc;
+ const [a,b]=route.split('|');
+ const head='<div class="topLine"><button data-homeworld>← World</button><button class="share">Copy link</button><button class="close" aria-label="詳細を閉じる">×</button></div>';
+ const geoEdge=e=>[e.a,e.b].map(n=>locations(n)[0]).sort().join('|');
+ const links=edges.filter(e=>nodes.includes(e.a)&&nodes.includes(e.b)&&(e.suggested?s.sug:s.doc)&&(route?geoEdge(e)===route:[e.a,e.b].some(n=>n.loc.includes(pin))));
+ const wire=e=>'<button class="areaRow" data-rel="'+e.a.id+' '+e.b.id+'">'+esc(e.a.name)+' — '+esc(e.b.name)+'<small>'+(e.suggested?'比較候補　':'')+esc(e.label)+' →</small></button>';
+ if(route)return head+'<div class="micro relkind">Connections　/　'+links.length+'</div><h2 class="pairTitle" tabindex="-1">'+esc(a)+'<i></i>'+esc(b)+'</h2><div class="pills">'+[a,b].map(k=>'<button data-pin="'+esc(k)+'">'+esc(k)+'</button>').join('')+'</div><p class="tiny">この2地点の活動を結ぶ記録です。線は移動経路を示すものではありません。</p>'+links.map(wire).join('');
+ const p=PLACES[pin],members=nodes.filter(n=>n.loc.includes(pin)).sort((a,b)=>Number(!!VENUES[b.id])-Number(!!VENUES[a.id])||az(a.name,b.name));
+ const entry=n=>{
+  const v=VENUES[n.id];
+  return '<div class="pinEntry"><button class="areaRow" data-id="'+n.id+'">'+esc(n.name)+'<small>'+esc(v?v[0]+' · '+v[1]:n.types.join(' / ')+' · 活動地域')+'</small></button>'+(v?mapsLink(v[1],'地図'):'')+'</div>';
+ };
+ return head+'<h2 tabindex="-1">'+esc(pin)+'</h2><div class="meta">'+esc(p[2])+' · '+esc(p[3])+'　/　'+members.length+' entries</div><div class="placelinks">'+mapsLink(placeQuery(pin))+'<button data-citylist="'+esc(pin)+'">Index →</button></div>'+mapPreview(placeQuery(pin),p[4]?5:11)+
+ '<h3>Places & People　/　'+members.length+'</h3>'+members.map(entry).join('')+
+ (links.length?'<h3>Connections　/　'+links.length+'</h3>'+links.map(wire).join(''):'');
+}
+
 function detail(n){
  const nb=(sugg)=>n.links.filter(e=>e.suggested===sugg).sort((a,b)=>Number(b.node.primary)-Number(a.node.primary)||az(a.node.name,b.node.name)).map(e=>
   '<div class="nrow '+(sugg?'sugg':'')+'"><div class="nbName">'+link(e.node)+'<button data-rel="'+n.id+' '+e.node.id+'"><small>'+esc(e.label)+'　→</small></button></div>'+
   (sugg?'':'<a target="_blank" rel="noopener noreferrer" href="'+esc(SOURCES[e.ref][1])+'" title="'+esc(SOURCES[e.ref][0])+'" aria-label="'+esc(e.node.name)+' の出典を開く">↗</a>')+'</div>').join('');
  const doc=nb(false),sug=nb(true);
  const sources=n.refs.map(k=>ext(k)).join('');
- return '<div class="topLine"><button id="focusNode">'+(s.view==='map'?'Focus ◎':'View on map →')+'</button><button class="share">Copy link</button><button class="close" aria-label="詳細を閉じる">×</button></div>'+
+ return '<div class="topLine"><button id="focusNode">'+(s.view==='map'?(s.mode==='globe'?'Network ◎':'Globe ◎'):'View on map →')+'</button><button class="share">Copy link</button><button class="close" aria-label="詳細を閉じる">×</button></div>'+
  '<h2 tabindex="-1">'+esc(n.name)+'</h2><div class="meta">'+n.types.join(' + ')+'　/　'+esc(n.place)+'</div>'+
  '<div class="taglist">'+n.tags.map(t=>tag(t,s.tags.includes(t))).join('')+'</div>'+
- '<p>'+esc(n.body)+'</p><div class="dlinks">'+sources+'</div>'+
+ '<p>'+esc(n.body)+'</p><div class="dlinks">'+sources+'</div>'+geography(n)+
  '<h3>Connections &nbsp; '+n.degree+'<button data-pivot="'+n.id+'">People　ここからたどる →</button></h3>'+doc+
  '<h3>Access '+(n.access.length?'<button data-goto="access">窓口一覧 →</button>':'')+'</h3><p>'+esc(n.note)+'</p>'+
  n.access.map(r=>act(r,true)).join('')+
@@ -319,14 +374,17 @@ function detail(n){
 }
 function render(replace=false,preserve=false,silent=false){
  const nodes=filtered(),n=idx[s.id],isMap=s.view==='map';
+ if(n||!isMap||s.mode==='network'){s.pin=s.arc=''}
+ const area=isMap&&!!(s.pin||s.arc);
  const chosen=n&&s.peer?between(n,idx[s.peer]):null;
  if(!chosen)s.peer='';
  if(!silent)save(replace);
  const old=preserve?page.scrollTop:0,railscroll=$('#filterStack').scrollTop,tagscroll=$('#tags').scrollTop;
  for(const a of $$('nav a')){a.removeAttribute('aria-current');if(a.dataset.view===s.view)a.setAttribute('aria-current','page')}
  drawFilters(nodes);$('#filterStack').scrollTop=railscroll;$('#tags').scrollTop=tagscroll;
- panel.hidden=!n;document.body.classList.toggle('inspecting',!!n);
+ panel.hidden=!n&&!area;document.body.classList.toggle('inspecting',!!n||area);
  if(n){panel.innerHTML=chosen?relationship(n,idx[s.peer],chosen):detail(n);panel.scrollTop=0}
+ else if(area){panel.innerHTML=areaPanel(nodes);panel.scrollTop=0}
  else panel.replaceChildren();
  page.hidden=isMap;$('#map').hidden=!isMap;
  if(flowObserver)flowObserver.disconnect();
@@ -339,7 +397,12 @@ function render(replace=false,preserve=false,silent=false){
  }else page.replaceChildren();
  $('#noMap').hidden=nodes.length!==0;
  if(!nodes.length)$('#noMap').innerHTML=empty;
- chart.set(nodes,n,s.doc,s.sug,isMap,chosen);
+ const earth=s.mode==='globe';
+ $('#world').hidden=!earth;$('#sky').hidden=earth;
+ document.body.classList.toggle('earth',earth);
+ for(const button of $$('[data-mode]'))button.setAttribute('aria-pressed',button.dataset.mode===s.mode);
+ chart.set(nodes,n,s.doc,s.sug,isMap&&!earth,chosen);
+ globe.set(nodes,edges,n,chosen,s.pin,s.arc,s.doc,s.sug,isMap&&earth,s.city);
  const all=edges.filter(e=>nodes.includes(e.a)&&nodes.includes(e.b)),solid=all.filter(e=>!e.suggested).length;
  $('#stats').innerHTML='<b>'+nodes.length+'</b>'+(nodes.length!==items.length?'<em>/</em>'+items.length:'')+' entries';
  $('#status').textContent=(s.doc||!isMap?solid:0)+' documented　 /　 '+(s.sug||!isMap?all.length-solid:0)+' suggested';
@@ -349,9 +412,14 @@ document.addEventListener('click',async ev=>{
  const d=el.dataset;
  if(el.id==='home'){ev.preventDefault();reset(true)}
  else if(d.view){ev.preventDefault();change(d.view)}
+ else if(d.mode){s.mode=d.mode;s.pin=s.arc='';render()}
+ else if(d.region){s.id=s.pin=s.arc='';render();globe.region(d.region)}
+ else if(d.homeworld!==undefined){s.id=s.pin=s.arc='';globe.reset();render()}
+ else if(d.citylist){Object.assign(s,zero(),{view:'index',id:'',city:d.citylist,only:false});render()}
+ else if(d.pin){Object.assign(s,zero(),{view:'map',mode:'globe',id:'',pin:d.pin,arc:'',only:false});render()}
  else if(d.rel||d.maplink){
    const [a,b]=(d.rel||d.maplink).split(' ').map(i=>idx[i]);
-   if(d.maplink){Object.assign(s,zero(),{view:'map',only:false,doc:true,sug:true})}
+   if(d.maplink){Object.assign(s,zero(),{view:'map',mode:'network',only:false,doc:true,sug:true})}
    openPair(between(a,b),a);
  }
  else if(d.id){choose(d.id)}
@@ -369,7 +437,7 @@ document.addEventListener('click',async ev=>{
  else if(el.id==='about')$('#guide').showModal();
  else if(el.classList.contains('close')){if(el.closest('dialog'))$('#guide').close();else choose('')}
  else if(el.id==='focusNode'){
-   if(!match(idx[s.id]))Object.assign(s,zero(),{only:false});s.view='map';render();chart.focus();
+   if(!match(idx[s.id]))Object.assign(s,zero(),{only:false});s.mode=s.view==='map'&&s.mode==='globe'?'network':'globe';s.view='map';render();if(s.mode==='network')chart.focus();
  }else if(d.pivot||d.pair){
    const [from,to='']=(d.pair||d.pivot).split(' ');
    Object.assign(s,zero(),{view:'people',from,to,id:'',only:false});mobile(false);render();
@@ -396,7 +464,7 @@ document.addEventListener('change',e=>{
  if(!k)return;
  s[k]=e.target.value;if(k==='from'&&s.from===s.to)s.to='';s.id='';if(k==='city')changeFilter();else render();
 });
-search.addEventListener('input',()=>{s.q=search.value;s.id='';chart.reset();render(true);showHits()});
+search.addEventListener('input',()=>{s.q=search.value;s.pin=s.arc='';s.id='';chart.reset();globe.reset();render(true);showHits()});
 search.addEventListener('focus',showHits);
 search.addEventListener('keydown',e=>{
  if(e.isComposing)return;
@@ -409,7 +477,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
   if(!hits.hidden){hits.hidden=true;search.blur()}
   else if(rail.classList.contains('open'))mobile(false);
-  else if(s.id)choose('');
+  else if(s.id||s.pin||s.arc)choose('');
   else if(filtersOn())reset();
  }
  if(e.key==='/'&&document.activeElement!==search&&!e.metaKey&&!e.ctrlKey){

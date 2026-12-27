@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Q — Sound and Media Art</name>
+<Style id="pin"><IconStyle><color>ffffffff</color><scale>0.85</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-circle.png</href></Icon></IconStyle></Style><Style id="trace"><LineStyle><color>b0777777</color><width>1.4</width></LineStyle></Style>
+<Placemark><name>Simple</name><description>The Bullingdon · 公演会場 · 162 Cowley Road, Oxford OX4 1UE, UK
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/sim</description><styleUrl>#pin</styleUrl><Point><coordinates>-1.235,51.747,0</coordinates></Point></Placemark>
+<Placemark><name>IRCAM Forum</name><description>IRCAM · 研究所 · 1 place Igor-Stravinsky, 75004 Paris, France
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/ir</description><styleUrl>#pin</styleUrl><Point><coordinates>2.3516,48.8593,0</coordinates></Point></Placemark>
+<Placemark><name>WeSA Festival</name><description>THILA Ground · 2026年の会場 · 2 Tojeong-ro 9-gil, Mapo-gu, Seoul, South Korea
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/we</description><styleUrl>#pin</styleUrl><Point><coordinates>126.922,37.5458,0</coordinates></Point></Placemark>
+<Placemark><name>Sónar</name><description>Fira Gran Via · 2027 By Night · Fira Barcelona Gran Via, L’Hospitalet de Llobregat, Spain
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/son</description><styleUrl>#pin</styleUrl><Point><coordinates>2.128,41.355,0</coordinates></Point></Placemark>
+<Placemark><name>Ars Electronica</name><description>Ars Electronica Center · 常設拠点 · Ars-Electronica-Straße 1, 4040 Linz, Austria
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/ars</description><styleUrl>#pin</styleUrl><Point><coordinates>14.2843,48.3094,0</coordinates></Point></Placemark>
+<Placemark><name>Berghain</name><description>Berghain · Am Wriezener Bahnhof, 10243 Berlin, Germany
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/ber</description><styleUrl>#pin</styleUrl><Point><coordinates>13.44255,52.51114,0</coordinates></Point></Placemark>
+<Placemark><name>Tresor</name><description>Tresor · Köpenicker Straße 70, 10179 Berlin, Germany
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/tes</description><styleUrl>#pin</styleUrl><Point><coordinates>13.4194,52.5105,0</coordinates></Point></Placemark>
+<Placemark><name>MUTEK.JP</name><description>MoN Takanawa · 2026年の会場 · 東京都港区三田3-16-1 MoN Takanawa
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/jp</description><styleUrl>#pin</styleUrl><Point><coordinates>139.7418,35.6426,0</coordinates></Point></Placemark>
+<Placemark><name>La Biennale di Venezia</name><description>Giardini della Biennale · 主要会場の一つ · Giardini della Biennale, Venezia, Italia
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/ven</description><styleUrl>#pin</styleUrl><Point><coordinates>12.3572,45.4293,0</coordinates></Point></Placemark>
+<Placemark><name>Garage Noord</name><description>Garage Noord · Gedempt Hamerkanaal 40, 1021 KM Amsterdam, Netherlands
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/gar</description><styleUrl>#pin</styleUrl><Point><coordinates>4.9224,52.3851,0</coordinates></Point></Placemark>
+<Placemark><name>La Gaîté Lyrique</name><description>La Gaîté Lyrique · 3 bis rue Papin, 75003 Paris, France
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/ga</description><styleUrl>#pin</styleUrl><Point><coordinates>2.3535,48.8664,0</coordinates></Point></Placemark>
+<Placemark><name>FOLD</name><description>FOLD · Gillian House, Stephenson St, London E16 4SA, UK
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/fold</description><styleUrl>#pin</styleUrl><Point><coordinates>0.0064,51.5208,0</coordinates></Point></Placemark>
+<Placemark><name>180 Studios</name><description>180 Studios · 180 Strand, London WC2R 1EA, UK
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/180</description><styleUrl>#pin</styleUrl><Point><coordinates>-0.1135,51.5127,0</coordinates></Point></Placemark>
+<Placemark><name>Berlin Atonal</name><description>Kraftwerk Berlin · 開催会場 · Kraftwerk Berlin, Köpenicker Straße 70, Berlin
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/ato</description><styleUrl>#pin</styleUrl><Point><coordinates>13.4198,52.5107,0</coordinates></Point></Placemark>
+<Placemark><name>Kraftwerk Berlin</name><description>Kraftwerk Berlin · Köpenicker Straße 59–73, 10179 Berlin, Germany
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/kr</description><styleUrl>#pin</styleUrl><Point><coordinates>13.4198,52.5107,0</coordinates></Point></Placemark>
+<Placemark><name>Arty Farty</name><description>Hôtel71 · 活動拠点 · 71 quai Perrache, Lyon, France
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/af</description><styleUrl>#pin</styleUrl><Point><coordinates>4.8155,45.7357,0</coordinates></Point></Placemark>
+<Placemark><name>FIL</name><description>FIL · 東京都渋谷区恵比寿西1-33-18 コート代官山 B1
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/fil</description><styleUrl>#pin</styleUrl><Point><coordinates>139.7046,35.6473,0</coordinates></Point></Placemark>
+<Placemark><name>Avatar</name><description>Avatar · Méduse · 541 rue Saint-Vallier Est, Québec, QC, Canada
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/ava</description><styleUrl>#pin</styleUrl><Point><coordinates>-71.22,46.8127,0</coordinates></Point></Placemark>
+<Placemark><name>NIME</name><description>Campus du Parc · Nanterre · 29 Allée le Corbusier, 92000 Nanterre, France
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/nime</description><styleUrl>#pin</styleUrl><Point><coordinates>2.223,48.895,0</coordinates></Point></Placemark>
+<Placemark><name>Expanded Conference</name><description>WKOÖ · 2027年の学会会場 · Hessenplatz 3, 4020 Linz, Austria
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/exp</description><styleUrl>#pin</styleUrl><Point><coordinates>14.294,48.299,0</coordinates></Point></Placemark>
+<Placemark><name>PCAH</name><description>CICSU · Jussieu · 4 place Jussieu, 75005 Paris, France
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/pcah</description><styleUrl>#pin</styleUrl><Point><coordinates>2.356,48.8465,0</coordinates></Point></Placemark>
+<Placemark><name>EVA London</name><description>BCS · Moorgate · 25 Copthall Avenue, London EC2R 7BP, UK
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/eva</description><styleUrl>#pin</styleUrl><Point><coordinates>-0.0882,51.5168,0</coordinates></Point></Placemark>
+<Placemark><name>SysMus27</name><description>University of Helsinki · Minerva · Minerva, Siltavuorenpenger 5, Helsinki, Finland
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/sys</description><styleUrl>#pin</styleUrl><Point><coordinates>24.9552,60.175,0</coordinates></Point></Placemark>
+<Placemark><name>AIMS 2027</name><description>University of Oslo · 音楽学科 · Sem Sælands vei 2, Oslo, Norway
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/aims</description><styleUrl>#pin</styleUrl><Point><coordinates>10.72,59.94,0</coordinates></Point></Placemark>
+<Placemark><name>DementiaLab</name><description>MPI for Human Cognitive and Brain Sciences · Stephanstraße 1A, Leipzig, Germany
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/dem</description><styleUrl>#pin</styleUrl><Point><coordinates>12.388,51.333,0</coordinates></Point></Placemark>
+<Placemark><name>Issigeac · France (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+On Board Music
+https://keigoyoshida7.github.io/Q/#index?city=Issigeac</description><styleUrl>#pin</styleUrl><Point><coordinates>0.605,44.729,0</coordinates></Point></Placemark>
+<Placemark><name>Rotterdam · Netherlands (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+On Board Music / Laura BCR
+https://keigoyoshida7.github.io/Q/#index?city=Rotterdam</description><styleUrl>#pin</styleUrl><Point><coordinates>4.477,51.924,0</coordinates></Point></Placemark>
+<Placemark><name>Berlin · Germany (18)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Triangle Agency / disconnect / LittleBig / sub / Outer Agency / CTM Festival / In Listening / Refuge Worldwide / Dasha Rush / Laura BCR / Polygonia / KMRU / Billy Bultheel / Carin Abdulá / Mark Rhein / Ned Beckett / Niklas Bildstein Zaar / Jan Rohlf
+https://keigoyoshida7.github.io/Q/#index?city=Berlin</description><styleUrl>#pin</styleUrl><Point><coordinates>13.405,52.52,0</coordinates></Point></Placemark>
+<Placemark><name>London · United Kingdom (9)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+OMNI Artists / The Vinyl Factory / United Visual Artists / NTS Radio / Forest Drive West / Call Super / Charles Green / Matt Clark / Graham Diprose
+https://keigoyoshida7.github.io/Q/#index?city=London</description><styleUrl>#pin</styleUrl><Point><coordinates>-0.1276,51.5074,0</coordinates></Point></Placemark>
+<Placemark><name>Amsterdam · Netherlands (4)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Octopus Agents / Dekmantel / Wata Igarashi / Dekmantel Soundsystem
+https://keigoyoshida7.github.io/Q/#index?city=Amsterdam</description><styleUrl>#pin</styleUrl><Point><coordinates>4.904,52.368,0</coordinates></Point></Placemark>
+<Placemark><name>Barcelona · Spain (6)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Sónar+D / Codex Recordings / Spartaque / Cris Checa / Antònia Folguera / Shawn Reynaldo
+https://keigoyoshida7.github.io/Q/#index?city=Barcelona</description><styleUrl>#pin</styleUrl><Point><coordinates>2.168,41.389,0</coordinates></Point></Placemark>
+<Placemark><name>Linz · Austria (4)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Prix Ars Electronica / Gerfried Stocker / European Media Art Platform / Philippe Pasquier
+https://keigoyoshida7.github.io/Q/#index?city=Linz</description><styleUrl>#pin</styleUrl><Point><coordinates>14.2858,48.3069,0</coordinates></Point></Placemark>
+<Placemark><name>Montréal · Canada (6)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+MUTEK Montréal / France Jobin / Alain Mongeau / Marie-Laure Saidani / ELEKTRA Montréal / Alain Thibault
+https://keigoyoshida7.github.io/Q/#index?city=Montr%C3%A9al</description><styleUrl>#pin</styleUrl><Point><coordinates>-73.5673,45.5017,0</coordinates></Point></Placemark>
+<Placemark><name>Venice · Italy (4)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Biennale Musica / Caterina Barbieri / Michele Tadini / Hoor Al Qasimi
+https://keigoyoshida7.github.io/Q/#index?city=Venice</description><styleUrl>#pin</styleUrl><Point><coordinates>12.3155,45.4408,0</coordinates></Point></Placemark>
+<Placemark><name>Lyon · France (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Nuits sonores / Vincent Carry
+https://keigoyoshida7.github.io/Q/#index?city=Lyon</description><styleUrl>#pin</styleUrl><Point><coordinates>4.8357,45.764,0</coordinates></Point></Placemark>
+<Placemark><name>Tokyo · Japan (4)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Rhizomatiks / Daito Manabe / Keigo Yoshida / Kazunao Abe
+https://keigoyoshida7.github.io/Q/#index?city=Tokyo</description><styleUrl>#pin</styleUrl><Point><coordinates>139.7671,35.6812,0</coordinates></Point></Placemark>
+<Placemark><name>Paris · France (6)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Spat / Vincent Carry / Paola Palumbo / Tove Grimstad Bang / Mirna Zordan / Joseph Haldane
+https://keigoyoshida7.github.io/Q/#index?city=Paris</description><styleUrl>#pin</styleUrl><Point><coordinates>2.3522,48.8566,0</coordinates></Point></Placemark>
+<Placemark><name>Toronto · Canada (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Imaginary North
+https://keigoyoshida7.github.io/Q/#index?city=Toronto</description><styleUrl>#pin</styleUrl><Point><coordinates>-79.383,43.653,0</coordinates></Point></Placemark>
+<Placemark><name>Hobart · Australia (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Perceptual Tapes
+https://keigoyoshida7.github.io/Q/#index?city=Hobart</description><styleUrl>#pin</styleUrl><Point><coordinates>147.327,-42.882,0</coordinates></Point></Placemark>
+<Placemark><name>Sheffield · United Kingdom (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Audiobulb
+https://keigoyoshida7.github.io/Q/#index?city=Sheffield</description><styleUrl>#pin</styleUrl><Point><coordinates>-1.47,53.381,0</coordinates></Point></Placemark>
+<Placemark><name>Rome · Italy (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Eklero
+https://keigoyoshida7.github.io/Q/#index?city=Rome</description><styleUrl>#pin</styleUrl><Point><coordinates>12.4964,41.9028,0</coordinates></Point></Placemark>
+<Placemark><name>Chiba · Japan (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+DJ Nobu
+https://keigoyoshida7.github.io/Q/#index?city=Chiba</description><styleUrl>#pin</styleUrl><Point><coordinates>140.106,35.607,0</coordinates></Point></Placemark>
+<Placemark><name>Detroit · United States (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Jeff Mills
+https://keigoyoshida7.github.io/Q/#index?city=Detroit</description><styleUrl>#pin</styleUrl><Point><coordinates>-83.046,42.33,0</coordinates></Point></Placemark>
+<Placemark><name>Tunisia (1)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Azu Tiwaline
+https://keigoyoshida7.github.io/Q/#index?city=Tunisia</description><styleUrl>#pin</styleUrl><Point><coordinates>9.55,34.1,0</coordinates></Point></Placemark>
+<Placemark><name>France (2)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Azu Tiwaline / Ryoji Ikeda
+https://keigoyoshida7.github.io/Q/#index?city=France</description><styleUrl>#pin</styleUrl><Point><coordinates>2.21,46.6,0</coordinates></Point></Placemark>
+<Placemark><name>Switzerland (1)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Audrey Danza
+https://keigoyoshida7.github.io/Q/#index?city=Switzerland</description><styleUrl>#pin</styleUrl><Point><coordinates>8.23,46.82,0</coordinates></Point></Placemark>
+<Placemark><name>United Kingdom (4)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Djrum / Batu / Max Cooper / Autechre
+https://keigoyoshida7.github.io/Q/#index?city=UK</description><styleUrl>#pin</styleUrl><Point><coordinates>-2.9,54.7,0</coordinates></Point></Placemark>
+<Placemark><name>Hamburg · Germany (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+DJ MELL G / Helena Hauff
+https://keigoyoshida7.github.io/Q/#index?city=Hamburg</description><styleUrl>#pin</styleUrl><Point><coordinates>9.994,53.55,0</coordinates></Point></Placemark>
+<Placemark><name>Italy (3)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Donato Dozzy / Voices From The Lake / Caterina Barbieri
+https://keigoyoshida7.github.io/Q/#index?city=Italy</description><styleUrl>#pin</styleUrl><Point><coordinates>12.53,42.78,0</coordinates></Point></Placemark>
+<Placemark><name>Japan (1)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Ryoji Ikeda
+https://keigoyoshida7.github.io/Q/#index?city=Japan</description><styleUrl>#pin</styleUrl><Point><coordinates>138.25,36.2,0</coordinates></Point></Placemark>
+<Placemark><name>Germany (2)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Carsten Nicolai / Anne Imhof
+https://keigoyoshida7.github.io/Q/#index?city=Germany</description><styleUrl>#pin</styleUrl><Point><coordinates>10.45,51.16,0</coordinates></Point></Placemark>
+<Placemark><name>Brussels · Belgium (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Billy Bultheel
+https://keigoyoshida7.github.io/Q/#index?city=Brussels</description><styleUrl>#pin</styleUrl><Point><coordinates>4.352,50.85,0</coordinates></Point></Placemark>
+<Placemark><name>Shanghai · China (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+33EMYBW
+https://keigoyoshida7.github.io/Q/#index?city=Shanghai</description><styleUrl>#pin</styleUrl><Point><coordinates>121.474,31.23,0</coordinates></Point></Placemark>
+<Placemark><name>Canada (1)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Markus Heckmann
+https://keigoyoshida7.github.io/Q/#index?city=Canada</description><styleUrl>#pin</styleUrl><Point><coordinates>-106.35,56.13,0</coordinates></Point></Placemark>
+<Placemark><name>Oxford · United Kingdom (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Nick Gladwin
+https://keigoyoshida7.github.io/Q/#index?city=Oxford</description><styleUrl>#pin</styleUrl><Point><coordinates>-1.258,51.752,0</coordinates></Point></Placemark>
+<Placemark><name>Sharjah · United Arab Emirates (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Hoor Al Qasimi
+https://keigoyoshida7.github.io/Q/#index?city=Sharjah</description><styleUrl>#pin</styleUrl><Point><coordinates>55.42,25.346,0</coordinates></Point></Placemark>
+<Placemark><name>Seoul · South Korea (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Jin Won Lee / ELEKTRA Montréal
+https://keigoyoshida7.github.io/Q/#index?city=Seoul</description><styleUrl>#pin</styleUrl><Point><coordinates>126.978,37.5665,0</coordinates></Point></Placemark>
+<Placemark><name>Helsinki · Finland (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+ICMPC–ESCOM / Cesc Bayle
+https://keigoyoshida7.github.io/Q/#index?city=Helsinki</description><styleUrl>#pin</styleUrl><Point><coordinates>24.94,60.17,0</coordinates></Point></Placemark>
+<Placemark><name>Vancouver · Canada (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Philippe Pasquier
+https://keigoyoshida7.github.io/Q/#index?city=Vancouver</description><styleUrl>#pin</styleUrl><Point><coordinates>-123.12,49.283,0</coordinates></Point></Placemark>
+<Placemark><name>Oslo · Norway (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Nanette Nielsen
+https://keigoyoshida7.github.io/Q/#index?city=Oslo</description><styleUrl>#pin</styleUrl><Point><coordinates>10.752,59.914,0</coordinates></Point></Placemark>
+<Placemark><name>Leipzig · Germany (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+David Unbehaun
+https://keigoyoshida7.github.io/Q/#index?city=Leipzig</description><styleUrl>#pin</styleUrl><Point><coordinates>12.374,51.34,0</coordinates></Point></Placemark>
+<Placemark><name>Siegen · Germany (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+David Unbehaun
+https://keigoyoshida7.github.io/Q/#index?city=Siegen</description><styleUrl>#pin</styleUrl><Point><coordinates>8.024,50.875,0</coordinates></Point></Placemark>
+<Placemark><name>Osaka · Japan (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Joseph Haldane
+https://keigoyoshida7.github.io/Q/#index?city=Osaka</description><styleUrl>#pin</styleUrl><Point><coordinates>135.5023,34.6937,0</coordinates></Point></Placemark>
+<Placemark><name>On Board Music — Laura BCR +2</name><description>On Board Music — Laura BCR · 創設者・レーベル運営
+https://keigoyoshida7.github.io/Q/#map/on?link=lau
+On Board Music — Polygonia · Point D、Point Eに参加
+https://keigoyoshida7.github.io/Q/#map/on?link=poly
+On Board Music — Refuge Worldwide · On Board Music名義の放送
+https://keigoyoshida7.github.io/Q/#map/on?link=ref</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>0.605,44.729,0 13.405,52.52,0</coordinates></LineString></Placemark>
+<Placemark><name>Triangle Agency — Wata Igarashi +3</name><description>Triangle Agency — Wata Igarashi · 出演依頼と作家紹介
+https://keigoyoshida7.github.io/Q/#map/tri?link=wata
+Dekmantel — Polygonia · Podcast 468、Dekmantel Tenでライブ
+https://keigoyoshida7.github.io/Q/#map/dk?link=poly
+Dasha Rush — Wata Igarashi · 同じKlubnachtの出演者、2026年3月
+https://keigoyoshida7.github.io/Q/#map/dash?link=wata
+Polygonia — Wata Igarashi · FOLDのMain Roomで連続出演
+https://keigoyoshida7.github.io/Q/#map/poly?link=wata</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 4.904,52.368,0</coordinates></LineString></Placemark>
+<Placemark><name>Triangle Agency — DJ Nobu</name><description>Triangle Agency — DJ Nobu · DJブッキング
+https://keigoyoshida7.github.io/Q/#map/tri?link=nobu</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 140.106,35.607,0</coordinates></LineString></Placemark>
+<Placemark><name>Triangle Agency — Jeff Mills</name><description>Triangle Agency — Jeff Mills · DJ・ライブ・コンサート
+https://keigoyoshida7.github.io/Q/#map/tri?link=jeff</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 -83.046,42.33,0</coordinates></LineString></Placemark>
+<Placemark><name>disconnect — Azu Tiwaline</name><description>disconnect — Azu Tiwaline · 出演者ページ
+https://keigoyoshida7.github.io/Q/#map/dis?link=azu</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 9.55,34.1,0</coordinates></LineString></Placemark>
+<Placemark><name>disconnect — Audrey Danza</name><description>disconnect — Audrey Danza · 作家プロフィールを掲載
+https://keigoyoshida7.github.io/Q/#map/dis?link=aud</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 8.23,46.82,0</coordinates></LineString></Placemark>
+<Placemark><name>disconnect — Forest Drive West</name><description>disconnect — Forest Drive West · アーティスト紹介
+https://keigoyoshida7.github.io/Q/#map/dis?link=fdw</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>OMNI Artists — Audrey Danza</name><description>OMNI Artists — Audrey Danza · 作家プロフィールを掲載
+https://keigoyoshida7.github.io/Q/#map/om?link=aud</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-0.1276,51.5074,0 8.23,46.82,0</coordinates></LineString></Placemark>
+<Placemark><name>OMNI Artists — Djrum</name><description>OMNI Artists — Djrum · ロスター掲載
+https://keigoyoshida7.github.io/Q/#map/om?link=dj</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-0.1276,51.5074,0 -2.9,54.7,0</coordinates></LineString></Placemark>
+<Placemark><name>OMNI Artists — DJ MELL G</name><description>OMNI Artists — DJ MELL G · ロスター掲載
+https://keigoyoshida7.github.io/Q/#map/om?link=mell</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-0.1276,51.5074,0 9.994,53.55,0</coordinates></LineString></Placemark>
+<Placemark><name>Octopus Agents — Donato Dozzy +1</name><description>Octopus Agents — Donato Dozzy · ソロのブッキング
+https://keigoyoshida7.github.io/Q/#map/oct?link=doz
+Octopus Agents — Voices From The Lake · ユニットのブッキング
+https://keigoyoshida7.github.io/Q/#map/oct?link=vftl</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 12.53,42.78,0</coordinates></LineString></Placemark>
+<Placemark><name>Octopus Agents — Batu +1</name><description>Octopus Agents — Batu · ロスター掲載
+https://keigoyoshida7.github.io/Q/#map/oct?link=batu
+Dekmantel — Djrum · 出演・録音アーカイブ
+https://keigoyoshida7.github.io/Q/#map/dk?link=dj</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 -2.9,54.7,0</coordinates></LineString></Placemark>
+<Placemark><name>Dekmantel — DJ Nobu</name><description>Dekmantel — DJ Nobu · Festival 2017、Podcast 042、Mix 502
+https://keigoyoshida7.github.io/Q/#map/dk?link=nobu</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 140.106,35.607,0</coordinates></LineString></Placemark>
+<Placemark><name>Dekmantel — Helena Hauff</name><description>Dekmantel — Helena Hauff · Dekmantel Podcast 100
+https://keigoyoshida7.github.io/Q/#map/dk?link=hau</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 9.994,53.55,0</coordinates></LineString></Placemark>
+<Placemark><name>Dekmantel — Azu Tiwaline</name><description>Dekmantel — Azu Tiwaline · Podcast 296、Festival 2022
+https://keigoyoshida7.github.io/Q/#map/dk?link=azu</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 9.55,34.1,0</coordinates></LineString></Placemark>
+<Placemark><name>Dekmantel — Call Super</name><description>Dekmantel — Call Super · 2016年、2022年の公演録音
+https://keigoyoshida7.github.io/Q/#map/dk?link=call</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>Dekmantel — Garage Noord</name><description>Dekmantel — Garage Noord · Dekmantel Club Tourの会場
+https://keigoyoshida7.github.io/Q/#map/dk?link=gar</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 4.9224,52.3851,0</coordinates></LineString></Placemark>
+<Placemark><name>Garage Noord — DJ MELL G</name><description>Garage Noord — DJ MELL G · Curated by Smotherの出演者
+https://keigoyoshida7.github.io/Q/#map/gar?link=mell</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.9224,52.3851,0 9.994,53.55,0</coordinates></LineString></Placemark>
+<Placemark><name>Simple — Nick Gladwin</name><description>Simple — Nick Gladwin · Oxfordでの主催
+https://keigoyoshida7.github.io/Q/#map/sim?link=nick</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-1.235,51.747,0 -1.258,51.752,0</coordinates></LineString></Placemark>
+<Placemark><name>Simple — Call Super</name><description>Simple — Call Super · 2027年2月27日の公演を告知
+https://keigoyoshida7.github.io/Q/#map/sim?link=call</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-1.235,51.747,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>FOLD — Wata Igarashi</name><description>FOLD — Wata Igarashi · Transmissions × Midgar、2026年11月
+https://keigoyoshida7.github.io/Q/#map/fold?link=wata</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>0.0064,51.5208,0 4.904,52.368,0</coordinates></LineString></Placemark>
+<Placemark><name>FOLD — Polygonia</name><description>FOLD — Polygonia · 同企画でライブを披露、2026年11月
+https://keigoyoshida7.github.io/Q/#map/fold?link=poly</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>0.0064,51.5208,0 13.405,52.52,0</coordinates></LineString></Placemark>
+<Placemark><name>FOLD — Forest Drive West</name><description>FOLD — Forest Drive West · Steam Roomに出演、2026年11月
+https://keigoyoshida7.github.io/Q/#map/fold?link=fdw</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>0.0064,51.5208,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>FOLD — DJ Nobu</name><description>FOLD — DJ Nobu · Transmissions × Sustain-Release、2026年12月
+https://keigoyoshida7.github.io/Q/#map/fold?link=nobu</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>0.0064,51.5208,0 140.106,35.607,0</coordinates></LineString></Placemark>
+<Placemark><name>DJ Nobu — NTS Radio</name><description>DJ Nobu — NTS Radio · NTS番組とゲスト回
+https://keigoyoshida7.github.io/Q/#map/nobu?link=nts</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>140.106,35.607,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>Wata Igarashi — Berghain</name><description>Wata Igarashi — Berghain · Klubnacht、2026年3月28日
+https://keigoyoshida7.github.io/Q/#map/wata?link=ber</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 13.44255,52.51114,0</coordinates></LineString></Placemark>
+<Placemark><name>Dasha Rush — Berghain +1</name><description>Dasha Rush — Berghain · Klubnacht、2026年3月28日
+https://keigoyoshida7.github.io/Q/#map/dash?link=ber
+Berghain — CTM Festival · CTM 2026の開催会場
+https://keigoyoshida7.github.io/Q/#map/ber?link=ctm</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 13.44255,52.51114,0</coordinates></LineString></Placemark>
+<Placemark><name>CTM Festival — 33EMYBW +1</name><description>CTM Festival — 33EMYBW · 33EMYBWの上演歴
+https://keigoyoshida7.github.io/Q/#map/ctm?link=em
+Outer Agency — 33EMYBW · 音楽・映像の作家として所属一覧に掲載
+https://keigoyoshida7.github.io/Q/#map/outer?link=em</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 121.474,31.23,0</coordinates></LineString></Placemark>
+<Placemark><name>Tresor — Jeff Mills</name><description>Tresor — Jeff Mills · Tresor Records参加名義
+https://keigoyoshida7.github.io/Q/#map/tes?link=jeff</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.4194,52.5105,0 -83.046,42.33,0</coordinates></LineString></Placemark>
+<Placemark><name>Tresor — Donato Dozzy</name><description>Tresor — Donato Dozzy · Tresor Records参加名義
+https://keigoyoshida7.github.io/Q/#map/tes?link=doz</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.4194,52.5105,0 12.53,42.78,0</coordinates></LineString></Placemark>
+<Placemark><name>Tresor — Helena Hauff</name><description>Tresor — Helena Hauff · Kern Vol. 5をミックス、2019
+https://keigoyoshida7.github.io/Q/#map/tes?link=hau</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.4194,52.5105,0 9.994,53.55,0</coordinates></LineString></Placemark>
+<Placemark><name>Tresor — Carin Abdulá</name><description>Tresor — Carin Abdulá · Tresor30のリリース企画
+https://keigoyoshida7.github.io/Q/#map/tes?link=car</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.4194,52.5105,0 13.405,52.52,0</coordinates></LineString></Placemark>
+<Placemark><name>Tresor — Berlin Atonal</name><description>Tresor — Berlin Atonal · Dimitri Hegemannのベルリンでの活動史
+https://keigoyoshida7.github.io/Q/#map/tes?link=ato</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.4194,52.5105,0 13.4198,52.5107,0</coordinates></LineString></Placemark>
+<Placemark><name>Berlin Atonal — Outer Agency +2</name><description>Berlin Atonal — Outer Agency · 発足時のチームが共通、運営は独立
+https://keigoyoshida7.github.io/Q/#map/ato?link=outer
+Berlin Atonal — Billy Bultheel · The Thief’s Journal、2023
+https://keigoyoshida7.github.io/Q/#map/ato?link=bill
+Berlin Atonal — KMRU · 上演歴をプロフィールに掲載
+https://keigoyoshida7.github.io/Q/#map/ato?link=km</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.4198,52.5107,0 13.405,52.52,0</coordinates></LineString></Placemark>
+<Placemark><name>Outer Agency — Caterina Barbieri</name><description>Outer Agency — Caterina Barbieri · 作家紹介・エージェント
+https://keigoyoshida7.github.io/Q/#map/outer?link=cat</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 12.53,42.78,0</coordinates></LineString></Placemark>
+<Placemark><name>Caterina Barbieri — Biennale Musica</name><description>Caterina Barbieri — Biennale Musica · 2025〜26年の音楽部門芸術監督
+https://keigoyoshida7.github.io/Q/#map/cat?link=mus</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>12.53,42.78,0 12.3155,45.4408,0</coordinates></LineString></Placemark>
+<Placemark><name>Caterina Barbieri — MUTEK.JP</name><description>Caterina Barbieri — MUTEK.JP · 出演者アーカイブ
+https://keigoyoshida7.github.io/Q/#map/cat?link=jp</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>12.53,42.78,0 139.7418,35.6426,0</coordinates></LineString></Placemark>
+<Placemark><name>Caterina Barbieri — 180 Studios</name><description>Caterina Barbieri — 180 Studios · Artistsに掲載
+https://keigoyoshida7.github.io/Q/#map/cat?link=180</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>12.53,42.78,0 -0.1135,51.5127,0</coordinates></LineString></Placemark>
+<Placemark><name>KMRU — Biennale Musica</name><description>KMRU — Biennale Musica · As Nature、2026
+https://keigoyoshida7.github.io/Q/#map/km?link=mus</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 12.3155,45.4408,0</coordinates></LineString></Placemark>
+<Placemark><name>KMRU — Ars Electronica</name><description>KMRU — Ars Electronica · Ars Electronicaでの展示歴
+https://keigoyoshida7.github.io/Q/#map/km?link=ars</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 14.2843,48.3094,0</coordinates></LineString></Placemark>
+<Placemark><name>Billy Bultheel — Anne Imhof +1</name><description>Billy Bultheel — Anne Imhof · FaustとSexの音楽を作曲
+https://keigoyoshida7.github.io/Q/#map/bill?link=im
+Anne Imhof — sub · Natures Mortesの展示設計、2021
+https://keigoyoshida7.github.io/Q/#map/im?link=sub</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 10.45,51.16,0</coordinates></LineString></Placemark>
+<Placemark><name>Anne Imhof — La Biennale di Venezia +1</name><description>Anne Imhof — La Biennale di Venezia · Faust、2017年ドイツ館
+https://keigoyoshida7.github.io/Q/#map/im?link=ven
+Carsten Nicolai — La Biennale di Venezia · ヴェネツィアでの展示歴
+https://keigoyoshida7.github.io/Q/#map/noto?link=ven</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>10.45,51.16,0 12.3572,45.4293,0</coordinates></LineString></Placemark>
+<Placemark><name>La Biennale di Venezia — Biennale Musica</name><description>La Biennale di Venezia — Biennale Musica · 同一組織の音楽部門
+https://keigoyoshida7.github.io/Q/#map/ven?link=mus</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>12.3572,45.4293,0 12.3155,45.4408,0</coordinates></LineString></Placemark>
+<Placemark><name>La Biennale di Venezia — Hoor Al Qasimi</name><description>La Biennale di Venezia — Hoor Al Qasimi · 2028年の国際美術展キュレーター
+https://keigoyoshida7.github.io/Q/#map/ven?link=hoor</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>12.3572,45.4293,0 55.42,25.346,0</coordinates></LineString></Placemark>
+<Placemark><name>La Biennale di Venezia — The Vinyl Factory</name><description>La Biennale di Venezia — The Vinyl Factory · 美術機関との提携先として記載
+https://keigoyoshida7.github.io/Q/#map/ven?link=vf</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>12.3572,45.4293,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>180 Studios — The Vinyl Factory +2</name><description>180 Studios — The Vinyl Factory · 場所に合わせたAVプログラムの企画
+https://keigoyoshida7.github.io/Q/#map/180?link=vf
+180 Studios — United Visual Artists · Synchronicity、2023〜24
+https://keigoyoshida7.github.io/Q/#map/180?link=uva
+Matt Clark — 180 Studios · UVAとしてSynchronicityを制作
+https://keigoyoshida7.github.io/Q/#map/matt?link=180</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-0.1135,51.5127,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>180 Studios — Carsten Nicolai</name><description>180 Studios — Carsten Nicolai · Artistsに掲載
+https://keigoyoshida7.github.io/Q/#map/180?link=noto</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-0.1135,51.5127,0 10.45,51.16,0</coordinates></LineString></Placemark>
+<Placemark><name>180 Studios — Ryoji Ikeda</name><description>180 Studios — Ryoji Ikeda · Data-Cosm [n°1] を委嘱
+https://keigoyoshida7.github.io/Q/#map/180?link=ike</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-0.1135,51.5127,0 138.25,36.2,0</coordinates></LineString></Placemark>
+<Placemark><name>LittleBig — Ryoji Ikeda</name><description>LittleBig — Ryoji Ikeda · ツアー・ライブ担当
+https://keigoyoshida7.github.io/Q/#map/lb?link=ike</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 138.25,36.2,0</coordinates></LineString></Placemark>
+<Placemark><name>LittleBig — Max Cooper +1</name><description>LittleBig — Max Cooper · 作品とライブの紹介
+https://keigoyoshida7.github.io/Q/#map/lb?link=max
+LittleBig — Autechre · アーティスト紹介
+https://keigoyoshida7.github.io/Q/#map/lb?link=aut</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>13.405,52.52,0 -2.9,54.7,0</coordinates></LineString></Placemark>
+<Placemark><name>Max Cooper — La Gaîté Lyrique</name><description>Max Cooper — La Gaîté Lyrique · Meshの新しいライブを上演
+https://keigoyoshida7.github.io/Q/#map/max?link=ga</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-2.9,54.7,0 2.3535,48.8664,0</coordinates></LineString></Placemark>
+<Placemark><name>La Gaîté Lyrique — Arty Farty</name><description>La Gaîté Lyrique — Arty Farty · La Fabrique de l’époqueの共同運営
+https://keigoyoshida7.github.io/Q/#map/ga?link=af</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3535,48.8664,0 4.8155,45.7357,0</coordinates></LineString></Placemark>
+<Placemark><name>Arty Farty — Vincent Carry +1</name><description>Arty Farty — Vincent Carry · Directeur général
+https://keigoyoshida7.github.io/Q/#map/af?link=vin
+Arty Farty — Nuits sonores · フェスティバルの企画・制作
+https://keigoyoshida7.github.io/Q/#map/af?link=nu</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.8155,45.7357,0 4.8357,45.764,0</coordinates></LineString></Placemark>
+<Placemark><name>La Gaîté Lyrique — Vincent Carry</name><description>La Gaîté Lyrique — Vincent Carry · プレジデント
+https://keigoyoshida7.github.io/Q/#map/ga?link=vin</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3535,48.8664,0 4.8357,45.764,0</coordinates></LineString></Placemark>
+<Placemark><name>Ryoji Ikeda — Sónar</name><description>Ryoji Ikeda — Sónar · ultratronicsの欧州公演
+https://keigoyoshida7.github.io/Q/#map/ike?link=son</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>138.25,36.2,0 2.128,41.355,0</coordinates></LineString></Placemark>
+<Placemark><name>Ryoji Ikeda — MUTEK.JP</name><description>Ryoji Ikeda — MUTEK.JP · ultratronicsの日本公演
+https://keigoyoshida7.github.io/Q/#map/ike?link=jp</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>138.25,36.2,0 139.7418,35.6426,0</coordinates></LineString></Placemark>
+<Placemark><name>Ryoji Ikeda — Ars Electronica</name><description>Ryoji Ikeda — Ars Electronica · Ars Electronica Centerでの発表歴
+https://keigoyoshida7.github.io/Q/#map/ike?link=ars</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>138.25,36.2,0 14.2843,48.3094,0</coordinates></LineString></Placemark>
+<Placemark><name>Sónar — Sónar+D</name><description>Sónar — Sónar+D · 展示・トークのプログラム
+https://keigoyoshida7.github.io/Q/#map/son?link=plus</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.128,41.355,0 2.168,41.389,0</coordinates></LineString></Placemark>
+<Placemark><name>Sónar — Wata Igarashi</name><description>Sónar — Wata Igarashi · 2026年ライブ出演
+https://keigoyoshida7.github.io/Q/#map/son?link=wata</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.128,41.355,0 4.904,52.368,0</coordinates></LineString></Placemark>
+<Placemark><name>Sónar — Daito Manabe</name><description>Sónar — Daito Manabe · 2026年プログラムに掲載
+https://keigoyoshida7.github.io/Q/#map/son?link=dm</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.128,41.355,0 139.7671,35.6812,0</coordinates></LineString></Placemark>
+<Placemark><name>Sónar+D — Daito Manabe +1</name><description>Sónar+D — Daito Manabe · 2026年Sónar+Dに参加
+https://keigoyoshida7.github.io/Q/#map/plus?link=dm
+Sónar+D — Keigo Yoshida · Expo+Dでliberated frequenciesを展示
+https://keigoyoshida7.github.io/Q/#map/plus?link=ky</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.168,41.389,0 139.7671,35.6812,0</coordinates></LineString></Placemark>
+<Placemark><name>Sónar+D — IRCAM Forum</name><description>Sónar+D — IRCAM Forum · 2026年Sónar+Dに参加
+https://keigoyoshida7.github.io/Q/#map/plus?link=ir</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.168,41.389,0 2.3516,48.8593,0</coordinates></LineString></Placemark>
+<Placemark><name>IRCAM Forum — Spat +2</name><description>IRCAM Forum — Spat · Forumでの配布・技術交流
+https://keigoyoshida7.github.io/Q/#map/ir?link=spat
+IRCAM Forum — Paola Palumbo · Forumイベント担当
+https://keigoyoshida7.github.io/Q/#map/ir?link=paola
+Tove Grimstad Bang — IRCAM Forum · NIME委員名簿上の所属機関はIRCAM。Forumの運営担当を意味しない
+https://keigoyoshida7.github.io/Q/#map/tove?link=ir</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3516,48.8593,0 2.3522,48.8566,0</coordinates></LineString></Placemark>
+<Placemark><name>IRCAM Forum — MUTEK.JP</name><description>IRCAM Forum — MUTEK.JP · 東京ワークショップで提携、2026
+https://keigoyoshida7.github.io/Q/#map/ir?link=jp</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3516,48.8593,0 139.7418,35.6426,0</coordinates></LineString></Placemark>
+<Placemark><name>IRCAM Forum — FIL</name><description>IRCAM Forum — FIL · 東京の関連展示Dot Areaの会場
+https://keigoyoshida7.github.io/Q/#map/ir?link=fil</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3516,48.8593,0 139.7046,35.6473,0</coordinates></LineString></Placemark>
+<Placemark><name>IRCAM Forum — Keigo Yoshida +1</name><description>IRCAM Forum — Keigo Yoshida · Dot Area、東京ワークショップ関連企画
+https://keigoyoshida7.github.io/Q/#map/ir?link=ky
+Daito Manabe — IRCAM Forum · Dot Area関連トーク登壇者
+https://keigoyoshida7.github.io/Q/#map/dm?link=ir</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3516,48.8593,0 139.7671,35.6812,0</coordinates></LineString></Placemark>
+<Placemark><name>FIL — Keigo Yoshida +1</name><description>FIL — Keigo Yoshida · Dot Areaの展示作家
+https://keigoyoshida7.github.io/Q/#map/fil?link=ky
+FIL — Kazunao Abe · Dot Areaのキュレーション助言
+https://keigoyoshida7.github.io/Q/#map/fil?link=abe</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>139.7046,35.6473,0 139.7671,35.6812,0</coordinates></LineString></Placemark>
+<Placemark><name>Paola Palumbo — Kazunao Abe</name><description>Paola Palumbo — Kazunao Abe · 東京での関連トーク登壇者
+https://keigoyoshida7.github.io/Q/#map/paola?link=abe</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3522,48.8566,0 139.7671,35.6812,0</coordinates></LineString></Placemark>
+<Placemark><name>Daito Manabe — MUTEK.JP</name><description>Daito Manabe — MUTEK.JP · ELEVENPLAYとA/Visions 3、2026
+https://keigoyoshida7.github.io/Q/#map/dm?link=jp</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>139.7671,35.6812,0 139.7418,35.6426,0</coordinates></LineString></Placemark>
+<Placemark><name>Daito Manabe — Ars Electronica</name><description>Daito Manabe — Ars Electronica · Brain Processing Unit、S+T+ARTS特別表彰
+https://keigoyoshida7.github.io/Q/#map/dm?link=ars</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>139.7671,35.6812,0 14.2843,48.3094,0</coordinates></LineString></Placemark>
+<Placemark><name>Ars Electronica — Prix Ars Electronica +2</name><description>Ars Electronica — Prix Ars Electronica · 1987年開始の国際賞
+https://keigoyoshida7.github.io/Q/#map/ars?link=prix
+Ars Electronica — Gerfried Stocker · 2026年芸術監督
+https://keigoyoshida7.github.io/Q/#map/ars?link=ger
+Ars Electronica — European Media Art Platform · 2027年度の滞在受け入れ先にリンツを掲載
+https://keigoyoshida7.github.io/Q/#map/ars?link=emap</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>14.2843,48.3094,0 14.2858,48.3069,0</coordinates></LineString></Placemark>
+<Placemark><name>MUTEK Montréal — MUTEK.JP</name><description>MUTEK Montréal — MUTEK.JP · MUTEKの日本拠点、2016年から
+https://keigoyoshida7.github.io/Q/#map/mu?link=jp</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-73.5673,45.5017,0 139.7418,35.6426,0</coordinates></LineString></Placemark>
+<Placemark><name>MUTEK Montréal — Markus Heckmann +1</name><description>MUTEK Montréal — Markus Heckmann · Immersive Collectionに参加
+https://keigoyoshida7.github.io/Q/#map/mu?link=hek
+France Jobin — Markus Heckmann · 共同作品Entanglement
+https://keigoyoshida7.github.io/Q/#map/fra?link=hek</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-73.5673,45.5017,0 -106.35,56.13,0</coordinates></LineString></Placemark>
+<Placemark><name>WeSA Festival — France Jobin +2</name><description>WeSA Festival — France Jobin · UnTamed Soundで共同出演、2026
+https://keigoyoshida7.github.io/Q/#map/we?link=fra
+WeSA Festival — ELEKTRA Montréal · AI-SCAPEをソウルで共同開催、2026年9月
+https://keigoyoshida7.github.io/Q/#map/we?link=ele
+Alain Thibault — WeSA Festival · WeSA × ELEKTRAの出演者一覧に掲載
+https://keigoyoshida7.github.io/Q/#map/thib?link=we</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>126.922,37.5458,0 -73.5673,45.5017,0</coordinates></LineString></Placemark>
+<Placemark><name>WeSA Festival — Markus Heckmann</name><description>WeSA Festival — Markus Heckmann · UnTamed Soundで共同出演、2026
+https://keigoyoshida7.github.io/Q/#map/we?link=hek</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>126.922,37.5458,0 -106.35,56.13,0</coordinates></LineString></Placemark>
+<Placemark><name>WeSA Festival — Keigo Yoshida</name><description>WeSA Festival — Keigo Yoshida · UnTamed Sound出演、2026
+https://keigoyoshida7.github.io/Q/#map/we?link=ky</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>126.922,37.5458,0 139.7671,35.6812,0</coordinates></LineString></Placemark>
+<Placemark><name>WeSA Festival — Jin Won Lee</name><description>WeSA Festival — Jin Won Lee · 企画と若手支援、2024年の記録
+https://keigoyoshida7.github.io/Q/#map/we?link=jin</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>126.922,37.5458,0 126.978,37.5665,0</coordinates></LineString></Placemark>
+<Placemark><name>Avatar — MUTEK Montréal</name><description>Avatar — MUTEK Montréal · 滞在制作とモントリオールでの上演を共同で公募
+https://keigoyoshida7.github.io/Q/#map/ava?link=mu</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-71.22,46.8127,0 -73.5673,45.5017,0</coordinates></LineString></Placemark>
+<Placemark><name>Dekmantel — Shawn Reynaldo</name><description>Dekmantel — Shawn Reynaldo · First Floorが第10回の音楽カンファレンスを主催
+https://keigoyoshida7.github.io/Q/#map/dk?link=shawn</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>4.904,52.368,0 2.168,41.389,0</coordinates></LineString></Placemark>
+<Placemark><name>NIME — IRCAM Forum</name><description>NIME — IRCAM Forum · IRCAMは2006年のパリ大会の会場。2027年は再びパリで開催
+https://keigoyoshida7.github.io/Q/#map/nime?link=ir</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.223,48.895,0 2.3516,48.8593,0</coordinates></LineString></Placemark>
+<Placemark><name>NIME — Tove Grimstad Bang +1</name><description>NIME — Tove Grimstad Bang · 2027年のalt.nime担当委員、所属表記はIRCAM
+https://keigoyoshida7.github.io/Q/#map/nime?link=tove
+NIME — Mirna Zordan · Art &amp; Installations担当委員、2027
+https://keigoyoshida7.github.io/Q/#map/nime?link=mir</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.223,48.895,0 2.3522,48.8566,0</coordinates></LineString></Placemark>
+<Placemark><name>NIME — Philippe Pasquier</name><description>NIME — Philippe Pasquier · 2021年の共著論文Spire Museで音楽生成と共創を研究
+https://keigoyoshida7.github.io/Q/#map/nime?link=pasq</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.223,48.895,0 -123.12,49.283,0</coordinates></LineString></Placemark>
+<Placemark><name>Expanded Conference — Philippe Pasquier</name><description>Expanded Conference — Philippe Pasquier · Michael Lankesとの共同議長、2027
+https://keigoyoshida7.github.io/Q/#map/exp?link=pasq</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>14.294,48.299,0 -123.12,49.283,0</coordinates></LineString></Placemark>
+<Placemark><name>Expanded Conference — Ars Electronica</name><description>Expanded Conference — Ars Electronica · Ars Electronica Festival内の学会。リンツで共催、2027
+https://keigoyoshida7.github.io/Q/#map/exp?link=ars</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>14.294,48.299,0 14.2843,48.3094,0</coordinates></LineString></Placemark>
+<Placemark><name>PCAH — Joseph Haldane</name><description>PCAH — Joseph Haldane · International Academic BoardとConference Programme Committeeに掲載
+https://keigoyoshida7.github.io/Q/#map/pcah?link=jose</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.356,48.8465,0 2.3522,48.8566,0</coordinates></LineString></Placemark>
+<Placemark><name>EVA London — Graham Diprose</name><description>EVA London — Graham Diprose · Research Workshopの提案担当、2027
+https://keigoyoshida7.github.io/Q/#map/eva?link=gra</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>-0.0882,51.5168,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>SysMus27 — Cesc Bayle +1</name><description>SysMus27 — Cesc Bayle · 第20回の議長、ヘルシンキ大学の運営チーム
+https://keigoyoshida7.github.io/Q/#map/sys?link=cesc
+SysMus27 — ICMPC–ESCOM · SysMus27参加者向けに翌週の大会で若手3〜4名の発表枠を選考
+https://keigoyoshida7.github.io/Q/#map/sys?link=icm</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>24.9552,60.175,0 24.94,60.17,0</coordinates></LineString></Placemark>
+<Placemark><name>AIMS 2027 — Nanette Nielsen</name><description>AIMS 2027 — Nanette Nielsen · オスロ大学音楽学科、2027年会議委員長
+https://keigoyoshida7.github.io/Q/#map/aims?link=nano</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>10.72,59.94,0 10.752,59.914,0</coordinates></LineString></Placemark>
+<Placemark><name>DementiaLab — David Unbehaun</name><description>DementiaLab — David Unbehaun · 2027年のGeneral Chairsの一人
+https://keigoyoshida7.github.io/Q/#map/dem?link=dav</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>12.388,51.333,0 12.374,51.34,0</coordinates></LineString></Placemark>
+</Document></kml>

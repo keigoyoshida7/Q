@@ -318,7 +318,29 @@ const SOURCES = {
   "demt": ["DementiaLab · Organisation","https://www.dementialabconference.com/organisation"],
   "demc": ["DementiaLab · Full paper call","https://easychair.org/cfp/DL27"],
   "demp": ["EasyChair · DL27","https://easychair.org/conferences/?conf=dl27"],
-  "demh": ["NIHR · Conference listing","https://www.dementiaresearcher.nihr.ac.uk/event/dementialab-conference-2027/"]
+  "demh": ["NIHR · Conference listing","https://www.dementiaresearcher.nihr.ac.uk/event/dementialab-conference-2027/"],
+  "pber": ["Berghain · Address","https://www.berghain.berlin/en/contact/"],
+  "ptes": ["Tresor · Location","https://tresorberlin.com/info/location/"],
+  "pkr": ["Kraftwerk · Kontakt","https://kraftwerkberlin.de/de/kontakt"],
+  "p180": ["180 · Location","https://www.180studios.com/about"],
+  "pirc": ["IRCAM · Access","https://www.ircam.fr/fr/ircam/venir-ircam"],
+  "pga": ["Ville de Paris · La Gaîté","https://www.paris.fr/lieux/la-gaite-lyrique-6461"],
+  "pgar": ["Garage Noord · Info","https://garagenoord.com/info"],
+  "pars": ["Ars Electronica · Center","https://ars.electronica.art/about/de/contact/"],
+  "pjp": ["MoN Takanawa · アクセス","https://montakanawa.jp/access/"],
+  "pwe": ["THILA Ground · Design & location","https://dagakdo.com/thila-ground-1"],
+  "pven": ["Giardini · La Biennale","https://www.labiennale.org/it/luoghi/giardini-della-biennale"],
+  "paim": ["UiO · Department address","https://www.hf.uio.no/imv/english/about/contact/"],
+  "pdem": ["Max Planck Institute · Directions","https://www.cbs.mpg.de/institute/directions/institute"],
+  "psim": ["The Bullingdon · Oxford","https://thebullingdon.co.uk/bar.php"],
+  "pava": ["Avatar · Contact","https://avatarquebec.org/nous-joindre/"],
+  "paf": ["Arty Farty · Hôtel71","https://arty-farty.eu/hotel71/"],
+  "pfil": ["FIL · Access","https://www.filtokyo.com/"],
+  "psys": ["SysMus · Minerva","https://www.helsinki.fi/en/conferences/sysmus27/practical-information"],
+  "peva": ["BCS · London","https://www.bcs.org/about-us/our-london-office-and-event-venue//"],
+  "pnime": ["NIME · Venue","https://www.nime2027.org/visit"],
+  "ppca": ["PCAH · CICSU","https://pcah.iafor.org/location/"],
+  "pson": ["Sónar by Night · Venue","https://live.sonar.es/en/tickets"]
 };
 
 // id, name, categories (+), places (/), tags, history, access note, source keys
