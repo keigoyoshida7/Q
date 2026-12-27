@@ -1,0 +1,376 @@
+'use strict';
+(() => {
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const esc = x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = x=>x.normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o');
+const unique = xs=>[...new Set(xs)];
+const az=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base'});
+const categories={Agency:'Agencies',Label:'Labels',Event:'Festivals & Events',Venue:'Venues',Studio:'Studios',Hub:'Hubs & Radio',Artist:'Artists',Curator:'Curators'};
+const titles={map:'Map',index:'Index',people:'People',funding:'Funding',access:'Access',timeline:'Timeline'};
+const ptype={Deadline:'締切',Opens:'受付開始',Event:'開催',News:'公式予定',Residency:'滞在制作',Review:'確認の目安'};
+const captions={any:'通年受付',watch:'次回確認',form:'投稿フォーム',policy:'提出要項',closed:'募集終了',archive:'資料・記録',book:'出演依頼',info:'案内・相談'};
+const deadlines={av:['2026-11-14','2027-01-10',''],son:['2026-12-10','2027-01-17','2027-01-17T23:59:59+01:00'],ven:['2026-12-15','2027-01-17',''],mut:['2026-11-17','2027-01-24','2027-01-24T23:59:59-05:00'],ars:['2027-01-07','2027-03-03','2027-03-03T17:00:00+01:00']};
+const formats=unique(ACCESS.map(r=>r[0]));
+const asOf='2026-12-27';
+const items=NODES.map(([id,name,types,place,tags,body,note,refs],i)=>({
+ id,name,types:types.split('+'),place,loc:place.split(' / '),tags:tags.split(','),body,note,refs:refs.split(' '),i,
+ access:ACCESS.filter(r=>r[1]===id),dates:DATES.filter(r=>r[2]===id),links:[],primary:i<27
+}));
+const idx=Object.fromEntries(items.map(n=>[n.id,n]));
+const edges=EDGES.map(([pair,label,ref])=>{
+ const [a,b]=pair.split(' ').map(id=>idx[id]), suggested=ref==='~';
+ a.links.push({node:b,label,ref,suggested}); b.links.push({node:a,label,ref,suggested});
+ return {a,b,suggested,label,ref};
+});
+const aliases={ky:'吉田慧悟',abe:'阿部一直',dm:'真鍋大度',we:'WeSA Seoul 韓国 ソウル',ven:'Venice Biennale ヴェネツィア',mus:'Venice Biennale',lb:'LB Agency',sim:'Simple Productions',ike:'池田亮司',nobu:'ノブ',jp:'ムテック',mu:'ムテック',plus:'ソナー',son:'ソナー',cod:'codexrec',fold:'fold.ldn',outer:'outer_agency',180:'180.studios',ir:'イカーム パリ',ars:'アルスエレクトロニカ',prix:'アルスエレクトロニカ'};
+const placeJP={London:'ロンドン',Berlin:'ベルリン',Tokyo:'東京',Paris:'パリ',Amsterdam:'アムステルダム',Barcelona:'バルセロナ',Montréal:'モントリオール',Linz:'リンツ',Venice:'ベネチア',Seoul:'ソウル'};
+items.forEach(n=>{
+ n.degree=n.links.filter(e=>!e.suggested).length;
+ if(n.access.some(a=>a[0]==='Open Call'))n.tags.push('Open Call');
+ if(n.access.some(a=>a[0]==='Album / EP')&&!n.tags.includes('Album'))n.tags.push('Album');
+ if(n.access.some(a=>a[0]==='Demo')&&!n.tags.includes('Demo'))n.tags.push('Demo');
+ n.funds=FUNDS.filter(f=>f[0].split(' ').includes(n.id));
+ if(n.funds.some(f=>f[1]==='作家向け')&&!n.tags.includes('Funding'))n.tags.push('Funding');
+ n.tags=unique(n.tags);
+ n.search=norm([n.name,...n.funds.flatMap(f=>f.slice(1,6)),n.place,aliases[n.id],...n.loc.map(p=>placeJP[p]),...n.types,...n.tags,n.body,n.note,...n.access.flat(),...n.links.map(e=>e.label),...n.dates.map(d=>d[4])].join(' '));
+});
+const tags=unique(['Open Call','AV','Funding','Album','Demo','Mix','Booking','Techno','Installation','Sound Art','Radio','Spatial','Research',...items.flatMap(n=>n.tags)]);
+const cities=unique(items.flatMap(n=>n.loc)).sort(az);
+const zero=()=>({cats:[],tags:[],and:false,q:'',city:''});
+let s={...zero(),from:'ky',to:'',fund:'',fsort:'kind',view:'map',id:'',format:'Open Call',year:'All',kind:'All',sort:'name',rsort:'route',go:'',doc:true,sug:true,only:false};
+const layout=$('#layout'),page=$('#page'),panel=$('#details'),rail=$('#filters'),search=$('#search'),hits=$('#hits');
+const chart=new Network($('#sky'),items,edges,choose);
+const pick=(values,selected)=>values.map(v=>'<option '+(v===selected?'selected':'')+'>'+esc(v)+'</option>').join('');
+const tag=(t,sel=false)=>'<button class="tag" data-tag="'+esc(t)+'" aria-pressed="'+sel+'">'+esc(t)+'</button>';
+const ext=(k,label='')=>'<a class="ext" target="_blank" rel="noopener noreferrer" href="'+esc(SOURCES[k][1])+'">'+esc(label||SOURCES[k][0])+'<span>↗</span></a>';
+const link=(n,label='')=>'<button data-id="'+n.id+'">'+esc(label||n.name)+'</button>';
+const empty='<div class="nothing">該当する項目がありません。<button data-reset>絞り込みを解除 ↺</button></div>';
+const header=(title,count,right='')=>'<div class="head"><h2>'+title+'<span class="count">'+count+'</span></h2>'+right+'</div>';
+function read(){
+ const [key,qs]=location.hash.slice(1).split('?'),[view,id]=key.split('/'),p=new URLSearchParams(qs);
+ const accept=(k,list,def)=>list.includes(p.get(k))?p.get(k):def;
+ const multi=(k,pool)=>unique((p.get(k)||'').split(',').filter(v=>pool.includes(v)));
+ s={...s,from:accept('from',Object.keys(idx),'ky'),to:accept('to',Object.keys(idx),''),fund:accept('fund',fundTypes,''),fsort:accept('fsort',['name','entry'],'kind'),view:Object.hasOwn(titles,view)?view:'map',id:Object.hasOwn(idx,id)?id:'',q:p.get('q')||'',tags:multi('tags',tags),cats:multi('category',Object.keys(categories)),and:p.get('match')==='all',city:accept('city',cities,''),
+ format:accept('format',formats,formats[0]),year:accept('year',['2027','2028'],'All'),kind:accept('kind',Object.keys(ptype),'All'),sort:accept('sort',['city','links','name','type'],'name'),rsort:accept('order',['name','route','deadline'],'route'),go:p.get('scope')==='active'?'active':'',doc:p.get('doc')!=='0',sug:p.get('sug')!=='0',only:p.get('only')==='1'};
+}
+function address(){
+ let p=new URLSearchParams();
+ const put=(k,v)=>{if(v)p.set(k,v)};
+ put('category',s.cats.join(','));put('tags',s.tags.join(','));put('match',s.and?'all':'');put('city',s.city);put('q',s.q);
+ if(s.view==='people'){put('from',s.from);put('to',s.to)}
+ if(s.view==='funding'){put('fund',s.fund);put('fsort',s.fsort==='kind'?'':s.fsort)}
+ if(s.view==='access'){put('format',s.format);put('order',s.rsort==='route'?'':s.rsort);put('scope',s.go)}
+ if(s.view==='timeline'){put('year',s.year!=='All'?s.year:'');put('kind',s.kind!=='All'?s.kind:'')}
+ if(s.view==='index')put('sort',s.sort!=='name'?s.sort:'');
+ if(s.view==='map'){put('doc',s.doc?'':'0');put('sug',s.sug?'':'0');put('only',s.only?'1':'')}
+ return '#'+s.view+(s.id?'/'+s.id:'')+(p.size?'?'+p.toString():'');
+}
+function save(replace=false){
+ if(location.hash!==address())history[replace?'replaceState':'pushState'](null,'',address());
+}
+function match(n){
+ return (!s.only||n.primary)&&(!s.cats.length||s.cats.some(t=>n.types.includes(t)))&&(!s.city||n.loc.includes(s.city))&&(!s.tags.length||s.tags[s.and?'every':'some'](t=>n.tags.includes(t)))&&norm(s.q.trim()).split(/\s+/).every(q=>n.search.includes(q));
+}
+const filtered=()=>items.filter(match);
+const filtersOn=()=>s.city||s.tags.length||s.cats.length||s.q||s.only;
+function mobile(open){
+ rail.classList.toggle('open',open);$('#mask').hidden=!open;$('#openFilter').setAttribute('aria-expanded',open);if(!open)hits.hidden=true;
+}
+function reset(all=false){
+ Object.assign(s,zero(),{id:'',only:false,fund:'',year:'All',kind:'All',go:'',doc:true,sug:true});
+ if(all){s.view='map';s.from='ky';s.to='';s.fsort='kind';s.format=formats[0];s.sort='name';s.rsort='route'}
+ chart.reset();mobile(false);render();
+}
+function change(which){
+ s.id='';s.view=which;mobile(false);render();
+}
+function choose(id){
+ if(!id){if(s.id){s.id='';render(false,true)}return}
+ if(!Object.hasOwn(idx,id))return;
+ if(!match(idx[id])&&s.view!=='people')Object.assign(s,zero(),{only:false});
+ s.id=id;mobile(false);render(false,true);
+ panel.scrollTop=0;panel.querySelector('h2').focus({preventScroll:true});
+}
+function changeFilter(){
+ s.id='';s.only=false;hits.hidden=true;
+ chart.reset();render();
+}
+function drawFilters(nodes){
+ const total=items.length;
+ if(search.value!==s.q)search.value=s.q;
+ $('#openFilter small').textContent=filtersOn()?String(nodes.length):'＋';
+ $('#apply').textContent='Show '+nodes.length+' →';
+ $('#cats').innerHTML=[['','All'],...Object.entries(categories)].map(([v,name])=>
+  '<button data-cat="'+v+'" aria-pressed="'+(v?s.cats.includes(v):!s.cats.length)+'">'+name+'<small>'+(v?items.filter(n=>n.types.includes(v)).length:total)+'</small></button>').join('');
+ $('#tags').innerHTML=tags.map(t=>tag(t,s.tags.includes(t))).join('');
+ $('#operator').textContent=s.and?'AND':'OR';$('#operator').toggleAttribute('data-and',s.and);
+ $('#city').innerHTML='<option value="">All locations</option>'+pick(cities,s.city);
+ for(const [id,value] of [['solid',s.doc],['dotted',s.sug]])$('#'+id).setAttribute('aria-pressed',value);
+}
+function showHits(){
+ if(!s.q.trim()){hits.hidden=true;return}
+ const q=norm(s.q);
+ const list=filtered().sort((a,b)=>Number(norm(b.name).includes(q))-Number(norm(a.name).includes(q))||az(a.name,b.name));
+ hits.innerHTML=list.map(n=>'<button data-id="'+n.id+'">'+esc(n.name)+'<small>'+esc(n.place)+' · '+n.types.join(' / ')+'</small></button>').join('')||'<button data-reset>該当なし · Reset ↺</button>';
+ hits.hidden=false;
+}
+function indexView(nodes){
+ const ordering={name:'Name',city:'Location',type:'Category',links:'Connections'};
+ const sort='<label class="select"><select id="sort" aria-label="並べ替え">'+Object.entries(ordering).map(([v,name])=>'<option value="'+v+'" '+(v===s.sort?'selected':'')+'>Sort by '+name+'</option>').join('')+'</select></label>';
+ const comparator={name:(a,b)=>az(a.name,b.name),city:(a,b)=>az(a.place,b.place),type:(a,b)=>az(a.types[0],b.types[0]),links:(a,b)=>b.degree-a.degree};
+ const rows=nodes.slice().sort((a,b)=>comparator[s.sort](a,b)||az(a.name,b.name));
+ return header('Index',rows.length,sort)+'<div class="bar">'+['name','type','city','links'].map(k=>'<button data-sort="'+k+'">'+(k==='links'?'Links':ordering[k])+(s.sort===k?(k==='links'?' ↓':' ↑'):'')+'</button>').join('')+'</div>'+
+ (rows.map(n=>'<button class="indexrow '+(s.id===n.id?'chosen':'')+'" data-id="'+n.id+'"><span>'+esc(n.name)+'<em class="touch">'+esc(n.place)+'</em></span><span>'+n.types.join(' / ')+'</span><span>'+esc(n.place)+'</span><small>'+n.degree+'</small></button>').join('')||empty);
+}
+function state(r){
+ const k=r[3],d=deadlines[k];
+ if(!d)return {label:captions[k],active:['any','form','policy'].includes(k),date:''};
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:['mut','av'].includes(k)?'America/Toronto':'Europe/Paris'});
+ const pending=today<d[0],closed=d[2]?Date.now()>Date.parse(d[2]):today>d[1];
+ return {active:!pending&&!closed,label:pending?'受付前':closed?'締切済':'受付中',date:d[1]};
+}
+function badge(r){
+ const {active,label,date}=state(r);
+ return '<span class="flag '+(active?'live':'grey')+'">'+label+(date?' · '+date.slice(5).replace('-','.'):'')+'</span>';
+}
+function act(r,compact=false){
+ const [format,id,name,key,note,ref]=r,n=idx[id];
+ return '<article class="route"><div class="rtitle">'+(compact?'<strong>'+esc(name)+'</strong>':link(n))+badge(r)+'</div>'+
+ (compact?'':'<div class="asource">'+esc(name)+' &nbsp; / &nbsp; '+esc(n.place)+'</div>')+'<p>'+esc(note)+'</p><div class="dlinks">'+ext(ref)+
+ ({mu:key==='av'?ext('avform'):'',mus:ext('vef'),prix:ext('prx'),we:ext('we'),jp:key==='watch'?ext('mua'):'',nts:key==='watch'?ext('ntc'):'',plus:ext('sonn'),bul:ext('bub'),cod:ext('code')}[id]||'')+'</div></article>';
+}
+let flowObserver;
+function drawFlow(){
+ const frame=$('.routeDiagram');if(!frame)return;
+ const svg=frame.querySelector('svg'),items=[...frame.querySelectorAll('.dest button')],active=frame.querySelector('.origins [aria-pressed=true]');
+ if(!active||!items.length){svg.innerHTML='';return}
+ const {x,y}=frame.getBoundingClientRect(),from=active.getBoundingClientRect();
+ let x1=from.right-x+2,y1=from.top-y+from.height/2;
+ svg.innerHTML=items.map(b=>{
+  let r=b.getBoundingClientRect(),x2=r.left-x-10,y2=r.top-y+r.height/2,mid=(x2-x1)*.5;
+  return '<path stroke="#777" d="M'+x1+' '+y1+' C'+(x1+mid)+' '+y1+' '+(x2-mid)+' '+y2+' '+x2+' '+y2+'"/><circle cx="'+x2+'" cy="'+y2+'" r="2" fill="white" stroke="none"/>';
+ }).join('')+'<circle cx="'+x1+'" cy="'+y1+'" r="2.8" fill="white" stroke="none"/>';
+}
+function accessView(nodes){
+ const ids=new Set(nodes.map(n=>n.id));
+ const rows=ACCESS.filter(r=>ids.has(r[1])&&(!s.go||state(r).active));
+ const count=f=>rows.filter(r=>r[0]===f).length;
+ let chosen=rows.filter(r=>r[0]===s.format);
+ if(s.rsort==='name')chosen.sort((a,b)=>az(idx[a[1]].name,idx[b[1]].name));
+ if(s.rsort==='deadline')chosen.sort((a,b)=>(state(a).date||'z').localeCompare(state(b).date||'z'));
+ const left=formats.map(f=>'<button data-format="'+f+'" aria-pressed="'+(s.format===f)+'">'+f+' <small>'+count(f)+'</small></button>').join('');
+ const right=chosen.map((r,i)=>'<button data-jump="'+i+'"><span class="name">'+esc(idx[r[1]].name)+(r[3]==='av'?' · Avatar':r[1]==='nts'?(r[3]==='watch'?' · Mix':' · Show'):'')+'</span>'+badge(r)+'</button>').join('');
+ return header('Access',rows.length,'<div class="sorts"><label class="select"><select id="scope" aria-label="受付種別"><option value="">すべての窓口</option><option value="active" '+(s.go?'selected':'')+'>受付・提出先のみ</option></select></label><label class="select"><select id="rsort" aria-label="窓口の並べ替え"><option value="route">掲載順</option><option value="deadline" '+(s.rsort==='deadline'?'selected':'')+'>締切順</option><option value="name" '+(s.rsort==='name'?'selected':'')+'>名前順</option></select></label></div>')+
+ '<p class="tiny">目的を選び、接続先の名前から要項や窓口へ。日付は現地の締切日です。</p>'+
+ '<div class="routeDiagram"><svg aria-hidden="true"></svg><div class="origins">'+left+'</div><div class="dest">'+(right||'<span class="tiny">別の目的を選択</span>')+'</div></div>'+
+ (chosen.length?chosen.map(r=>act(r)).join(''):rows.length?'<div class="nothing">この条件に一致する窓口はありません。<button data-format="'+rows[0][0]+'">'+rows[0][0]+' を見る →</button></div>':empty);
+}
+function day(d){
+ return d[0].replaceAll('-','.')+(d[1]?' – '+d[1].slice(5).replace('-','.'):'');
+}
+function timelineView(nodes){
+ const ids=new Set(nodes.map(n=>n.id)),dates=DATES.filter(d=>ids.has(d[2])&&(s.year==='All'||d[0].startsWith(s.year))&&(s.kind==='All'||s.kind===d[3]));
+ let h=header('Timeline',dates.length,'<div class="pills">'+['All','2027','2028'].map(y=>'<button data-year="'+y+'" aria-pressed="'+(s.year===y)+'">'+y+'</button>').join('')+'</div>')+
+ '<div class="pathTools"><label class="select"><select id="kind" aria-label="日程の種類"><option value="All">All dates</option>'+Object.entries(ptype).map(([k,v])=>'<option '+(s.kind===k?'selected':'')+' value="'+k+'">'+k+' · '+v+'</option>').join('')+'</select></label><div>Local time</div></div>'+
+ '<div class="timekey"><span>●　公式日程</span><span>○　確認の目安・未発表</span></div>';
+ if(!dates.length)return h+empty;
+ for(const ym of unique(dates.map(d=>d[0].slice(0,7)))){
+  h+='<section class="month"><h3>'+ym.slice(0,4)+'<b>'+ym.slice(5)+'</b></h3><div>';
+  for(const d of dates.filter(d=>d[0].startsWith(ym))){
+   const [start,end,id,k,name,note,ref]=d;
+   h+='<article class="when '+(k==='Review'?'review':'')+'"><div class="whenTime"><time datetime="'+start+'">'+day(d)+'</time><span class="micro">'+k+' / '+ptype[k]+'</span></div><div class="rtitle">'+link(idx[id])+'<span class="flag">'+esc(idx[id].place)+'</span></div><div class="whenTitle">'+esc(name)+'</div><p>'+esc(note)+'</p>'+ext(ref,k==='Review'?'参考資料':'公式情報')+'</article>';
+  }
+  h+='</div></section>';
+ }
+ return h;
+}
+const isPerson=n=>n.types.some(t=>t==='Curator'||t==='Artist');
+const documented=n=>n.links.filter(e=>!e.suggested).sort((a,b)=>az(a.node.name,b.node.name));
+const names=items.slice().sort((a,b)=>az(a.name,b.name));
+function selector(k,current,caption){
+ const options=(nodes,label)=>'<optgroup label="'+label+'">'+nodes.map(n=>'<option value="'+n.id+'" '+(current===n.id?'selected':'')+'>'+esc(n.name)+'</option>').join('')+'</optgroup>';
+ return '<label><span class="micro">'+caption+'</span><span class="select"><select id="'+k+'" aria-label="'+caption+'">'+(k==='to'?'<option value="">つながる人を一覧</option>':'')+options(names.filter(isPerson),'People')+options(names.filter(n=>!isPerson(n)),'Organisations & projects')+'</select></span></label>';
+}
+// Keep all predecessors at minimum depth. A suggested edge is never traversed.
+function pathsFrom(start,end){
+ const distance=new Map([[start,0]]),parents=new Map(),queue=[start],paths=[];
+ for(const n of queue){
+  const next=distance.get(n)+1;
+  if(distance.has(end)&&next>distance.get(end))break;
+  for(const e of documented(n)){
+   if(!distance.has(e.node)){queue.push(e.node);distance.set(e.node,next);parents.set(e.node,[])}
+   if(distance.get(e.node)===next)parents.get(e.node).push({prior:n,via:e});
+  }
+ }
+ function backtrack(n,tail){
+  if(paths.length>=5)return;
+  if(n===start){paths.push(tail);return}
+  for(const e of parents.get(n)||[])backtrack(e.prior,[e.via,...tail]);
+ }
+ backtrack(end,[]);return paths;
+}
+function pivot(n){
+ return '<button data-pivot="'+n.id+'" class="pivot" aria-label="'+esc(n.name)+' を起点にする" title="ここを起点にする">◎</button>';
+}
+function personButton(n){
+ return '<div class="pname">'+link(n)+pivot(n)+'</div>';
+}
+function proof(e){
+ return '<a target="_blank" class="proof" rel="noopener noreferrer" href="'+esc(SOURCES[e.ref][1])+'" title="'+esc(SOURCES[e.ref][0])+'">'+esc(e.label)+' ↗</a>';
+}
+function peopleView(nodes){
+ const a=idx[s.from],b=idx[s.to],direct=documented(a);
+ const seen=new Set(direct.map(e=>e.node));seen.add(a);
+ const indirect=direct.map(e=>({via:e,ends:documented(e.node).filter(t=>!seen.has(t.node)&&isPerson(t.node)&&nodes.includes(t.node))})).filter(x=>x.ends.length);
+ const connected=direct.filter(e=>nodes.includes(e.node));
+ const total=unique([...connected.map(e=>e.node),...indirect.flatMap(x=>x.ends.map(e=>e.node))]).length;
+ const paths=b?pathsFrom(a,b):[];
+ let h=header('People',b?(paths.length?paths[0].length+' steps':'—'):total,'<button class="share">Copy link</button>')+
+ '<p class="tiny">公開された出演・企画・制作の記録をたどります。線は記録上の接点を示し、面識や紹介の可否は推定しません。</p>'+
+ '<div class="fromto">'+selector('from',a.id,'From · 起点')+'<button id="swap" title="起点と行き先を入れ替える" aria-label="入れ替え" '+(!b?'disabled':'')+'>⇄</button>'+selector('to',s.to,'To · 行き先')+'</div>'+
+ '<div class="hints"><span>◎ で起点を変更　 ↗ で出典へ</span>'+(b?'<button data-pivot="'+a.id+'">一覧に戻る ↺</button>':'<button data-pair="car 180">例　Carin Abdulá → 180 Studios</button>')+'</div>';
+ if(b){
+  if(filtersOn())h+='<p class="tiny">2点間の検索では全件の記録を使用します。</p>';
+  if(a===b)return h+'<p class="nothing">別の行き先を選んでください。</p>';
+  if(!paths.length)return h+'<p class="nothing">この2点を結ぶ公開記録は、現在の収録範囲にはありません。</p>';
+  return h+paths.map((path,i)=>'<section class="journey"><h3 class="micro">Route 0'+(i+1)+'　/　最短経路'+(paths.length===5?'（最大5件）':'')+'</h3><div class="pathline">'+personButton(a)+path.map(e=>'<div class="step">'+proof(e)+personButton(e.node)+'</div>').join('')+'</div></section>').join('');
+ }
+ if(!total)return h+'<div class="nothing">この条件で表示できる接点がありません。'+(filtersOn()?'<button data-reset>絞り込みを解除 ↺</button>':'')+'</div>';
+ const channel=e=>'<div class="arm">'+personButton(e.node)+proof(e)+'</div>';
+ const branch=(v,end)=>'<div class="branch"><div class="via">'+v+'</div><div class="arms">'+end+'</div></div>';
+ return h+(connected.length?'<section class="journey"><h3 class="micro">01　/　直接の記録</h3>'+branch(personButton(a),connected.map(channel).join(''))+'</section>':'')+
+ (indirect.length?'<section class="journey"><h3 class="micro">02　/　1つの接点を介してつながる人</h3>'+indirect.map(x=>branch('<div>'+personButton(x.via.node)+proof(x.via)+'</div>',x.ends.map(channel).join(''))).join('')+'</section>':'');
+}
+const fundTypes=['作家向け','運営支援','制作・協働','窓口・条件','外部制度'];
+function fundCard(f,compact=false){
+ const [ids,kind,year,who,amount,note,refs]=f,external=kind==='外部制度';
+ const members=ids.split(' ').map(k=>idx[k]);
+ return '<article class="route grant"><div class="micro">'+esc(kind)+'　/　'+esc(year)+'</div><h4>'+esc(who)+'</h4><div class="money">'+esc(amount)+'</div><p>'+esc(note)+'</p>'+
+ (compact?'':'<div class="benefits"><span>'+(external?'関連候補':'関連項目')+'</span>'+members.map(n=>link(n)).join('')+'</div>')+
+ '<div class="dlinks">'+refs.split(' ').map(k=>ext(k)).join('')+'</div></article>';
+}
+function fundingView(nodes){
+ const available=FUNDS.filter(f=>f[0].split(' ').some(k=>nodes.includes(idx[k])));
+ const shown=available.filter(f=>!s.fund||f[1]===s.fund);
+ if(s.fsort==='name')shown.sort((a,b)=>az(a[3],b[3]));
+ if(s.fsort==='entry')shown.sort((a,b)=>az(idx[a[0].split(' ')[0]].name,idx[b[0].split(' ')[0]].name));
+ if(s.fsort==='kind')shown.sort((a,b)=>fundTypes.indexOf(a[1])-fundTypes.indexOf(b[1]));
+ let h=header('Funding',shown.length,'<label class="select"><select aria-label="支援情報の並べ替え" id="fsort"><option value="kind">種別順</option><option value="name" '+(s.fsort==='name'?'selected':'')+'>支援元・制度名順</option><option value="entry" '+(s.fsort==='entry'?'selected':'')+'>関連項目順</option></select></label>')+
+ '<p class="tiny">年度ごとの助成・協賛、委嘱、費用負担を掲載。外部制度は活動地域や目的に応じた候補で、交付実績には含めていません。応募前に各年度の要項をご確認ください。</p>'+
+ '<div class="pills granttypes">'+['',...fundTypes].map(k=>'<button data-fund="'+k+'" aria-pressed="'+(s.fund===k)+'">'+(k||'All')+' <small>'+available.filter(f=>!k||f[1]===k).length+'</small></button>').join('')+'</div>';
+ return h+(shown.map(f=>fundCard(f)).join('')||empty);
+}
+
+function detail(n){
+ const nb=(sugg)=>n.links.filter(e=>e.suggested===sugg).sort((a,b)=>Number(b.node.primary)-Number(a.node.primary)||az(a.node.name,b.node.name)).map(e=>
+  '<div class="nrow '+(sugg?'sugg':'')+'"><button data-id="'+e.node.id+'">'+esc(e.node.name)+'<small>'+esc(e.label)+'</small></button>'+
+  (sugg?'':'<a target="_blank" rel="noopener noreferrer" href="'+esc(SOURCES[e.ref][1])+'" title="'+esc(SOURCES[e.ref][0])+'" aria-label="'+esc(e.node.name)+' の出典を開く">↗</a>')+'</div>').join('');
+ const doc=nb(false),sug=nb(true);
+ const sources=n.refs.map(k=>ext(k)).join('');
+ return '<div class="topLine"><button id="focusNode">'+(s.view==='map'?'Focus ◎':'View on map →')+'</button><button class="share">Copy link</button><button class="close" aria-label="詳細を閉じる">×</button></div>'+
+ '<h2 tabindex="-1">'+esc(n.name)+'</h2><div class="meta">'+n.types.join(' + ')+'　/　'+esc(n.place)+'</div>'+
+ '<div class="taglist">'+n.tags.map(t=>tag(t,s.tags.includes(t))).join('')+'</div>'+
+ '<p>'+esc(n.body)+'</p><div class="dlinks">'+sources+'</div>'+
+ '<h3>Connections &nbsp; '+n.degree+'<button data-pivot="'+n.id+'">People　ここからたどる →</button></h3>'+doc+
+ '<h3>Access '+(n.access.length?'<button data-goto="access">窓口一覧 →</button>':'')+'</h3><p>'+esc(n.note)+'</p>'+
+ n.access.map(r=>act(r,true)).join('')+
+ (n.funds.length?'<h3>Funding & Support<button data-goto="funding">支援一覧 →</button></h3>'+n.funds.map(f=>fundCard(f,true)).join(''):'')+
+ (n.dates.length?'<h3>2027 — 2028 <button data-goto="timeline">年表 →</button></h3>'+n.dates.map(d=>'<div class="datesmall"><div class="micro">'+day(d)+' · '+ptype[d[3]]+'</div>'+ext(d[6],d[4])+'</div>').join(''):'')+
+ (sug?'<h3>Suggested &nbsp; / &nbsp; 比較候補</h3>'+sug:'');
+}
+function render(replace=false,preserve=false,silent=false){
+ const nodes=filtered(),n=idx[s.id],isMap=s.view==='map';
+ if(!silent)save(replace);
+ const old=preserve?page.scrollTop:0,railscroll=$('#filterStack').scrollTop,tagscroll=$('#tags').scrollTop;
+ for(const a of $$('nav a')){a.removeAttribute('aria-current');if(a.dataset.view===s.view)a.setAttribute('aria-current','page')}
+ drawFilters(nodes);$('#filterStack').scrollTop=railscroll;$('#tags').scrollTop=tagscroll;
+ panel.hidden=!n;document.body.classList.toggle('inspecting',!!n);
+ if(n){panel.innerHTML=detail(n);panel.scrollTop=0}
+ else panel.replaceChildren();
+ page.hidden=isMap;$('#map').hidden=!isMap;
+ if(flowObserver)flowObserver.disconnect();
+ if(!isMap){
+   page.innerHTML=({index:indexView,funding:fundingView,people:peopleView,access:accessView,timeline:timelineView})[s.view](nodes);page.scrollTop=old;
+   if(s.view==='access'){
+    flowObserver=new ResizeObserver(drawFlow);flowObserver.observe($('.routeDiagram'));drawFlow();
+    if(!preserve&&!s.id&&s.format==='Open Call')page.scrollTop=0;
+   }
+ }else page.replaceChildren();
+ $('#noMap').hidden=nodes.length!==0;
+ if(!nodes.length)$('#noMap').innerHTML=empty;
+ chart.set(nodes,n,s.doc,s.sug,isMap);
+ const all=edges.filter(e=>nodes.includes(e.a)&&nodes.includes(e.b)),solid=all.filter(e=>!e.suggested).length;
+ $('#stats').innerHTML='<b>'+nodes.length+'</b>'+(nodes.length!==items.length?'<em>/</em>'+items.length:'')+' entries';
+ $('#status').textContent=(s.doc||!isMap?solid:0)+' documented　 /　 '+(s.sug||!isMap?all.length-solid:0)+' suggested';
+}
+document.addEventListener('click',async ev=>{
+ const el=ev.target.closest('button,a');if(!el)return;
+ const d=el.dataset;
+ if(el.id==='home'){ev.preventDefault();reset(true)}
+ else if(d.view){ev.preventDefault();change(d.view)}
+ else if(d.id){choose(d.id)}
+ else if(d.cat!==undefined){
+   s.cats=d.cat?(s.cats.includes(d.cat)?s.cats.filter(t=>t!==d.cat):[...s.cats,d.cat]):[];
+   changeFilter();
+ }else if(d.tag){
+   if(el.closest('#details')){Object.assign(s,zero(),{view:'map',tags:[d.tag]})}
+   else s.tags=s.tags.includes(d.tag)?s.tags.filter(t=>t!==d.tag):[...s.tags,d.tag];
+   changeFilter();
+ }else if(el.id==='operator'){s.and=!s.and;changeFilter()}
+ else if(el.id==='clear'||d.reset!==undefined)reset();
+ else if(el.id==='openFilter')mobile(!rail.classList.contains('open'));
+ else if(['mask','apply'].includes(el.id))mobile(false);
+ else if(el.id==='about')$('#guide').showModal();
+ else if(el.classList.contains('close')){if(el.closest('dialog'))$('#guide').close();else choose('')}
+ else if(el.id==='focusNode'){
+   if(!match(idx[s.id]))Object.assign(s,zero(),{only:false});s.view='map';render();chart.focus();
+ }else if(d.pivot||d.pair){
+   const [from,to='']=(d.pair||d.pivot).split(' ');
+   Object.assign(s,zero(),{view:'people',from,to,id:'',only:false});mobile(false);render();
+ }else if(d.fund!==undefined){s.fund=d.fund;s.id='';render()}
+ else if(el.id==='swap'&&s.to){[s.from,s.to]=[s.to,s.from];s.id='';render()}
+ else if(d.goto){
+   const n=idx[s.id];Object.assign(s,zero(),{view:d.goto,q:n.name,fund:'',format:n.access[0]?.[0]||formats[0],kind:'All',year:'All',go:'',id:'',only:false});render();
+ }else if(el.classList.contains('share')){
+   try{await navigator.clipboard.writeText(location.href);el.textContent='Copied';setTimeout(()=>el.textContent='Copy link',1450)}
+   catch{window.prompt('共有リンク',location.href)}
+ }else if(d.sort){s.sort=d.sort;render()}
+ else if(d.year){s.year=d.year;s.id='';render()}
+ else if(d.format){s.format=d.format;s.id='';render(false,true)}
+ else if(d.jump!==undefined){const card=$('#page .route')[Number(d.jump)];if(card){page.scrollTo({top:card.offsetTop-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});card.querySelector('button').focus({preventScroll:true})}}
+ else if(el.id==='solid'||el.id==='dotted'){
+  if(el.id==='solid')s.doc=!s.doc;else s.sug=!s.sug;
+  render(true,true)
+ }
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#hits,.field'))hits.hidden=true});
+$('#guide').onclick=e=>{if(e.target===$('#guide')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}};
+document.addEventListener('change',e=>{
+ const k={from:'from',to:'to',fsort:'fsort',city:'city',sort:'sort',rsort:'rsort',scope:'go',kind:'kind'}[e.target.id];
+ if(!k)return;
+ s[k]=e.target.value;if(k==='from'&&s.from===s.to)s.to='';s.id='';if(k==='city')changeFilter();else render();
+});
+search.addEventListener('input',()=>{s.q=search.value;s.id='';chart.reset();render(true);showHits()});
+search.addEventListener('focus',showHits);
+search.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ const top=hits.querySelector('button');
+ if(e.key==='Enter'&&top&&!hits.hidden){e.preventDefault();top.click()}
+ if(e.key==='ArrowDown'&&top&&!hits.hidden){e.preventDefault();top.focus()}
+});
+document.addEventListener('keydown',e=>{
+ if($('#guide').open||e.isComposing)return;
+ if(e.key==='Escape'){
+  if(!hits.hidden){hits.hidden=true;search.blur()}
+  else if(rail.classList.contains('open'))mobile(false);
+  else if(s.id)choose('');
+  else if(filtersOn())reset();
+ }
+ if(e.key==='/'&&document.activeElement!==search&&!e.metaKey&&!e.ctrlKey){
+  e.preventDefault();if(innerWidth<=760)mobile(true);search.focus();search.select();
+ }
+});
+addEventListener('popstate',()=>{read();mobile(false);render(false,false,true)});
+addEventListener('resize',()=>{if(innerWidth>760)mobile(false)});
+read();render(true,false,true);
+})();

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Q</title>
+<meta name="description" content="電子音楽、オーディオビジュアル、メディアアートの関係図。公演・作品・制作の記録から、作家、企画者、スタジオ、募集窓口をたどる。">
+<meta property="og:title" content="Q">
+<meta property="og:description" content="An interactive map of sound and media art. Artists, organisations, open calls and recordings across 2027–2028.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64'/%3E%3Ctext x='10' y='49' font-size='55' fill='white' font-family='serif'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script defer src="directory.js"></script>
+<script defer src="network.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<header>
+  <h1><a id="home" href="#map" aria-label="Q ホーム">Q</a></h1>
+  <span class="strap">Sound &amp; Media Art</span>
+  <nav aria-label="Views">
+    <a href="#map" data-view="map">Map</a><a href="#index" data-view="index">Index</a><a href="#people" data-view="people">People</a><a href="#access" data-view="access">Access</a><a href="#funding" data-view="funding">Funding</a><a href="#timeline" data-view="timeline">Timeline</a>
+  </nav>
+  <button id="openFilter" aria-expanded="false" aria-controls="filters">Filters <small>＋</small></button>
+  <button id="about">About <span>↗</span></button>
+</header>
+<div id="layout">
+  <button id="mask" aria-label="フィルターを閉じる" hidden></button>
+  <aside id="filters" aria-label="検索と絞り込み">
+    <div class="field">
+      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12.2 12.2 18 18"/></svg>
+      <input type="search" id="search" autocomplete="off" placeholder="Search" aria-label="作家・団体・都市・キーワードを検索" spellcheck="false">
+      <kbd>/</kbd>
+    </div>
+    <div id="hits" hidden></div>
+    <div id="filterStack">
+      <section><h3><i>01</i>Category</h3><div id="cats"></div></section>
+      <section><h3><i>02</i>Location</h3><label class="select place"><select id="city" aria-label="都市・地域"></select></label></section>
+      <section class="tagSection"><h3><i>03</i>Tags <button id="operator" title="いずれか／すべて" aria-label="タグの一致条件を切り替える">OR</button></h3>
+      <div id="tags"></div></section>
+    </div>
+    <div class="clear"><button id="clear">Reset filters <span>↺</span></button><button id="apply">Show results</button></div>
+  </aside>
+  <main>
+    <section id="map" aria-label="3Dの関係図">
+      <canvas id="sky" tabindex="0" aria-label="関係図。ドラッグで回転、スクロールで拡大。検索とIndexから全件を選択できます。"></canvas>
+      <div class="switches">
+        <button id="solid" aria-pressed="true" title="出典のある関係"><i></i>Documented</button>
+        <button id="dotted" aria-pressed="true" title="編集上の比較候補"><i></i>Suggested</button>
+      </div>
+      <div class="controls">
+        <button id="spin" aria-pressed="false" aria-label="自動回転" title="自動回転"><svg width="19" height="19" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-35 12 12)"/><path d="m16 3 3 1-2 3"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></button>
+        <button id="zoomIn" title="拡大" aria-label="拡大">+</button><button id="zoomOut" title="縮小" aria-label="縮小">−</button>
+        <button id="recenter" title="視点を戻す" aria-label="視点を戻す"><svg width="16" height="16" viewBox="0 0 20 20"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/></svg></button>
+      </div>
+      <div class="tips"><span>Drag <em>回転</em></span><span class="desktop">Scroll <em>拡大</em></span><span class="touch">Pinch <em>拡大</em></span><span>Select <em>詳細</em></span></div>
+      <div id="scale">100%</div>
+      <div id="tooltip" hidden></div>
+      <div class="nothing" id="noMap" hidden></div>
+    </section>
+    <section id="page" aria-label="リスト" hidden></section>
+  </main>
+  <aside id="details" aria-label="詳細" hidden></aside>
+</div>
+<footer><div id="stats" aria-live="polite"></div><div class="status" id="status"></div><span class="date">Updated <time datetime="2026-12-27">2026.12.27</time></span></footer>
+<dialog id="guide">
+  <button class="close" aria-label="閉じる">×</button>
+  <div class="eyebrow">Q &nbsp; / &nbsp; About</div>
+  <h2>Sound &amp; Media Art</h2>
+  <p>公演のラインナップ、レコードの参加名義、展示の制作クレジットから、人と場所の関係を読むための地図です。</p>
+  <h3>Map &nbsp; / &nbsp; 関係図</h3>
+  <p>白い点を選ぶと、その名前につながる線と出典が表示されます。実線は記録のある関係、破線は作風や発表方法から選んだ比較候補です。共演や過去の掲載は、現在の契約や推薦を意味しません。</p>
+  <p>点の配置は関連する活動を近くに置いた模式図です。大きな点と文字は主な拠点を示します。周囲の細かい粒子は図の質感で、人数や評価を表しません。ドラッグまたは矢印キーで回転、ホイールやピンチで拡大できます。</p>
+  <h3>Index &nbsp; / &nbsp; 索引</h3>
+  <p>カテゴリは複数選べます。タグのORはいずれか、ANDはすべてに一致する項目を表示。Locationは拠点や活動と関係の深い地域です。Curatorsにはディレクターや企画に関わるエージェントも含め、役割を各項目に記しました。</p>
+  <h3>People &nbsp; / &nbsp; 人と企画のつながり</h3>
+  <p>起点を選ぶと、公開記録で直接つながる項目と、一つの企画や団体を介してつながる人物を表示します。行き先を指定すると、出典のある最短経路を表示します。面識や紹介の可否は推定しません。</p>
+  <h3>Funding &nbsp; / &nbsp; 助成と支援</h3>
+  <p>作家への賞金・制作費と、団体の運営支援、共同制作、受付条件を分けて掲載。「外部制度」は活動地域や目的から選んだ参考情報で、記載団体への交付実績を示しません。「未確認」は参照先に一律の条件を見つけられなかった場合に用いています。</p>
+  <h3>Access &nbsp; / &nbsp; 窓口</h3>
+  <p>送るものや目的から、募集要項、提出先、主催者の記録に進めます。出演依頼は主催者が作家を呼ぶための窓口です。資料や一般連絡先に、デモや出演応募を受け付ける保証はありません。</p>
+  <h3>Timeline &nbsp; / &nbsp; 会期と締切</h3>
+  <p>日付は開催地の現地時間です。タイムゾーンまで公表された締切は日本時間も併記しました。破線のReviewは次の情報を確認する目安で、主催者の予定ではありません。</p>
+  <p class="fine">2026年12月27日時点の公開資料による独立した選集です。全所属作家を網羅するものではありません。最新の担当、応募資格、日程は各項目の出典でご確認ください。</p>
+</dialog>
+<noscript>Q — 関係図と索引を表示するにはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>
