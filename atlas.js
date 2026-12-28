@@ -11,34 +11,81 @@ const ptype={Deadline:'締切',Opens:'受付開始',Event:'開催',News:'公式�
 const captions={unfixed:'期日未定',enquire:'研究相談',rolling:'随時・要確認',cancelled:'公募中止',any:'通年受付',watch:'次回確認',form:'投稿フォーム',policy:'提出要項',closed:'募集終了',archive:'資料・記録',book:'出演依頼',info:'案内・相談'};
 const deadlines={...{"qaes":["2026-11-04","2027-01-06","2027-01-06T23:59:59+01:00","Europe/Berlin","23:59 CET（日本 1/7 7:59）"],"qcms":["","2027-01-06","2027-01-06T23:59:59Z","Europe/London","23:59 GMT（日本 1/7 8:59）"],"qpear":["","2027-01-27","2027-01-27T16:00:00Z","Europe/London","16:00 GMT（日本 1/28 1:00）"],"qnmh":["","2027-02-01","2027-02-01T23:59:59+01:00","Europe/Oslo","23:59 CET（日本 2/2 7:59）"],"qadapt":["","2027-02-08","","Europe/London"],"qjam":["","2027-01-07","2027-01-07T23:59:59+09:00","Asia/Tokyo","23:59 JST"],"qjunt":["2026-12-02","2027-01-08","","Asia/Tokyo","必着・早期終了あり"],"qjpsych":["2026-11-30","2027-01-08","","Asia/Tokyo","必着・早期終了あり"],"qusp":["2026-12-18","2027-01-05","2027-01-05T23:59:59Z","America/Sao_Paulo","23:59 UTC（日本 1/6 8:59）・EURAXESS掲載時刻"],"qmetra":["","2027-01-11","","Europe/Vienna"],"qucph":["","2027-01-17","2027-01-17T23:59:59+01:00","Europe/Copenhagen","23:59 CET（日本 1/18 7:59）・転載情報"],"qmpd":["","2027-01-20","2027-01-20T23:59:59+01:00","Europe/Berlin","23:59 CET（日本 1/21 7:59）・EURAXESS掲載時刻"],"qaist":["2026-12-14","2027-03-31","","Asia/Tokyo","必着・決定次第終了"],"qhisai":["2026-12-02","2026-12-28","","Asia/Tokyo","必着・時刻未記載"],"qkog":["2026-12-06","2027-01-06","2027-01-06T18:00:00+09:00","Asia/Tokyo","18:00 JST"],"qlig":["2026-11-15","2027-01-10","","Europe/Berlin","原文 midnight CET・時刻の解釈に注意"],"qaiav":["2026-12-01","2027-01-17","2027-01-17T23:59:59+09:00","Asia/Tokyo","23:59 JST"],"qhet":["","2027-01-31","","Europe/Amsterdam","23:59・タイムゾーン記載なし"],"qmiy":["2027-01-06","2027-02-20","2027-02-20T17:00:00+09:00","Asia/Tokyo","17:00 JST"],"qkake":["","2027-01-06","2027-01-06T12:00:00+09:00","Asia/Tokyo","正午 JST"],"qact":["2027-01-07","2027-02-10","2027-02-10T18:00:00+09:00","Asia/Tokyo","18:00 JST","2027-01-07T10:00:00+09:00"],"qflem":["","2027-04-02","","America/New_York"]},...{"eva":["","2027-01-11","","Europe/London"],"evaw":["","2027-02-22","","Europe/London"],"pcahe":["","2027-01-15",""],"pcah":["","2027-03-26",""],"sys":["2026-11-16","2027-02-07","","Europe/Helsinki"],"aims":["","2027-03-12","","Europe/Oslo"],"nime":["2026-12-21","2027-01-24","2027-01-24T23:59:59-12:00"],"nimefull":["2026-12-21","2027-01-31","2027-01-31T23:59:59-12:00"],"exp":["","2027-04-05","2027-04-05T23:59:59-12:00"],"expfull":["","2027-04-20","2027-04-20T23:59:59-12:00"],"dem":["2027-01-15","2027-04-15","2027-04-15T23:59:59-12:00","Etc/GMT+12"]},av:['2026-11-14','2027-01-10',''],son:['2026-12-10','2027-01-17','2027-01-17T23:59:59+01:00'],ven:['2026-12-15','2027-01-17',''],mut:['2026-11-17','2027-01-24','2027-01-24T23:59:59-05:00'],ars:['2027-01-07','2027-03-03','2027-03-03T17:00:00+01:00']};
 const formats=unique(['Open Call','Conference','PhD','Research','Postdoc','Residency','Grant',...ACCESS.map(r=>r[0])]);
-const items=NODES.map(([id,name,types,place,tags,body,note,refs],i)=>({
+const catalog=NODES.map(([id,name,types,place,tags,body,note,refs],i)=>({
  id,name,types:types.split('+'),place,loc:place.split(' / '),tags:tags.split(','),body,note,refs:refs.split(' '),i,
  access:ACCESS.filter(r=>r[1]===id),dates:DATES.filter(r=>r[2]===id),links:[],primary:i<27
 }));
-const idx=Object.fromEntries(items.map(n=>[n.id,n]));
-const edges=EDGES.map(([pair,label,ref])=>{
+const idx=Object.fromEntries(catalog.map(n=>[n.id,n]));
+const graph=EDGES.map(([pair,label,ref])=>{
  const [a,b]=pair.split(' ').map(id=>idx[id]), suggested=ref==='~';
- a.links.push({from:a,node:b,label,ref,suggested}); b.links.push({from:b,node:a,label,ref,suggested});
  return {a,b,suggested,label,ref};
 });
-const aliases={nime:'学会 New Interfaces for Musical Expression',icm:'ICMPC ESCOM',sys:'SysMus 2027',dem:'Dementia Lab',ky:'吉田慧悟',abe:'阿部一直',dm:'真鍋大度',we:'WeSA Seoul 韓国 ソウル',ven:'Venice Biennale ヴェネツィア',mus:'Venice Biennale',lb:'LB Agency',sim:'Simple Productions',ike:'池田亮司',nobu:'ノブ',jp:'ムテック',mu:'ムテック',plus:'ソナー',son:'ソナー',cod:'codexrec',fold:'fold.ldn',outer:'outer_agency',180:'180.studios',ir:'イカーム パリ',ars:'アルスエレクトロニカ',prix:'アルスエレクトロニカ'};
+const aliases={mari:'MAREAM MariTomita Mari Tomita mari_tomita マリ トミタ DJ Producer',rinko:'RinkoOka Oka Rinko 岡倫子 岡 倫子 NeuroMusicLab Neuro Music Lab Keio University vocal aesthetics empirical aesthetics cognitive neuroscience of aesthetics phonaesthetics',nime:'学会 New Interfaces for Musical Expression',icm:'ICMPC ESCOM',sys:'SysMus 2027',dem:'Dementia Lab',ky:'吉田慧悟',abe:'阿部一直',dm:'真鍋大度',we:'WeSA Seoul 韓国 ソウル',ven:'Venice Biennale ヴェネツィア',mus:'Venice Biennale',lb:'LB Agency',sim:'Simple Productions',ike:'池田亮司',nobu:'ノブ',jp:'ムテック',mu:'ムテック',plus:'ソナー',son:'ソナー',cod:'codexrec',fold:'fold.ldn',outer:'outer_agency',180:'180.studios',ir:'イカーム パリ',ars:'アルスエレクトロニカ',prix:'アルスエレクトロニカ'};
 const placeJP={Frankfurt:'フランクフルト',Cambridge:'ケンブリッジ',Yokohama:'横浜',Vienna:'ウィーン',Copenhagen:'コペンハーゲン',Wako:'和光',Tsu:'津市',Miyako:'宮古',Mine:'美祢',Helsinki:'ヘルシンキ',Oslo:'オスロ',Leipzig:'ライプツィヒ',London:'ロンドン',Berlin:'ベルリン',Tokyo:'東京',Paris:'パリ',Amsterdam:'アムステルダム',Barcelona:'バルセロナ',Montréal:'モントリオール',Linz:'リンツ',Venice:'ベネチア',Seoul:'ソウル'};
-items.forEach(n=>{
- n.degree=n.links.filter(e=>!e.suggested).length;
+const trash=personalTrash(esc,refreshVisibility),alive=trash.visible,bin=trash.button;
+let items,edges,names;
+catalog.forEach(n=>{
  if(n.access.some(a=>['Open Call','Conference'].includes(a[0])))n.tags.push('Open Call');
  if(n.access.some(a=>a[0]==='Album / EP')&&!n.tags.includes('Album'))n.tags.push('Album');
  if(n.access.some(a=>a[0]==='Demo')&&!n.tags.includes('Demo'))n.tags.push('Demo');
  n.funds=FUNDS.filter(f=>f[0].split(' ').includes(n.id));
  if(n.funds.some(f=>f[1]==='作家・研究者向け')&&!n.tags.includes('Funding'))n.tags.push('Funding');
  n.tags=unique(n.tags);
- n.search=norm([n.name,...n.loc.flatMap(c=>PLACES[c]?.slice(2,4)||[]),...((VENUES[n.id]||[]).slice(0,2)),n.types.includes('Conference')?'学会 論文 研究':'',...n.funds.flatMap(f=>f.slice(1,6)),n.place,aliases[n.id],...n.loc.map(p=>placeJP[p]),...n.types,...n.tags,n.body,n.note,...n.access.flat(),...n.links.map(e=>e.label),...n.dates.map(d=>d[4])].join(' '));
+ trash.register(n,'node:'+n.id,n.name,n.types.join(' / '),n.tags);
 });
-const tags=unique(['Open Call','Conference','AV','Funding','PhD','Postdoc','Residency','Grant','EEG','Neuroaesthetics','Album','Demo','Mix','Booking','Techno','Installation','Sound Art','Radio','Spatial','Research',...items.flatMap(n=>n.tags)]);
-const cities=unique(items.flatMap(n=>n.loc)).sort(az);
+for(const e of graph){
+ const pair=[e.a.id,e.b.id].sort().join(':');
+ trash.register(e,'edge:'+pair,e.a.name+' — '+e.b.name,'Connection',[e.suggested?'Suggested':'Documented',e.label]);
+}
+for(const r of ACCESS)trash.register(r,'route:'+r.slice(0,4).join('|'),idx[r[1]].name+' · '+r[2],'Access',[r[0],...idx[r[1]].tags.filter(t=>t!==r[0])]);
+for(const f of FUNDS)trash.register(f,'fund:'+f.slice(0,4).join('|'),f[3]+' · '+f[2],'Funding',[f[1],...f[0].split(' ').map(k=>idx[k].name)]);
+for(const d of DATES)trash.register(d,'date:'+[d[0],d[2],d[3],d[4]].join('|'),idx[d[2]].name+' · '+d[4],'Timeline',[d[0],ptype[d[3]]]);
+// Application dates follow the corresponding call. Separate events and review reminders stay independent.
+const dateOwners=new Map();
+for(const d of DATES){
+ const slot={Opens:0,Deadline:1}[d[3]];
+ if(slot===undefined&&d[3]!=='Residency')continue;
+ const eligible=idx[d[2]].access.filter(r=>deadlines[r[3]]&&
+  (d[3]==='Residency'?r[5]===d[6]||r[0]==='Residency':deadlines[r[3]][slot]===d[0]));
+ const owners=eligible.length>1?eligible.filter(r=>r[5]===d[6]):eligible;
+ if(owners.length===1)dateOwners.set(d,owners[0]);
+}
+const dateVisible=d=>alive(d)&&(!dateOwners.has(d)||alive(dateOwners.get(d)));
+// Rebuild every derived list from the same visible records, leaving the original tags intact.
+function rebuild(){
+ items=catalog.filter(alive);
+ names=items.slice().sort((a,b)=>az(a.name,b.name));
+ edges=graph.filter(e=>alive(e)&&alive(e.a)&&alive(e.b));
+ for(const n of catalog){
+  n.links=[];
+  n.access=ACCESS.filter(r=>r[1]===n.id&&alive(r));
+  n.dates=DATES.filter(d=>d[2]===n.id&&dateVisible(d));
+  n.funds=FUNDS.filter(f=>f[0].split(' ').includes(n.id)&&alive(f));
+ }
+ for(const {a,b,label,suggested,ref} of edges){
+  a.links.push({from:a,node:b,label,ref,suggested});
+  b.links.push({from:b,node:a,label,ref,suggested});
+ }
+ for(const n of items){
+  n.degree=n.links.filter(e=>!e.suggested).length;
+  n.search=norm([n.name,...n.loc.flatMap(c=>PLACES[c]?.slice(2,4)||[]),...((VENUES[n.id]||[]).slice(0,2)),n.types.includes('Conference')?'学会 論文 研究':'',...n.funds.flatMap(f=>f.slice(1,6)),n.place,aliases[n.id],...n.loc.map(p=>placeJP[p]),...n.types,...n.tags,n.body,n.note,...n.access.flat(),...n.links.map(e=>e.label),...n.dates.map(d=>d[4])].join(' '));
+ }
+}
+function refreshVisibility(){
+ const scroll=panel.scrollTop;
+ hits.hidden=true;
+ rebuild();
+ if((s.peer&&!between(idx[s.id],idx[s.peer]))||(s.offer&&!idx[s.id]?.access.some(r=>offerKey(r)===s.offer)))s.id=s.peer=s.offer='';
+ render(true,true);
+ if(!panel.hidden)panel.scrollTop=scroll;
+}
+rebuild();
+const tags=unique(['Open Call','Conference','AV','Funding','PhD','Postdoc','Residency','Grant','EEG','Neuroaesthetics','Album','Demo','Mix','Booking','Techno','Installation','Sound Art','Radio','Spatial','Research',...catalog.flatMap(n=>n.tags)]);
+const cities=unique(catalog.flatMap(n=>n.loc)).sort(az);
 const zero=()=>({cats:[],tags:[],and:false,q:'',city:''});
 let s={...zero(),track:'',phase:'',csort:'date',from:'ky',to:'',fund:'',fsort:'kind',view:'map',id:'',format:'Open Call',year:'All',kind:'All',sort:'name',rsort:'route',go:'',doc:true,sug:true,only:false};
 const layout=$('#layout'),page=$('#page'),panel=$('#details'),rail=$('#filters'),search=$('#search'),hits=$('#hits');
-const chart=new Network($('#sky'),items,edges,choose,openPair);
+const chart=new Network($('#sky'),catalog,graph,choose,openPair);
 const globe=new Globe($('#world'),showArea,showArc,()=>choose(''));
 const pick=(values,selected)=>values.map(v=>'<option '+(v===selected?'selected':'')+'>'+esc(v)+'</option>').join('');
 const tag=(t,sel=false)=>'<button class="tag" data-tag="'+esc(t)+'" aria-pressed="'+sel+'">'+esc(t)+'</button>';
@@ -93,7 +140,7 @@ function choose(id,offer=''){
  s.peer='';s.offer=offer;
  if(!id){if(s.id||s.pin||s.arc){s.id=s.pin=s.arc='';render(false,true)}return}
  s.pin=s.arc='';
- if(!Object.hasOwn(idx,id))return;
+ if(!Object.hasOwn(idx,id)||!alive(idx[id]))return;
  if(!match(idx[id])&&s.view!=='people')Object.assign(s,zero(),{only:false});
  s.id=id;mobile(false);render(false,true);
  panel.scrollTop=0;panel.querySelector('h2').focus({preventScroll:true});
@@ -110,7 +157,7 @@ function drawFilters(nodes){
  $('#apply').textContent='Show '+nodes.length+' →';
  $('#cats').innerHTML=[['','All'],...Object.entries(categories)].map(([v,name])=>
   '<button data-cat="'+v+'" aria-pressed="'+(v?s.cats.includes(v):!s.cats.length)+'">'+name+'<small>'+(v?items.filter(n=>n.types.includes(v)).length:total)+'</small></button>').join('');
- $('#tags').innerHTML=tags.map(t=>tag(t,s.tags.includes(t))).join('');
+ $('#tags').innerHTML=trash.tag()+tags.map(t=>tag(t,s.tags.includes(t))).join('');
  $('#operator').textContent=s.and?'AND':'OR';$('#operator').toggleAttribute('data-and',s.and);
  $('#city').innerHTML='<option value="">All locations</option>'+pick(cities,s.city);
  for(const [id,value] of [['solid',s.doc],['dotted',s.sug]])$('#'+id).setAttribute('aria-pressed',value);
@@ -128,7 +175,7 @@ function indexView(nodes){
  const comparator={name:(a,b)=>az(a.name,b.name),city:(a,b)=>az(a.place,b.place),type:(a,b)=>az(a.types[0],b.types[0]),links:(a,b)=>b.degree-a.degree};
  const rows=nodes.slice().sort((a,b)=>comparator[s.sort](a,b)||az(a.name,b.name));
  return header('Index',rows.length,sort)+'<div class="bar">'+['name','type','city','links'].map(k=>'<button data-sort="'+k+'">'+(k==='links'?'Links':ordering[k])+(s.sort===k?(k==='links'?' ↓':' ↑'):'')+'</button>').join('')+'</div>'+
- (rows.map(n=>'<button class="indexrow '+(s.id===n.id?'chosen':'')+'" data-id="'+n.id+'"><span>'+esc(n.name)+'<em class="touch">'+esc(n.place)+'</em></span><span>'+n.types.join(' / ')+'</span><span>'+esc(n.place)+'</span><small>'+n.degree+'</small></button>').join('')||empty);
+ (rows.map(n=>'<div class="indexEntry"><button class="indexrow '+(s.id===n.id?'chosen':'')+'" data-id="'+n.id+'"><span>'+esc(n.name)+'<em class="touch">'+esc(n.place)+'</em></span><span>'+n.types.join(' / ')+'</span><span>'+esc(n.place)+'</span><small>'+n.degree+'</small></button>'+bin(n)+'</div>').join('')||empty);
 }
 function state(r){
  const k=r[3],d=deadlines[k];
@@ -145,7 +192,7 @@ function badge(r){
 }
 function act(r,compact=false){
  const [format,id,name,key,note,ref,qual,amount,extra=[]]=r,n=idx[id],add=k=>k===ref?'':ext(k);
- return '<article class="route"><div class="rtitle">'+(compact?'<strong>'+esc(name)+'</strong>':link(n))+badge(r)+'</div>'+
+ return '<article class="route"><div class="rtitle">'+(compact?'<strong>'+esc(name)+'</strong>':link(n))+badge(r)+bin(r)+'</div>'+
  (compact?'':'<div class="asource">'+esc(name)+' &nbsp; / &nbsp; '+esc(n.place)+'</div>')+(qual?'<div class="callline">'+esc(qual)+'<br>'+esc(amount)+'</div>':'')+'<p>'+esc(note)+'</p>'+(deadlines[key]?.[4]?'<div class="tiny">'+esc(deadlines[key][4])+'</div>':'')+'<div class="dlinks">'+ext(ref)+extra.map(k=>ext(k)).join('')+
  ({nime:add('nart')+add('npap')+add('nmus'),pcah:add('pcah'),dem:add('demp'),eva:key==='eva'?add('evap'):add('eva'),icm:add('icm'),mu:key==='av'?add('avform'):'',mus:add('vef'),prix:add('prx'),we:add('we'),jp:key==='watch'?add('mua'):'',nts:key==='watch'?add('ntc'):'',plus:add('sonn'),bul:add('bub'),cod:add('code')}[id]||'')+'</div>'+(compact?'':'<button class="supportJump" data-id="'+id+'">詳細・支援条件 →</button>')+'</article>';
 }
@@ -163,7 +210,7 @@ const phaseOf=r=>{
 const offerKey=r=>r[1]==='jsps'&&r[3]==='watch'?(r[2].includes('DC1')?'dc':'pd'):r[3];
 function callRows(nodes){
  const ids=new Set(nodes.map(n=>n.id));
- return ACCESS.filter(r=>ids.has(r[1])&&Object.hasOwn(tracks,trackOf(r))&&(!s.phase||s.phase===phaseOf(r)));
+ return ACCESS.filter(r=>alive(r)&&ids.has(r[1])&&Object.hasOwn(tracks,trackOf(r))&&(!s.phase||s.phase===phaseOf(r)));
 }
 function callMoney(r){
  if(r[7])return r[7];
@@ -194,7 +241,7 @@ function callsView(nodes){
    '<div class="callbody"><div class="callorg"><span>'+esc(track)+'</span>　/　'+esc(n.place)+(country?' · '+esc(country):'')+'</div>'+
    '<h4><button class="openCall" data-offer="'+esc(offerKey(r))+'" aria-label="'+esc(n.name+' · '+title)+'" data-id="'+id+'">'+esc(n.name)+'</button></h4><div class="calltitle">'+esc(title)+'</div>'+
    (amount?'<p class="callamt">'+esc(amount)+'</p>':'')+
-   '<span class="rowarrow" aria-hidden="true">＋</span></div></article>';
+   '<span class="rowarrow" aria-hidden="true">＋</span></div>'+bin(r)+'</article>';
  }).join('')+'</section>';
 }
 
@@ -227,7 +274,7 @@ function drawFlow(){
 }
 function accessView(nodes){
  const ids=new Set(nodes.map(n=>n.id));
- const rows=ACCESS.filter(r=>ids.has(r[1])&&(!s.go||state(r).active));
+ const rows=ACCESS.filter(r=>alive(r)&&ids.has(r[1])&&(!s.go||state(r).active));
  const matches=(r,f)=>r[0]===f||(f==='Residency'&&trackOf(r)==='Residency');
  const count=f=>rows.filter(r=>matches(r,f)).length;
  let chosen=rows.filter(r=>matches(r,s.format));
@@ -244,7 +291,7 @@ function day(d){
  return d[0].replaceAll('-','.')+(d[1]?' – '+d[1].slice(5).replace('-','.'):'');
 }
 function timelineView(nodes){
- const ids=new Set(nodes.map(n=>n.id)),dates=DATES.filter(d=>ids.has(d[2])&&(s.year==='All'||d[0].startsWith(s.year))&&(s.kind==='All'||s.kind===d[3]));
+ const ids=new Set(nodes.map(n=>n.id)),dates=DATES.filter(d=>dateVisible(d)&&ids.has(d[2])&&(s.year==='All'||d[0].startsWith(s.year))&&(s.kind==='All'||s.kind===d[3]));
  let h=header('Timeline',dates.length,'<div class="pills">'+['All','2026','2027','2028'].map(y=>'<button data-year="'+y+'" aria-pressed="'+(s.year===y)+'">'+y+'</button>').join('')+'</div>')+
  '<div class="pathTools"><label class="select"><select id="kind" aria-label="日程の種類"><option value="All">All dates</option>'+Object.entries(ptype).map(([k,v])=>'<option '+(s.kind===k?'selected':'')+' value="'+k+'">'+k+' · '+v+'</option>').join('')+'</select></label><div>Local time</div></div>'+
  '<div class="timekey"><span>●　公式日程</span><span>○　確認の目安・未発表</span></div>';
@@ -253,7 +300,7 @@ function timelineView(nodes){
   h+='<section class="month"><h3>'+ym.slice(0,4)+'<b>'+ym.slice(5)+'</b></h3><div>';
   for(const d of dates.filter(d=>d[0].startsWith(ym))){
    const [start,end,id,k,name,note,ref]=d;
-   h+='<article class="when '+(k==='Review'?'review':'')+'"><div class="whenTime"><time datetime="'+start+'">'+day(d)+'</time><span class="micro">'+k+' / '+ptype[k]+'</span></div><div class="rtitle">'+link(idx[id])+'<span class="flag">'+esc(idx[id].place)+'</span></div><div class="whenTitle">'+esc(name)+'</div><p>'+esc(note)+'</p>'+ext(ref,k==='Review'?'参考資料':'日程・募集情報')+'</article>';
+   h+='<article class="when '+(k==='Review'?'review':'')+'"><div class="whenTime"><time datetime="'+start+'">'+day(d)+'</time><span class="micro">'+k+' / '+ptype[k]+'</span>'+bin(d)+'</div><div class="rtitle">'+link(idx[id])+'<span class="flag">'+esc(idx[id].place)+'</span></div><div class="whenTitle">'+esc(name)+'</div><p>'+esc(note)+'</p>'+ext(ref,k==='Review'?'参考資料':'日程・募集情報')+'</article>';
   }
   h+='</div></section>';
  }
@@ -261,7 +308,27 @@ function timelineView(nodes){
 }
 const isPerson=n=>n.types.some(t=>t==='Curator'||t==='Artist'||t==='Researcher');
 const documented=n=>n.links.filter(e=>!e.suggested).sort((a,b)=>az(a.node.name,b.node.name));
-const names=items.slice().sort((a,b)=>az(a.name,b.name));
+let personQuery='';
+function findPeople(){
+ const results=$('#personMatches');
+ if(!results)return;
+ const q=norm(personQuery.trim());
+ results.hidden=!q;
+ if(!q){results.replaceChildren();return}
+ const matches=names.filter(n=>isPerson(n)&&q.split(/\s+/).every(word=>norm(n.name+' '+(aliases[n.id]||'')).includes(word)));
+ results.innerHTML=matches.map(n=>'<div class="personHit"><button data-id="'+n.id+'">'+esc(n.name)+' <small>'+esc(({mari:'MAREAM',rinko:'岡倫子'})[n.id]||n.types.join(' / '))+'</small></button>'+
+  '<button data-pivot="'+n.id+'">起点</button><button data-pair="'+s.from+' '+n.id+'" '+(n.id===s.from?'disabled':'')+'>行き先</button>'+bin(n)+'</div>').join('')||'<p class="tiny">一致する人物がいません。</p>';
+}
+page.addEventListener('input',e=>{
+ if(e.target.id==='personSearch'){personQuery=e.target.value;findPeople()}
+});
+page.addEventListener('keydown',e=>{
+ if(e.target.id!=='personSearch'||e.isComposing)return;
+ if(e.key==='Enter')$('#personMatches [data-id]')?.click();
+ if(e.key==='Escape'&&personQuery){
+  e.preventDefault();e.stopPropagation();personQuery=e.target.value='';findPeople();
+ }
+});
 function selector(k,current,caption){
  const options=(nodes,label)=>'<optgroup label="'+label+'">'+nodes.map(n=>'<option value="'+n.id+'" '+(current===n.id?'selected':'')+'>'+esc(n.name)+'</option>').join('')+'</optgroup>';
  return '<label><span class="micro">'+caption+'</span><span class="select"><select id="'+k+'" aria-label="'+caption+'">'+(k==='to'?'<option value="">つながる人を一覧</option>':'')+options(names.filter(isPerson),'People')+options(names.filter(n=>!isPerson(n)),'Organisations & projects')+'</select></span></label>';
@@ -288,22 +355,24 @@ function pivot(n){
  return '<button data-pivot="'+n.id+'" class="pivot" aria-label="'+esc(n.name)+' を起点にする" title="ここを起点にする">◎</button>';
 }
 function personButton(n){
- return '<div class="pname">'+link(n)+pivot(n)+'</div>';
+ return '<div class="pname">'+link(n)+pivot(n)+bin(n)+'</div>';
 }
 function proof(e){
  return '<button class="proof" data-rel="'+e.from.id+' '+e.node.id+'">'+esc(e.label)+'　→</button>';
 }
 function peopleView(nodes){
+ if(!items.length)return header('People',0)+'<p class="nothing">表示できる項目がありません。<button data-trash-open>Trashを開く</button></p>';
  const a=idx[s.from],b=idx[s.to],direct=documented(a);
  const seen=new Set(direct.map(e=>e.node));seen.add(a);
  const indirect=direct.map(e=>({via:e,ends:documented(e.node).filter(t=>!seen.has(t.node)&&isPerson(t.node)&&nodes.includes(t.node))})).filter(x=>x.ends.length);
  const connected=direct.filter(e=>nodes.includes(e.node));
  const total=unique([...connected.map(e=>e.node),...indirect.flatMap(x=>x.ends.map(e=>e.node))]).length;
  const paths=b?pathsFrom(a,b):[];
- let h=header('People',b?(paths.length?paths[0].length+' steps':'—'):total,'<button class="share">Copy link</button>')+
+ let h=header('People',b?(paths.length?paths[0].length+(paths[0].length===1?' step':' steps'):'—'):total,'<button class="share">Copy link</button>')+
  '<p class="tiny">公開された出演・企画・制作・研究の記録をたどります。線は記録上の接点を示し、面識や紹介の可否は推定しません。</p>'+
+ '<div class="personFind"><label><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12.2 12.2 18 18"/></svg><input type="search" id="personSearch" value="'+esc(personQuery)+'" autocomplete="off" spellcheck="false" placeholder="名前・活動名で検索" aria-label="People 名前・活動名で検索" aria-controls="personMatches"></label><div id="personMatches" aria-live="polite" hidden></div></div>'+
  '<div class="fromto">'+selector('from',a.id,'From · 起点')+'<button id="swap" title="起点と行き先を入れ替える" aria-label="入れ替え" '+(!b?'disabled':'')+'>⇄</button>'+selector('to',s.to,'To · 行き先')+'</div>'+
- '<div class="hints"><span>◎ で起点を変更　線・説明で関係の詳細へ</span>'+(b?'<button data-pivot="'+a.id+'">一覧に戻る ↺</button>':'<button data-pair="car 180">例　Carin Abdulá → 180 Studios</button>')+'</div>';
+ '<div class="hints"><span>◎ で起点を変更　線・説明で関係の詳細へ</span>'+(b?'<button data-pivot="'+a.id+'">一覧に戻る ↺</button>':!alive(idx.car)||!alive(idx['180'])?'':'<button data-pair="car 180">例　Carin Abdulá → 180 Studios</button>')+'</div>';
  if(b){
   if(filtersOn())h+='<p class="tiny">2点間の検索では全件の記録を使用します。</p>';
   if(a===b)return h+'<p class="nothing">別の行き先を選んでください。</p>';
@@ -319,13 +388,13 @@ function peopleView(nodes){
 const fundTypes=['作家・研究者向け','給与・雇用','運営支援','制作・協働','窓口・条件','外部制度'];
 function fundCard(f,compact=false){
  const [ids,kind,year,who,amount,note,refs]=f,external=kind==='外部制度';
- const members=ids.split(' ').map(k=>idx[k]);
- return '<article class="route grant"><div class="micro">'+esc(kind)+'　/　'+esc(year)+'</div><h4>'+esc(who)+'</h4><div class="money">'+esc(amount)+'</div><p>'+esc(note)+'</p>'+
+ const members=ids.split(' ').map(k=>idx[k]).filter(alive);
+ return '<article class="route grant"><div class="micro grantType">'+bin(f)+esc(kind)+'　/　'+esc(year)+'</div><h4>'+esc(who)+'</h4><div class="money">'+esc(amount)+'</div><p>'+esc(note)+'</p>'+
  (compact?'':'<div class="benefits"><span>'+(external?'関連候補':'関連項目')+'</span>'+members.map(n=>link(n)).join('')+'</div>')+
  '<div class="dlinks">'+refs.split(' ').map(k=>ext(k)).join('')+'</div></article>';
 }
 function fundingView(nodes){
- const available=FUNDS.filter(f=>f[0].split(' ').some(k=>nodes.includes(idx[k])));
+ const available=FUNDS.filter(f=>alive(f)&&f[0].split(' ').some(k=>nodes.includes(idx[k])));
  const shown=available.filter(f=>!s.fund||f[1]===s.fund);
  if(s.fsort==='name')shown.sort((a,b)=>az(a[3],b[3]));
  if(s.fsort==='entry')shown.sort((a,b)=>az(idx[a[0].split(' ')[0]].name,idx[b[0].split(' ')[0]].name));
@@ -347,6 +416,9 @@ function openPair(e,anchor){
 }
 function relationship(a,b,e){
  const contexts={
+ 'mari rinko':'2026年、東京・代官山のFILで開かれた《Dot Area》の制作支援を担当。IRCAM Forumの展示記録には、2人の名前が同じ制作クレジットに並ぶ。',
+ 'ky rinko':'《liberated frequencies》は脳波の変化に応じて音が変わる作品。IRCAM Forumの記録では吉田慧悟と岡倫子を共同作家として掲載し、《Dot Area》全体では岡の制作支援も記している。',
+ 'ky mari':'Mari Tomitaは吉田慧悟による《Dot Area》に制作支援として参加。IRCAM Forumの展示記録から、会場のFILやほかの制作メンバーもたどれる。',
  'aes fitch':'フランクフルトでの美学会議の招待者から、ウィーンのリズム研究と脳波のポスドク公募に進める。会議への応募と研究職の応募はそれぞれ別に行う。',
  'harrison pearce':'計算モデルで和声の知覚理論を検証した共著者。ケンブリッジのMusic AIとロンドンの音楽知覚の募集で、各人の指導テーマと資金条件を比較できる。',
  'lg ir':'2025年のパリでの発表記録。Kieran McAuliffeは2027年の滞在制作でライブ立体音響の課題に関わっている。',
@@ -417,7 +489,7 @@ function areaPanel(nodes){
  const p=PLACES[pin],members=nodes.filter(n=>n.loc.includes(pin)).sort((a,b)=>Number(!!VENUES[b.id])-Number(!!VENUES[a.id])||az(a.name,b.name));
  const entry=n=>{
   const v=VENUES[n.id];
-  return '<div class="pinEntry"><button class="areaRow" data-id="'+n.id+'">'+esc(n.name)+'<small>'+esc(v?v[0]+' · '+v[1]:n.types.join(' / ')+' · 活動地域')+'</small></button>'+(v?mapsLink(v[1],'地図'):'')+'</div>';
+  return '<div class="pinEntry"><button class="areaRow" data-id="'+n.id+'">'+esc(n.name)+'<small>'+esc(v?v[0]+' · '+v[1]:n.types.join(' / ')+' · 活動地域')+'</small></button>'+(v?mapsLink(v[1],'地図'):'')+bin(n)+'</div>';
  };
  return head+'<h2 tabindex="-1">'+esc(pin)+'</h2><div class="meta">'+esc(p[2])+' · '+esc(p[3])+'　/　'+members.length+' entries</div><div class="placelinks">'+mapsLink(placeQuery(pin))+'<button data-citylist="'+esc(pin)+'">Index →</button></div>'+mapPreview(placeQuery(pin),p[4]?5:11)+
  '<h3>Places & People　/　'+members.length+'</h3>'+members.map(entry).join('')+
@@ -435,10 +507,10 @@ function detail(n){
  '<div class="taglist">'+n.tags.map(t=>tag(t,s.tags.includes(t))).join('')+'</div>'+
  '<p>'+esc(n.body)+'</p><div class="dlinks">'+sources+'</div>'+geography(n)+
  '<h3>Connections &nbsp; '+n.degree+'<button data-pivot="'+n.id+'">People　ここからたどる →</button></h3>'+doc+
- '<h3>Access '+(n.access.length?'<button data-goto="access">窓口一覧 →</button>':'')+'</h3><p>'+esc(n.note)+'</p>'+
+ '<h3>'+({rinko:'Background',mari:'Activity'}[n.id]||'Access')+' '+(n.access.length?'<button data-goto="access">窓口一覧 →</button>':'')+'</h3><p>'+esc(n.note)+'</p>'+
  n.access.map(r=>act(r,true)).join('')+
  (n.funds.length?'<h3>Funding & Support<button data-goto="funding">支援一覧 →</button></h3>'+n.funds.map(f=>fundCard(f,true)).join(''):'')+
- (n.dates.length?'<h3>2027 — 2028 <button data-goto="timeline">年表 →</button></h3>'+n.dates.map(d=>'<div class="datesmall"><div class="micro">'+day(d)+' · '+ptype[d[3]]+'</div>'+ext(d[6],d[4])+'</div>').join(''):'')+
+ (n.dates.length?'<h3>2027 — 2028 <button data-goto="timeline">年表 →</button></h3>'+n.dates.map(d=>'<div class="datesmall"><div class="micro">'+bin(d)+day(d)+' · '+ptype[d[3]]+'</div>'+ext(d[6],d[4])+'</div>').join(''):'')+
  (sug?'<h3>Suggested &nbsp; / &nbsp; 比較候補</h3>'+sug:'');
 }
 function fold(yes){
@@ -451,6 +523,10 @@ function fold(yes){
  }else if(!panel.hidden)panel.querySelector('h2')?.focus({preventScroll:true});
 }
 function render(replace=false,preserve=false,silent=false){
+ if(!alive(idx[s.id]))s.id=s.offer=s.peer='';
+ if(!alive(idx[s.from]))s.from=(alive(idx.ky)?idx.ky:items.find(isPerson)||items[0])?.id||'';
+ if(!alive(idx[s.to]))s.to='';
+ if(s.view!=='people')personQuery='';
  const nodes=filtered(),n=idx[s.id],isMap=s.view==='map';
  if(n||!isMap||s.mode==='network'){s.pin=s.arc=''}
  const area=isMap&&!!(s.pin||s.arc);
@@ -470,6 +546,7 @@ function render(replace=false,preserve=false,silent=false){
  else if(area){panel.innerHTML=areaPanel(nodes);panel.scrollTop=0}
  else panel.replaceChildren();
  if(!panel.hidden){
+  if(n)panel.querySelector('.share').insertAdjacentHTML('afterend',bin(offer||chosen||n));
   panel.querySelector('.close').insertAdjacentHTML('beforebegin','<button id="fold" aria-label="詳細をたたむ" title="たたむ">−</button>');
   panel.querySelector('h2').id='detail-title';panel.setAttribute('aria-labelledby','detail-title');
   if(area)panel.querySelector('h2').focus({preventScroll:true});
@@ -477,7 +554,9 @@ function render(replace=false,preserve=false,silent=false){
  page.hidden=isMap;$('#map').hidden=!isMap;
  if(flowObserver)flowObserver.disconnect();
  if(!isMap){
-   page.innerHTML=({index:indexView,calls:callsView,funding:fundingView,people:peopleView,access:accessView,timeline:timelineView})[s.view](nodes);page.scrollTop=old;
+   page.innerHTML=({index:indexView,calls:callsView,funding:fundingView,people:peopleView,access:accessView,timeline:timelineView})[s.view](nodes);
+   if(s.view==='people')findPeople();
+   page.scrollTop=old;
    if(s.view==='access'){
     flowObserver=new ResizeObserver(drawFlow);flowObserver.observe($('.routeDiagram'));drawFlow();
     if(!preserve&&!s.id&&s.format==='Open Call')page.scrollTop=0;
@@ -489,7 +568,7 @@ function render(replace=false,preserve=false,silent=false){
  $('#world').hidden=!earth;$('#sky').hidden=earth;
  document.body.classList.toggle('earth',earth);
  $('#switchMap').textContent=earth?'Network':'← Map';
- chart.set(nodes,n,s.doc,s.sug,isMap&&!earth,chosen);
+ chart.set(nodes,n,s.doc,s.sug,isMap&&!earth,chosen,edges);
  globe.set(nodes,edges,n,chosen,s.pin,s.arc,s.doc,s.sug,isMap&&earth,s.city);
  if(wasOpen&&panel.hidden&&!filtersOn()&&document.activeElement===document.body){
   if(isMap)$(earth?'#world':'#sky').focus({preventScroll:true});
@@ -534,6 +613,7 @@ document.addEventListener('click',async ev=>{
  else if(el.id==='focusNode'){
    if(!match(idx[s.id]))Object.assign(s,zero(),{only:false});s.mode=s.view==='map'&&s.mode==='globe'?'network':'globe';s.view='map';render();if(s.mode==='network')chart.focus();
  }else if(d.pivot||d.pair){
+   personQuery='';
    const [from,to='']=(d.pair||d.pivot).split(' ');
    Object.assign(s,zero(),{view:'people',from,to,id:'',only:false});mobile(false);render();
  }else if(d.fund!==undefined){s.fund=d.fund;s.id='';render()}
@@ -557,6 +637,7 @@ $('#guide').onclick=e=>{if(e.target===$('#guide')){const b=e.target.getBoundingC
 document.addEventListener('change',e=>{
  const k={phase:'phase',csort:'csort',from:'from',to:'to',fsort:'fsort',city:'city',sort:'sort',rsort:'rsort',scope:'go',kind:'kind'}[e.target.id];
  if(!k)return;
+ if(k==='from'||k==='to')personQuery='';
  s[k]=e.target.value;if(k==='from'&&s.from===s.to)s.to='';s.id='';if(k==='city')changeFilter();else render();
 });
 search.addEventListener('input',()=>{s.q=search.value;s.pin=s.arc='';s.id='';chart.reset();globe.reset();render(true);showHits()});
@@ -568,7 +649,7 @@ search.addEventListener('keydown',e=>{
  if(e.key==='ArrowDown'&&top&&!hits.hidden){e.preventDefault();top.focus()}
 });
 document.addEventListener('keydown',e=>{
- if($('#guide').open||e.isComposing)return;
+ if($('dialog[open]')||e.target.id==='personSearch'||e.isComposing)return;
  if(e.key==='Escape'){
   if(!hits.hidden){hits.hidden=true;search.blur()}
   else if(rail.classList.contains('open'))mobile(false);
@@ -581,5 +662,6 @@ document.addEventListener('keydown',e=>{
 });
 addEventListener('popstate',()=>{read();mobile(false);render(false,false,true)});
 addEventListener('resize',()=>{if(innerWidth>760)mobile(false)});
-read();render(true,false,true);
+read();render(true,false,true);trash.draw();
+if(location.hash==='#trash'){history.replaceState(null,'',address());trash.open()}
 })();

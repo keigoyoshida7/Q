@@ -10,14 +10,15 @@
 <meta property="og:description" content="An interactive map of sound and media art. Artists, organisations, open calls and recordings across 2027–2028.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64'/%3E%3Ctext x='10' y='49' font-size='55' fill='white' font-family='serif'%3EQ%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=6">
-<script defer src="directory.js?v=6"></script>
-<script defer src="places.js?v=6"></script>
-<script defer src="earth.js?v=6"></script>
-<script defer src="geoid.js?v=6"></script>
-<script defer src="globe.js?v=6"></script>
-<script defer src="network.js?v=6"></script>
-<script defer src="atlas.js?v=6"></script>
+<link rel="stylesheet" href="styles.css?v=7">
+<script defer src="directory.js?v=7"></script>
+<script defer src="places.js?v=7"></script>
+<script defer src="earth.js?v=7"></script>
+<script defer src="geoid.js?v=7"></script>
+<script defer src="globe.js?v=7"></script>
+<script defer src="network.js?v=7"></script>
+<script defer src="trash.js?v=7"></script>
+<script defer src="atlas.js?v=7"></script>
 </head>
 <body>
 <header>
@@ -63,7 +64,7 @@
         <button id="recenter" title="視点を戻す" aria-label="視点を戻す"><svg width="16" height="16" viewBox="0 0 20 20"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/></svg></button>
       </div>
       <div class="tips"><span>Drag <em>回転</em></span><span class="desktop">Scroll <em>拡大</em></span><span class="touch">Pinch <em>拡大</em></span><span>点 <em>詳細</em>　線 <em>接点</em></span></div>
-      <a class="kml" href="Q.kml" download="Q.kml" title="Google Earth・マイマップ用の地図を保存">KML ↓</a><div id="scale">100%</div>
+      <a class="kml" href="Q.kml?v=7" download="Q.kml" title="Google Earth・マイマップ用の地図を保存">KML ↓</a><div id="scale">100%</div>
       <div id="tooltip" hidden></div>
       <div class="nothing" id="noMap" hidden></div>
     </section>
@@ -72,7 +73,19 @@
   <aside id="details" aria-label="詳細" hidden></aside>
   <div id="folded" hidden><button id="unfold" aria-label="詳細を開く"><span></span> <small>詳細を開く ＋</small></button><button class="close" aria-label="詳細を閉じる">×</button></div>
 </div>
-<footer><div id="stats" aria-live="polite"></div><div class="status" id="status"></div><span class="date">Data <time datetime="2026-12-27">2026.12.27</time></span></footer>
+<footer><div id="stats" aria-live="polite"></div><div class="status" id="status"></div><div class="footEnd"><button data-trash-open aria-haspopup="dialog">Trash <span data-trash-count>0</span></button><span class="date">Data <time datetime="2026-12-28">2026.12.28</time></span></div></footer>
+<dialog id="trashWindow" aria-labelledby="trashTitle">
+  <div class="trashHead"><h2 id="trashTitle">Trash <span data-trash-count>0</span></h2><button data-trash-close aria-label="Trashを閉じる">×</button></div>
+  <p id="trashInfo">このブラウザで整理した項目です。復元すると元のタグと一覧に戻ります。削除するとTrashからも消え、ここでは復元できません。</p>
+  <div id="trashList"></div>
+</dialog>
+<dialog id="eraseWindow" aria-labelledby="eraseTitle" aria-describedby="eraseName eraseInfo">
+  <h2 id="eraseTitle">Trashから削除しますか？</h2>
+  <p id="eraseName"></p>
+  <p id="eraseInfo">このブラウザでは復元できなくなります。ほかの人の表示や公開データには影響しません。</p>
+  <form method="dialog"><button value="cancel" autofocus>キャンセル</button><button value="erase">削除する</button></form>
+</dialog>
+<div id="trashNotice" hidden role="status"><span></span><button data-undo>元に戻す</button></div>
 <dialog id="guide">
   <button class="close" aria-label="閉じる">×</button>
   <div class="eyebrow">Q &nbsp; / &nbsp; About</div>
@@ -90,13 +103,16 @@
   <p>カテゴリは複数選べます。タグのORはいずれか、ANDはすべてに一致する項目を表示。Locationは拠点や活動と関係の深い地域です。Curatorsにはディレクターや企画に関わるエージェントも含め、役割を各項目に記しました。</p>
   <h3>People &nbsp; / &nbsp; 人と企画のつながり</h3>
   <p>起点を選ぶと、出演・所属・研究等の公開記録から直接つながる項目と、一つの企画や団体を介してつながる人物を表示します。行き先を指定すると、出典のある最短経路を表示します。面識や紹介の可否は推定しません。</p>
+  <h3>Trash &nbsp; / &nbsp; 項目を整理する</h3>
+  <p>ごみ箱のボタンで項目を一覧から外せます。TagsのTrashか画面下のTrashを開くと、元のタグへの復元と削除を選べます。人物・団体を移すと、その項目につながる線や募集も隠れます。募集を移すと、同じ募集の受付開始や締切も隠れます。個別に移した項目はそれぞれ復元してください。</p>
+  <p>変更はこのブラウザにだけ保存されます。ほかの端末や共有リンク、公開データ、ダウンロード用KMLには反映されません。サイトデータを消去すると、この設定も失われます。</p>
   <h3>Calls &nbsp; / &nbsp; 募集を探す</h3><p>Researchは研究員と研究補助、Postdocは博士研究員、PhDは博士課程、Residencyは滞在制作、Grantは助成です。掲載名を押すと応募方法と給与・制作費・費用負担の内訳を表示します。応募の可否は学位、勤務先、居住地等で変わります。</p><p>受付状況は掲載された期日と閲覧端末の日時から計算します。時刻の指定がない場合は現地日付を目安に表示。随時募集、早期終了や公募の変更は主催者の発表を優先してください。</p><h3>Funding &nbsp; / &nbsp; 助成と支援</h3>
   <p>作家・研究者への給与・賞金・制作費と、団体の運営支援、共同制作、受付条件を分けて掲載。「外部制度」は活動地域や目的から選んだ参考情報で、記載団体への交付実績を示しません。「未確認」は参照先に一律の条件を見つけられなかった場合に用いています。</p>
   <h3>Access &nbsp; / &nbsp; 窓口</h3>
   <p>Conferenceでは学会の事前登録、本提出、奨学金の締切を分けて掲載します。送るものや目的から、募集要項、提出先、主催者の記録に進めます。出演依頼は主催者が作家を呼ぶための窓口です。資料や一般連絡先に、デモや出演応募を受け付ける保証はありません。</p>
   <h3>Timeline &nbsp; / &nbsp; 会期と締切</h3>
   <p>日付は開催地の現地時間です。タイムゾーンまで公表された締切は日本時間も併記しました。破線のReviewは次の情報を確認する目安で、主催者の予定ではありません。</p>
-  <p class="fine">2026年12月27日時点の公開資料による独立した選集です。全所属作家を網羅するものではありません。最新の担当、応募資格、日程は各項目の出典でご確認ください。</p>
+  <p class="fine">2026年12月28日更新。公開資料から選んだ独立した記録です。全所属作家を網羅するものではありません。最新の担当、応募資格、日程は各項目の出典でご確認ください。</p>
 </dialog>
 <noscript>Q — 関係図と索引を表示するにはJavaScriptを有効にしてください。</noscript>
 </body>

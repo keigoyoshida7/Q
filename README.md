@@ -4,12 +4,13 @@ An independent, interactive reference for electronic music, live audiovisual wor
 
 - **Map** — select any point or line, rotate and zoom, or follow the sources for a connection.
 - **Index** — search, filter by place, category and tags, and sort by name, place or connections.
-- **People** — trace public credits from a person or institution, or find documented paths between two entries. Shared credits do not imply a personal acquaintance.
+- **People** — search by name or alias, trace public credits from a person or institution, or find documented paths between two entries. Shared credits do not imply a personal acquaintance.
+- **Trash** — move individual entries, connections, calls, access routes, funding records and dates to Trash. Calls and Access share records with their application dates. Restore original tags or confirm removal from Trash. Settings are local to each browser. A removed item is hidden using a local identifier. The underlying directory, KML export and other visitors’ views stay unchanged.
 - **Funding** — distinguish fees and grants, production partnerships, operating support, submission conditions and independent funding options.
 - **Access** — compare open calls, conference submissions, album and demo policies, mix and radio routes, and booking contacts.
 - **Timeline** — browse 2027 and 2028. Editorial reminders are distinguished from official dates.
 
-Research snapshot on 27 December 2026. Check the linked organisers for current eligibility, deadlines and artist representation. This directory has no affiliation with the listed organisations.
+Directory updated on 28 December 2026. Check the linked organisers for current eligibility, deadlines and artist representation. This directory has no affiliation with the listed organisations.
 
 The site is static. Open `index.html` in a modern browser. No API keys, build step or third-party scripts are required.
 

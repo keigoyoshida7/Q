@@ -139,8 +139,8 @@ https://keigoyoshida7.github.io/Q/#index?city=Venice</description><styleUrl>#pin
 <Placemark><name>Lyon · France (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Nuits sonores / Vincent Carry
 https://keigoyoshida7.github.io/Q/#index?city=Lyon</description><styleUrl>#pin</styleUrl><Point><coordinates>4.8357,45.764,0</coordinates></Point></Placemark>
-<Placemark><name>Tokyo · Japan (5)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
-Rhizomatiks / Daito Manabe / Keigo Yoshida / Kazunao Abe / アーツカウンシル東京
+<Placemark><name>Tokyo · Japan (7)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Rhizomatiks / Daito Manabe / Mari Tomita / Rinko Oka / Keigo Yoshida / Kazunao Abe / アーツカウンシル東京
 https://keigoyoshida7.github.io/Q/#index?city=Tokyo</description><styleUrl>#pin</styleUrl><Point><coordinates>139.7671,35.6812,0</coordinates></Point></Placemark>
 <Placemark><name>Paris · France (6)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Spat / Vincent Carry / Paola Palumbo / Tove Grimstad Bang / Mirna Zordan / Joseph Haldane
@@ -417,12 +417,20 @@ https://keigoyoshida7.github.io/Q/#map/tove?link=ir</description><styleUrl>#trac
 https://keigoyoshida7.github.io/Q/#map/ir?link=jp</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3516,48.8593,0 139.7418,35.6426,0</coordinates></LineString></Placemark>
 <Placemark><name>IRCAM Forum — FIL</name><description>IRCAM Forum — FIL · 東京の関連展示Dot Areaの会場
 https://keigoyoshida7.github.io/Q/#map/ir?link=fil</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3516,48.8593,0 139.7046,35.6473,0</coordinates></LineString></Placemark>
-<Placemark><name>IRCAM Forum — Keigo Yoshida +1</name><description>IRCAM Forum — Keigo Yoshida · Dot Area、東京ワークショップ関連企画
+<Placemark><name>IRCAM Forum — Keigo Yoshida +3</name><description>IRCAM Forum — Keigo Yoshida · Dot Area、東京ワークショップ関連企画
 https://keigoyoshida7.github.io/Q/#map/ir?link=ky
+IRCAM Forum — Mari Tomita · IRCAM Forum東京関連展示《Dot Area》の制作支援
+https://keigoyoshida7.github.io/Q/#map/ir?link=mari
+IRCAM Forum — Rinko Oka · IRCAM Forum東京関連展示《Dot Area》の制作支援
+https://keigoyoshida7.github.io/Q/#map/ir?link=rinko
 Daito Manabe — IRCAM Forum · Dot Area関連トーク登壇者
 https://keigoyoshida7.github.io/Q/#map/dm?link=ir</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.3516,48.8593,0 139.7671,35.6812,0</coordinates></LineString></Placemark>
-<Placemark><name>FIL — Keigo Yoshida +1</name><description>FIL — Keigo Yoshida · Dot Areaの展示作家
+<Placemark><name>FIL — Keigo Yoshida +3</name><description>FIL — Keigo Yoshida · Dot Areaの展示作家
 https://keigoyoshida7.github.io/Q/#map/fil?link=ky
+FIL — Mari Tomita · FILで開催した《Dot Area》の制作支援
+https://keigoyoshida7.github.io/Q/#map/fil?link=mari
+FIL — Rinko Oka · FILで開催した《Dot Area》の制作支援
+https://keigoyoshida7.github.io/Q/#map/fil?link=rinko
 FIL — Kazunao Abe · Dot Areaのキュレーション助言
 https://keigoyoshida7.github.io/Q/#map/fil?link=abe</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>139.7046,35.6473,0 139.7671,35.6812,0</coordinates></LineString></Placemark>
 <Placemark><name>Paola Palumbo — Kazunao Abe</name><description>Paola Palumbo — Kazunao Abe · 東京での関連トーク登壇者

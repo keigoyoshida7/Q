@@ -655,3 +655,87 @@ body.compact #details{display:none}
 @media(min-width:761px) and (max-width:1099px){
  body:not(.mapview) #details{box-shadow:-12px 0 20px #000}
 }
+
+/* Person lookup, visibility controls and personal Trash */
+.personFind{margin:20px 0 0;border-block:1px solid var(--hair)}
+.personFind+.fromto{margin-top:0;border-top:0}
+.personFind label{display:flex;align-items:center;gap:12px;color:#aaa;min-height:46px}
+.personFind input{min-width:0;flex:1;outline:none;font:16px/1.5 var(--serif);color:#fff;padding:10px 0}
+.personFind input::placeholder{font-size:14px;color:#aaa}
+.personFind:focus-within{border-color:#888}
+#personMatches{max-height:32dvh;overflow:auto}
+#personMatches p{margin:10px 0 16px}
+.personHit{display:flex;align-items:center;border-top:1px solid var(--line);gap:15px;padding:6px 0}
+.personHit button[data-id]{flex:1;font-size:18px;text-align:left;overflow-wrap:anywhere}
+.personHit small{font-size:12px;color:var(--muted);margin-left:14px}
+.personHit button:not([data-id]){font-size:13px;white-space:nowrap;color:#bbb;padding-block:8px}
+.personHit button:disabled{opacity:.36}
+.personHit button:not(:disabled):hover{color:white;text-decoration:underline;text-underline-offset:4px}
+button.bin,.topLine button.bin,.rtitle button.bin,.personHit button.bin{
+ display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;
+ flex:none;color:#888;padding:0;vertical-align:middle;transition:color .15s,background .15s
+}
+button.bin:hover,button.bin:focus-visible{color:#fff;background:#1b1b1b}
+.bin svg{pointer-events:none}
+#details .topLine{gap:9px}
+.indexEntry{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.indexEntry .indexrow{flex:1;min-width:0;border-bottom:none}
+.bar{padding-right:38px}
+.callrow{padding-right:42px}
+.callrow .bin{position:absolute;right:0;bottom:10px;z-index:1}
+.rowarrow{right:8px}
+.whenTime .bin,.rtitle .bin{margin-left:auto}
+.rtitle .flag{margin-right:0}
+.route .rtitle>:first-child{margin-right:auto}
+.route .rtitle .bin{margin-left:0}
+.datesmall .bin,.grantType .bin{float:right;margin-top:-7px}
+#tags .trashTag{border-color:#626262;color:#eee}
+[data-trash-count]{font-variant-numeric:tabular-nums;color:#aaa;margin-left:3px}
+.footEnd{display:flex;align-items:center;gap:22px}
+.footEnd button{padding:7px 0;color:#ccc;font-size:13px}
+.footEnd button:hover,.trashActions button:hover,#trashNotice button:hover,#eraseWindow button:hover,button[data-empty-trash]:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#trashWindow{width:min(680px,94vw);padding:0 32px 26px}
+.trashHead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#060606;padding:24px 0 12px;border-bottom:1px solid var(--hair)}
+.trashHead h2{margin:0;font-size:30px}
+.trashHead [data-trash-count]{font-size:16px}
+.trashHead button{font-size:24px;width:34px;height:34px}
+#trashInfo,#eraseInfo{font-size:13px;color:#b7b7b7;line-height:1.9}
+#trashList{margin-top:20px}
+.trashRow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.trashRow h4{font-size:19px;line-height:1.42;margin:4px 0 8px;font-weight:400}
+.oldTags{display:flex;flex-wrap:wrap;gap:4px;color:#bbb}
+.oldTags span{padding:3px 6px;border:1px solid #333;font-size:11px}
+.trashActions,#eraseWindow form{display:flex;align-items:center;gap:17px;white-space:nowrap}
+.trashActions button,#eraseWindow button,button[data-empty-trash]{font-size:14px;padding:8px 0}
+.erase,.trashEmpty{color:#aaa}
+button[data-empty-trash]{display:block;margin:8px 0 0 auto}
+.trashEmpty{text-align:center;padding:36px 0}
+#eraseWindow{width:min(438px,92vw)}
+#eraseWindow h2{font-size:21px;margin:0}
+#eraseName{overflow-wrap:anywhere}
+#eraseWindow form{justify-content:flex-end;margin-top:20px}
+#eraseWindow button[value=erase]{border:1px solid #777;padding:7px 15px}
+#trashNotice{position:fixed;bottom:calc(var(--bottom,45px) + 14px);left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:20px;padding:10px 16px;background:#101010;border:1px solid #555;box-shadow:0 4px 25px #000b;font-size:14px;max-width:min(620px,94vw);width:max-content}
+#trashNotice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trashNotice button{white-space:nowrap;padding:5px 0;border-bottom:1px solid #aaa}
+#trashNotice[hidden],#personMatches[hidden]{display:none}
+@media(max-width:960px){.footEnd .date{display:none}}
+@media(max-width:760px){
+ #trashWindow{padding:0 18px 18px}
+ .trashHead{padding-top:14px}
+ .trashRow{align-items:stretch;flex-direction:column;gap:7px;padding-bottom:10px}
+ .trashActions{gap:26px}
+ .trashActions button{min-height:40px}
+ .footEnd{gap:13px}
+ .footEnd .date{display:inline}
+ .personHit{gap:12px}
+ .personHit small{display:block;margin:0}
+ .personHit button[data-id]{font-size:16px}
+ .personHit button:not([data-id]){min-height:40px}
+ .personFind{margin-top:13px}
+ .pname .bin{width:30px}
+ .indexEntry{gap:3px}
+ .bar{padding-right:35px}
+ #trashNotice{font-size:13px;gap:12px}
+}
+@media(max-width:385px){.footEnd .date{display:none}}

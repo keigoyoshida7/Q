@@ -13,7 +13,7 @@ class Network {
    ir:[719,150,70],we:[893,184,-110],son:[554,251,170],plus:[606,178,50],ars:[837,377,32],prix:[925,416,-120],ber:[146,394,106],tes:[273,434,132],mu:[754,282,-86],jp:[815,218,-24],ven:[529,469,60],mus:[565,398,-75],dk:[325,222,88],gar:[278,163,-141],cod:[99,496,-45],ga:[760,554,-54],outer:[452,355,70],fold:[191,231,-22],180:[610,522,150],
    vf:[536,558,91],uva:[608,597,-87],ctm:[314,536,0],listen:[380,573,55],ato:[387,424,-96],kr:[336,467,-98],af:[835,522,86],nu:[899,549,-50],fil:[766,94,-30],rhi:[900,302,84],spat:[674,110,5],ref:[228,51,-54],nts:[110,303,96],trip:[36,320,-126],img:[330,40,72],per:[387,68,-86],bul:[431,39,100],ekl:[480,91,-30],
    wata:[290,268,164],nobu:[210,283,-60],dash:[196,367,-134],jeff:[254,384,9],lau:[170,83,-28],poly:[241,200,182],azu:[386,165,33],aud:[148,164,-50],fdw:[334,126,17],dj:[151,259,-141],mell:[190,156,27],call:[117,125,61],dss:[366,261,-64],doz:[366,324,105],vftl:[422,300,-100],batu:[460,216,90],hau:[313,368,86],
-   ike:[638,338,113],max:[716,518,85],aut:[701,422,-151],noto:[652,565,-69],cat:[516,362,56],km:[494,413,-56],bill:[425,457,114],em:[383,503,-49],im:[453,503,44],dm:[806,294,109],ky:[837,142,-82],fra:[872,243,37],hek:[929,231,-67],spa:[146,549,-40],car:[394,382,147],mark:[455,137,130],ned:[745,464,-37],char:[60,183,9],nick:[51,68,63],nik:[406,612,1],cris:[523,151,-61],ant:[578,116,37],alan:[726,327,-63],mar:[687,244,120],vin:[807,598,19],ger:[901,340,-52],tad:[598,444,30],hoor:[518,614,-72],paola:[711,53,13],abe:[802,52,140],jin:[947,128,68],jan:[261,580,12],ele:[956,233,87],ava:[686,242,55],emap:[916,330,25],thib:[896,279,85],matt:[663,608,-20],shawn:[390,224,106]
+   ike:[638,338,113],max:[716,518,85],aut:[701,422,-151],noto:[652,565,-69],cat:[516,362,56],km:[494,413,-56],bill:[425,457,114],em:[383,503,-49],im:[453,503,44],dm:[806,294,109],ky:[837,142,-82],mari:[801,47,-64],rinko:[895,90,-23],fra:[872,243,37],hek:[929,231,-67],spa:[146,549,-40],car:[394,382,147],mark:[455,137,130],ned:[745,464,-37],char:[60,183,9],nick:[51,68,63],nik:[406,612,1],cris:[523,151,-61],ant:[578,116,37],alan:[726,327,-63],mar:[687,244,120],vin:[807,598,19],ger:[901,340,-52],tad:[598,444,30],hoor:[518,614,-72],paola:[711,53,13],abe:[802,52,140],jin:[947,128,68],jan:[261,580,12],ele:[956,233,87],ava:[686,242,55],emap:[916,330,25],thib:[896,279,85],matt:[663,608,-20],shawn:[390,224,106]
   };
   const tiers=['dk','mu','son','ars','ir','outer','180','tes','ber','ato','we','fold','ven','ctm','lb','sub','tri','ga','on','oct','gar','dis','nime','nts','jp','plus','om','cod','sim','nu','prix','exp','ike','wata','cat','hau','spat','rhi','ref','fil','vf','mus','img','trip','km','nobu','poly','uva','fdw','dash','fra','jeff','dm','azu','bul','per','ky','dss','cris','listen'];
   const short={aes:'Aesthetics in the Plural',mpiea:'MPIEA',qmul:'QMUL',cms:'Cambridge',ucph:'UCPH',nmh:'NMH',aist:'産総研',junt:'順天堂大学',flem:'Fleming Awards',metra:'METRA',exp:'Expanded',sys:'SysMus',aims:'AIMS',mu:'MUTEK',dk:'Dekmantel',tri:'Triangle Agency',ven:'Biennale di Venezia',we:'WeSA',om:'OMNI',cod:'Codex',dss:'Dekmantel Soundsystem',uva:'UVA',rhi:'Rhizomatiks',nts:'NTS',prix:'Prix Ars',noto:'Alva Noto',outer:'Outer Agency'};
@@ -94,7 +94,8 @@ class Network {
    if(!inspected)live.forEach(n=>{if(!cache.has(n))cache.set(n,n.pos)});
    paint();
   }
-  this.set=(group,n,doc,sug,visible,pair)=>{
+  this.set=(group,n,doc,sug,visible,pair,available)=>{
+   links=available;
    selectedPair=pair;
    active=visible;live=group;showDoc=doc;showSug=sug;
    if(focus!==n){reset();inspected=!!n}
