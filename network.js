@@ -4,7 +4,10 @@
 class Network {
  constructor(c,nodes,links,select,connect){
   const ctx=c.getContext('2d',{alpha:false}),el=id=>document.getElementById(id);
-  const bounds={ // x, y, depth
+  const face=getComputedStyle(document.documentElement).getPropertyValue("--serif");
+  const bounds={
+   aes:[874,117,55],mpiea:[780,170,-35],nrc:[850,26,33],fitch:[923,90,71],metra:[959,54,19],cms:[543,27,-40],harrison:[493,25,70],pearce:[428,88,115],qmul:[479,129,-112],reiss:[539,130,45],adapt:[644,30,-57],nmh:[759,18,34],junt:[946,175,20],jam:[298,594,-44],riken:[967,130,3],aist:[470,69,61],usp:[727,11,30],ucph:[921,29,-29],lg:[717,191,64],hisai:[980,302,35],kog:[942,489,94],aiav:[953,378,-45],miy:[964,337,2],het:[568,541,21],frlab:[733,226,35],kake:[864,476,39],actok:[984,429,-12],jsps:[880,199,24],kao:[883,509,67],flem:[817,13,-36],xambo:[570,92,47],kieran:[688,195,-25],knoop:[858,85,75],
+   // x, y, depth
    nime:[630,98,65],exp:[811,444,35],pcah:[658,62,58],eva:[593,46,16],sys:[748,46,85],aims:[521,88,18],dem:[879,74,0],icm:[837,61,49],tove:[672,135,-55],pasq:[779,363,-10],mir:[593,114,-62],gra:[555,20,-46],cesc:[785,22,18],nano:[482,55,105],dav:[914,39,10],jose:[699,25,23],
    on:[232,104,55],tri:[245,320,32],dis:[397,106,-99],lb:[663,480,23],om:[113,214,-86],sim:[82,114,-60],oct:[410,267,-125],sub:[463,554,88],
    ir:[719,150,70],we:[893,184,-110],son:[554,251,170],plus:[606,178,50],ars:[837,377,32],prix:[925,416,-120],ber:[146,394,106],tes:[273,434,132],mu:[754,282,-86],jp:[815,218,-24],ven:[529,469,60],mus:[565,398,-75],dk:[325,222,88],gar:[278,163,-141],cod:[99,496,-45],ga:[760,554,-54],outer:[452,355,70],fold:[191,231,-22],180:[610,522,150],
@@ -13,7 +16,7 @@ class Network {
    ike:[638,338,113],max:[716,518,85],aut:[701,422,-151],noto:[652,565,-69],cat:[516,362,56],km:[494,413,-56],bill:[425,457,114],em:[383,503,-49],im:[453,503,44],dm:[806,294,109],ky:[837,142,-82],fra:[872,243,37],hek:[929,231,-67],spa:[146,549,-40],car:[394,382,147],mark:[455,137,130],ned:[745,464,-37],char:[60,183,9],nick:[51,68,63],nik:[406,612,1],cris:[523,151,-61],ant:[578,116,37],alan:[726,327,-63],mar:[687,244,120],vin:[807,598,19],ger:[901,340,-52],tad:[598,444,30],hoor:[518,614,-72],paola:[711,53,13],abe:[802,52,140],jin:[947,128,68],jan:[261,580,12],ele:[956,233,87],ava:[686,242,55],emap:[916,330,25],thib:[896,279,85],matt:[663,608,-20],shawn:[390,224,106]
   };
   const tiers=['dk','mu','son','ars','ir','outer','180','tes','ber','ato','we','fold','ven','ctm','lb','sub','tri','ga','on','oct','gar','dis','nime','nts','jp','plus','om','cod','sim','nu','prix','exp','ike','wata','cat','hau','spat','rhi','ref','fil','vf','mus','img','trip','km','nobu','poly','uva','fdw','dash','fra','jeff','dm','azu','bul','per','ky','dss','cris','listen'];
-  const short={exp:'Expanded',sys:'SysMus',aims:'AIMS',mu:'MUTEK',dk:'Dekmantel',tri:'Triangle Agency',ven:'Biennale di Venezia',we:'WeSA',om:'OMNI',cod:'Codex',dss:'Dekmantel Soundsystem',uva:'UVA',rhi:'Rhizomatiks',nts:'NTS',prix:'Prix Ars',noto:'Alva Noto',outer:'Outer Agency'};
+  const short={aes:'Aesthetics in the Plural',mpiea:'MPIEA',qmul:'QMUL',cms:'Cambridge',ucph:'UCPH',nmh:'NMH',aist:'産総研',junt:'順天堂大学',flem:'Fleming Awards',metra:'METRA',exp:'Expanded',sys:'SysMus',aims:'AIMS',mu:'MUTEK',dk:'Dekmantel',tri:'Triangle Agency',ven:'Biennale di Venezia',we:'WeSA',om:'OMNI',cod:'Codex',dss:'Dekmantel Soundsystem',uva:'UVA',rhi:'Rhizomatiks',nts:'NTS',prix:'Prix Ars',noto:'Alva Noto',outer:'Outer Agency'};
   let seed=37;
   const random=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
   const tau=2*Math.PI,normal=()=>Math.sqrt(-2*Math.log(1-random()))*Math.sin(tau*random());
@@ -121,7 +124,7 @@ class Network {
     const [x,y,z]=cache.get(n),x1=x*cosY-z*sinY,z1=z*cosY+x*sinY,y1=y*cosX-z1*sinX;
     const depth=z1*cosX+y*sinX,pers=1800/(1800-depth);
     n.x=cx+xf*x1*pers;n.y=cy+yf*y1*pers;n.z=depth;n.p=pers;
-    n.r=(1.85+n.mass*2.55)*pers*(phone?.83:1)*Math.pow(scale,.3);
+    n.r=(1.25+n.mass*1.18)*pers*(phone?.83:1)*Math.pow(scale,.3);
    }
    const textureScale=clamp(Math.sqrt(xf*yf),.52,2.4);
    const visible=e=>cache.has(e.a)&&cache.has(e.b);
@@ -165,10 +168,10 @@ class Network {
    for(let n of layer){
     const pick=n===light||!!trace&&adjacent.has(n),bright=!adjacent||adjacent.has(n),x=n.x,y=n.y;
     if(x<-20||y<-20||x>W+20||y>H+20)continue;
-    const r=pick?Math.max(5,n.r+1.2):n.r;
+    const r=pick?Math.max(3.3,n.r+.9):n.r;
     ctx.globalAlpha=bright?1:.36;ctx.fillStyle='#000';dot(x,y,r+1.5);
     ctx.fillStyle='#fff';dot(x,y,r);
-    if(pick||n.prio<10){
+    if(pick){
      ctx.strokeStyle=pick?'#fff':'#aaa';ctx.lineWidth=pick?.95:.55;
      ring(x,y,r+(pick?6:3.3));
     }
@@ -183,13 +186,15 @@ class Network {
    for(let n of list){
     const important=!!focus&&(n===focus||neighbours.has(n));
     if(focus&&!important)continue;
-    if(!important&&!filtered&&n.prio>(phone?18:36)+(scale-1)*54)continue;
-    if(!important&&drawn>(phone?15:34)*scale&&!filtered)continue;
+    if(!el('names').checked&&n!==focus&&n!==light&&n!==trace?.a&&n!==trace?.b)continue;
+    if(!important&&!filtered&&n.prio>(phone?29:60)+(scale-1)*65&&n!==light)continue;
+    if(!important&&drawn>(phone?22:48)*scale&&!filtered)continue;
     if(n.x<0||n.x>W||n.y<0||n.y>H)continue;
     const primary=n.prio<11,minor=n.prio>=27;
-    const fs=(phone?(primary?15:12.5):(primary?18:minor?13:15))+(n===focus?2:0)+(W>1500?2:0);
-    ctx.font=fs+'px "Times New Roman","Yu Mincho",serif';
-    const title=important||filtered?n.name:n.title;
+    const fs=(phone?11:primary?12.5:11)+(n===focus?2:0)+(W>1500?1:0);
+    ctx.font=fs+'px '+face;
+    let title=important||filtered?n.name:n.title;
+    if(ctx.measureText(title).width>W*.54)title=n.title;
     const w=ctx.measureText(title).width,h=fs+3,margin=phone?7:10,gap=n.r+7+(n===focus?5:0);
     let options=[[gap,-h*.5],[-gap-w,-h*.5],[-w*.5,-h-gap],[-w*.5,gap],[gap,-h-6],[-gap-w,-h-6],[gap,6],[-gap-w,6]];
     if(n.x>W*.68&&n!==focus)options=[options[1],options[0],...options.slice(2)];
@@ -197,7 +202,9 @@ class Network {
     if(!position&&n===focus)position=[clamp(n.x-w*.5,margin,W-margin-w),n.y>H*.55?n.y-gap-h:n.y+gap];
     if(!position)continue;
     drawn++;
-    const [x,y]=position;boxes.push([x-4,y-3,w+8,h+6]);hoverItems.push({n,x:x-2,y:y-4,w:w+4,h:h+8});
+    const [x,y]=position;
+    ctx.fillStyle='#000c';ctx.fillRect(x-3,y-1,w+6,h+2);
+    boxes.push([x-4,y-3,w+8,h+6]);hoverItems.push({n,x:x-2,y:y-4,w:w+4,h:h+8});
     ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3.6;ctx.strokeStyle='#000e';
     ctx.globalAlpha=(over||trace)&&!adjacent.has(n)?.4:1;ctx.strokeText(title,x,y+h*.5);
     ctx.fillStyle=important||primary||filtered?'#fff':minor?'#bdbdbd':'#e2e2e2';
@@ -232,6 +239,7 @@ class Network {
     }return nearest||lineAt(x,y,wide);
   };
   function hide(){over=null;el('tooltip').hidden=true;paint()}
+  el('names').addEventListener('change',paint);
   c.onpointerdown=e=>{
    if(e.button>1)return;
    const [x,y]=pos(e);pressed=hit(x,y,e.pointerType!=='mouse');pointers.set(e.pointerId,[x,y]);c.setPointerCapture(e.pointerId);
@@ -257,11 +265,10 @@ class Network {
    if(e.pointerType==='touch')return;
    const n=hit(x,y),tip=el('tooltip');
    if(over!==n){over=n;paint()}
-   c.style.cursor=n?'pointer':'grab';tip.hidden=!n;
-   if(n){
-    tip.replaceChildren(n.a?n.a.name+' — '+n.b.name:n.name);const info=document.createElement('small');
-    const conn=focus?.links.find(e=>e.node===n);
-    info.textContent=n.a?(n.suggested?'比較候補　':'')+n.label:conn?conn.label:n.types.join(' / ')+' · '+n.place+' · '+n.degree+' links';tip.append(info);
+   c.style.cursor=n?'pointer':'grab';
+   tip.hidden=!n||(!n.a&&hoverItems.some(it=>it.w&&it.n===n));
+   if(!tip.hidden){
+    tip.textContent=n.a?n.a.name+' — '+n.b.name:n.name;
     tip.style.left=clamp(x+14,5,W-tip.offsetWidth-6)+'px';tip.style.top=(y>tip.offsetHeight+18?y-tip.offsetHeight-13:y+16)+'px';
    }
   };

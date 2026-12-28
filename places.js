@@ -241,6 +241,79 @@ const PLACES = {
   "Switzerland",
   "スイス",
   1
+ ],
+ "Frankfurt": [
+  50.11,
+  8.682,
+  "Germany",
+  "ドイツ"
+ ],
+ "Vienna": [
+  48.208,
+  16.374,
+  "Austria",
+  "オーストリア"
+ ],
+ "Cambridge": [
+  52.205,
+  0.121,
+  "United Kingdom",
+  "イギリス"
+ ],
+ "Copenhagen": [
+  55.676,
+  12.568,
+  "Denmark",
+  "デンマーク"
+ ],
+ "Tilburg": [
+  51.56,
+  5.091,
+  "Netherlands",
+  "オランダ"
+ ],
+ "Tsu": [
+  34.718,
+  136.505,
+  "Japan",
+  "日本"
+ ],
+ "Mine": [
+  34.167,
+  131.206,
+  "Japan",
+  "日本"
+ ],
+ "Miyako": [
+  39.64,
+  141.957,
+  "Japan",
+  "日本"
+ ],
+ "Wako": [
+  35.782,
+  139.605,
+  "Japan",
+  "日本"
+ ],
+ "Yokohama": [
+  35.451,
+  139.64,
+  "Japan",
+  "日本"
+ ],
+ "Bauru": [
+  -22.315,
+  -49.061,
+  "Brazil",
+  "ブラジル"
+ ],
+ "USA": [
+  39.82,
+  -98.58,
+  "United States",
+  "アメリカ",
+  1
  ]
 };
 // Entry, venue label, Google Maps search address, approximate latitude and longitude, source
@@ -419,5 +492,82 @@ const VENUES = {
   48.299,
   14.294,
   "expc"
+ ],
+ "aes": [
+  "MPIEA · 2027年会場",
+  "Grüneburgweg 14, 60322 Frankfurt am Main, Germany",
+  50.121,
+  8.673,
+  "qco"
+ ],
+ "mpiea": [
+  "MPI for Empirical Aesthetics",
+  "Grüneburgweg 14, 60322 Frankfurt am Main, Germany",
+  50.121,
+  8.673,
+  "qco"
+ ],
+ "lg": [
+  "ligeti center",
+  "Veritaskai 1, 21079 Hamburg-Harburg, Germany",
+  53.464,
+  9.985,
+  "qlad"
+ ],
+ "hisai": [
+  "津市久居アルスプラザ",
+  "三重県津市久居東鷹跡町246番地",
+  34.676,
+  136.468,
+  "qtsa"
+ ],
+ "miy": [
+  "宮古市民文化会館",
+  "岩手県宮古市磯鶏沖2-22",
+  39.629,
+  141.964,
+  "qmma"
+ ],
+ "aiav": [
+  "秋吉台国際芸術村",
+  "山口県美祢市秋芳町秋吉50番地",
+  34.219,
+  131.309,
+  "qaan"
+ ],
+ "junt": [
+  "順天堂大学 本郷・お茶の水",
+  "東京都文京区本郷2丁目1-1 順天堂大学",
+  35.703,
+  139.762,
+  "qj"
+ ],
+ "aist": [
+  "産業技術総合研究所 臨海副都心センター",
+  "東京都江東区青海2-4-7 産総研",
+  35.62,
+  139.778,
+  "qaix"
+ ],
+ "jam": [
+  "JAMSTEC 横浜研究所",
+  "神奈川県横浜市金沢区昭和町3173番25",
+  35.38,
+  139.619,
+  "qjr"
+ ],
+ "riken": [
+  "理化学研究所 和光地区",
+  "埼玉県和光市広沢2-1 理化学研究所",
+  35.779,
+  139.614,
+  "qri"
+ ],
+ "frlab": [
+  "Frankfurt LAB",
+  "Schmidtstraße 12, 60326 Frankfurt am Main, Germany",
+  50.105,
+  8.618,
+  "qfm"
  ]
 };

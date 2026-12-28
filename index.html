@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>Q</title>
-<meta name="description" content="電子音楽、オーディオビジュアル、メディアアートの関係図。公演・作品・制作の記録から、作家、企画者、スタジオ、募集窓口をたどる。">
+<meta name="description" content="電子音楽、オーディオビジュアル、メディアアートの関係図。公演・作品・制作の記録から、作家、企画者、スタジオ、募集窓口をたどる。博士課程、研究員、滞在制作、助成、学会への応募先と締切を比較できる。">
 <meta property="og:title" content="Q">
 <meta property="og:description" content="An interactive map of sound and media art. Artists, organisations, open calls and recordings across 2027–2028.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64'/%3E%3Ctext x='10' y='49' font-size='55' fill='white' font-family='serif'%3EQ%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=3">
-<script defer src="directory.js?v=3"></script>
-<script defer src="places.js?v=3"></script>
-<script defer src="earth.js?v=3"></script>
-<script defer src="globe.js?v=3"></script>
-<script defer src="network.js?v=3"></script>
-<script defer src="atlas.js?v=3"></script>
+<link rel="stylesheet" href="styles.css?v=5">
+<script defer src="directory.js?v=5"></script>
+<script defer src="places.js?v=5"></script>
+<script defer src="earth.js?v=5"></script>
+<script defer src="geoid.js?v=5"></script>
+<script defer src="globe.js?v=5"></script>
+<script defer src="network.js?v=5"></script>
+<script defer src="atlas.js?v=5"></script>
 </head>
 <body>
 <header>
   <h1><a id="home" href="#map" aria-label="Q ホーム">Q</a></h1>
   <span class="strap">Sound &amp; Media Art</span>
   <nav aria-label="Views">
-    <a href="#map" data-view="map">Map</a><a href="#index" data-view="index">Index</a><a href="#people" data-view="people">People</a><a href="#access" data-view="access">Access</a><a href="#funding" data-view="funding">Funding</a><a href="#timeline" data-view="timeline">Timeline</a>
+    <a href="#map" data-view="map">Map</a><a href="#index" data-view="index">Index</a><a href="#people" data-view="people">People</a><a href="#calls" data-view="calls">Calls</a><a href="#access" data-view="access">Access</a><a href="#funding" data-view="funding">Funding</a><a href="#timeline" data-view="timeline">Timeline</a>
   </nav>
   <button id="openFilter" aria-expanded="false" aria-controls="filters">Filters <small>＋</small></button>
   <button id="about">About <span>↗</span></button>
@@ -50,8 +51,13 @@
       <canvas id="world" tabindex="0" aria-label="地球儀。ドラッグまたは矢印で回転、スクロール・ピンチで拡大。都市と線を押すと詳細を表示します。"></canvas>
       <canvas hidden id="sky" tabindex="0" aria-label="関係図。ドラッグで回転、スクロールで拡大。検索とIndexから全件を選択できます。"></canvas>
       <div class="modes" aria-label="地図の表示形式"><button data-mode="globe">Globe</button><button data-mode="network">Network</button></div>
-      <div class="regions"><button data-region="world">World</button><button data-region="europe">Europe</button><button data-region="asia">Asia</button><button data-region="america">N. America</button><button data-region="south">Oceania</button></div>
+      <div class="relief" role="group" aria-label="ジオイド高の倍率">
+        <span>Geoid</span><button data-relief="1" aria-pressed="true" title="WGS 84 ＋ EGM96 ジオイド高">実寸比</button>
+        <button data-relief="5000" aria-pressed="false" title="ジオイド高のみ5,000倍に強調">凹凸 ×5,000</button>
+      </div>
+      <div class="regions"><button data-region="world">World</button><button data-region="europe">Europe</button><button data-region="asia">Asia</button><button data-region="america">Americas</button><button data-region="south">Oceania</button></div>
       <div class="switches">
+        <label class="nameOption"><input type="checkbox" id="names" checked>Names</label>
         <button id="solid" aria-pressed="true" title="出典のある関係"><i></i>Documented</button>
         <button id="dotted" aria-pressed="true" title="編集上の比較候補"><i></i>Suggested</button>
       </div>
@@ -68,24 +74,28 @@
     <section id="page" aria-label="リスト" hidden></section>
   </main>
   <aside id="details" aria-label="詳細" hidden></aside>
+  <div id="folded" hidden><button id="unfold" aria-label="詳細を開く"><span></span> <small>詳細を開く ＋</small></button><button class="close" aria-label="詳細を閉じる">×</button></div>
 </div>
-<footer><div id="stats" aria-live="polite"></div><div class="status" id="status"></div><span class="date">Updated <time datetime="2026-12-27">2026.12.27</time></span></footer>
+<footer><div id="stats" aria-live="polite"></div><div class="status" id="status"></div><span class="date">Data <time datetime="2026-12-27">2026.12.27</time></span></footer>
 <dialog id="guide">
   <button class="close" aria-label="閉じる">×</button>
   <div class="eyebrow">Q &nbsp; / &nbsp; About</div>
   <h2>Sound &amp; Media Art</h2>
   <p>公演のラインナップ、レコードの参加名義、展示の制作クレジットから、人と場所の関係を読むための地図です。</p>
   <h3>Map &nbsp; / &nbsp; 関係図</h3>
-  <p>Globeは国と都市から探す地球儀です。白い点は都市、白抜きは国の代表点です。数字はその地域に関係する項目数です。線は公開記録の接点や比較候補をまとめたもので、旅程は示しません。複数都市にまたがる項目の線は代表地域から描きます。同じ地域内の関係はピンの一覧やNetworkで読めます。</p>
+  <p>Globeは国と都市から探す地球儀です。白い点は都市、白抜きは国の代表点です。点のそばに都市名と代表的な項目を小さく表示します。数字はその地域の件数です。点か名前を押すと詳細が開きます。Names でラベルを切り替えられます。線は公開記録の接点や比較候補をまとめたもので、旅程は示しません。複数都市にまたがる項目の線は代表地域から描きます。同じ地域内の関係はピンの一覧やNetworkで読めます。</p>
+  <h3>Geoid &nbsp; / &nbsp; 地球の形</h3>
+  <p>「実寸比」では、赤道より両極がわずかに平たい <a class="ext" target="_blank" rel="noopener" href="https://earth-info.nga.mil/index.php?action=wgs84&amp;dir=wgs84">WGS 84 ↗</a> 楕円体の上に、重力の分布によって変わる平均海面の基準（ジオイド）を重ねています。海面を陸の下まで延ばした形を表します。山の高さや海底の深さは含みません。</p>
+  <p>地球全体で見るとジオイドの起伏はほぼ見えません。「凹凸 ×5,000」は、この起伏だけを滑らかにして5,000倍に強調した図です。国境・点・線の端も同じ面に沿って動きます。<a class="ext" target="_blank" rel="noopener" href="https://github.com/tomojitakasu/RTKLIB/blob/master/src/geoid.c">EGM96 1° 格子（RTKLIB）↗</a>　<a class="ext" target="_blank" rel="noopener" href="https://science.nasa.gov/svs/the-geoid/">参考映像 · NASA（GOCO06s）↗</a></p>
   <p>会場は公開住所へのGoogleマップ検索を掲載。個人のピンは活動地域の目安です。Googleマップは選択したときだけ外部から読み込みます。KMLは会場の概略位置と地域の代表点、公開記録による線を収録します。国境は <a class="ext" target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth ↗</a> の縮尺1億1千万分の1の概略です。</p>
   <p>Networkの白い点を選ぶと、その名前につながる線と出典が表示されます。線を押すと、2つの項目を結ぶ活動と出典を確認できます。実線は記録のある関係、破線は作風や発表方法から選んだ比較候補です。共演や過去の掲載は、現在の契約や推薦を意味しません。</p>
-  <p>点の配置は関連する活動を近くに置いた模式図です。大きな点と文字は主な拠点を示します。周囲の細かい粒子は図の質感で、人数や評価を表しません。ドラッグまたは矢印キーで回転、ホイールやピンチで拡大できます。</p>
+  <p>点の配置は関連する活動を近くに置いた模式図です。点のそばには、表示できる範囲で名称を記しています。周囲の細かい粒子は図の質感で、人数や評価を表しません。ドラッグまたは矢印キーで回転、ホイールやピンチで拡大できます。</p>
   <h3>Index &nbsp; / &nbsp; 索引</h3>
   <p>カテゴリは複数選べます。タグのORはいずれか、ANDはすべてに一致する項目を表示。Locationは拠点や活動と関係の深い地域です。Curatorsにはディレクターや企画に関わるエージェントも含め、役割を各項目に記しました。</p>
   <h3>People &nbsp; / &nbsp; 人と企画のつながり</h3>
-  <p>起点を選ぶと、公開記録で直接つながる項目と、一つの企画や団体を介してつながる人物を表示します。行き先を指定すると、出典のある最短経路を表示します。面識や紹介の可否は推定しません。</p>
-  <h3>Funding &nbsp; / &nbsp; 助成と支援</h3>
-  <p>作家・研究者への賞金・制作費と、団体の運営支援、共同制作、受付条件を分けて掲載。「外部制度」は活動地域や目的から選んだ参考情報で、記載団体への交付実績を示しません。「未確認」は参照先に一律の条件を見つけられなかった場合に用いています。</p>
+  <p>起点を選ぶと、出演・所属・研究等の公開記録から直接つながる項目と、一つの企画や団体を介してつながる人物を表示します。行き先を指定すると、出典のある最短経路を表示します。面識や紹介の可否は推定しません。</p>
+  <h3>Calls &nbsp; / &nbsp; 募集を探す</h3><p>Researchは研究員と研究補助、Postdocは博士研究員、PhDは博士課程、Residencyは滞在制作、Grantは助成です。掲載名を押すと応募方法と給与・制作費・費用負担の内訳を表示します。応募の可否は学位、勤務先、居住地等で変わります。</p><p>受付状況は掲載された期日と閲覧端末の日時から計算します。時刻の指定がない場合は現地日付を目安に表示。随時募集、早期終了や公募の変更は主催者の発表を優先してください。</p><h3>Funding &nbsp; / &nbsp; 助成と支援</h3>
+  <p>作家・研究者への給与・賞金・制作費と、団体の運営支援、共同制作、受付条件を分けて掲載。「外部制度」は活動地域や目的から選んだ参考情報で、記載団体への交付実績を示しません。「未確認」は参照先に一律の条件を見つけられなかった場合に用いています。</p>
   <h3>Access &nbsp; / &nbsp; 窓口</h3>
   <p>Conferenceでは学会の事前登録、本提出、奨学金の締切を分けて掲載します。送るものや目的から、募集要項、提出先、主催者の記録に進めます。出演依頼は主催者が作家を呼ぶための窓口です。資料や一般連絡先に、デモや出演応募を受け付ける保証はありません。</p>
   <h3>Timeline &nbsp; / &nbsp; 会期と締切</h3>

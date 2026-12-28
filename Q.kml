@@ -76,6 +76,39 @@ https://keigoyoshida7.github.io/Q/#map/aims</description><styleUrl>#pin</styleUr
 <Placemark><name>DementiaLab</name><description>MPI for Human Cognitive and Brain Sciences · Stephanstraße 1A, Leipzig, Germany
 会場の概略位置。公式住所は以下の詳細から確認。
 https://keigoyoshida7.github.io/Q/#map/dem</description><styleUrl>#pin</styleUrl><Point><coordinates>12.388,51.333,0</coordinates></Point></Placemark>
+<Placemark><name>Aesthetics in the Plural</name><description>MPIEA · 2027年会場 · Grüneburgweg 14, 60322 Frankfurt am Main, Germany
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/aes</description><styleUrl>#pin</styleUrl><Point><coordinates>8.673,50.121,0</coordinates></Point></Placemark>
+<Placemark><name>MPI for Empirical Aesthetics</name><description>MPI for Empirical Aesthetics · Grüneburgweg 14, 60322 Frankfurt am Main, Germany
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/mpiea</description><styleUrl>#pin</styleUrl><Point><coordinates>8.673,50.121,0</coordinates></Point></Placemark>
+<Placemark><name>順天堂大学 · 脳波研究</name><description>順天堂大学 本郷・お茶の水 · 東京都文京区本郷2丁目1-1 順天堂大学
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/junt</description><styleUrl>#pin</styleUrl><Point><coordinates>139.762,35.703,0</coordinates></Point></Placemark>
+<Placemark><name>JAMSTEC · 水中音響</name><description>JAMSTEC 横浜研究所 · 神奈川県横浜市金沢区昭和町3173番25
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/jam</description><styleUrl>#pin</styleUrl><Point><coordinates>139.619,35.38,0</coordinates></Point></Placemark>
+<Placemark><name>RIKEN CBS</name><description>理化学研究所 和光地区 · 埼玉県和光市広沢2-1 理化学研究所
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/riken</description><styleUrl>#pin</styleUrl><Point><coordinates>139.614,35.779,0</coordinates></Point></Placemark>
+<Placemark><name>産総研 · 知的メディア処理</name><description>産業技術総合研究所 臨海副都心センター · 東京都江東区青海2-4-7 産総研
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/aist</description><styleUrl>#pin</styleUrl><Point><coordinates>139.778,35.62,0</coordinates></Point></Placemark>
+<Placemark><name>ligeti center</name><description>ligeti center · Veritaskai 1, 21079 Hamburg-Harburg, Germany
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/lg</description><styleUrl>#pin</styleUrl><Point><coordinates>9.985,53.464,0</coordinates></Point></Placemark>
+<Placemark><name>勢州久居 ART RISE</name><description>津市久居アルスプラザ · 三重県津市久居東鷹跡町246番地
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/hisai</description><styleUrl>#pin</styleUrl><Point><coordinates>136.468,34.676,0</coordinates></Point></Placemark>
+<Placemark><name>秋吉台国際芸術村</name><description>秋吉台国際芸術村 · 山口県美祢市秋芳町秋吉50番地
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/aiav</description><styleUrl>#pin</styleUrl><Point><coordinates>131.309,34.219,0</coordinates></Point></Placemark>
+<Placemark><name>宮古市民文化会館</name><description>宮古市民文化会館 · 岩手県宮古市磯鶏沖2-22
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/miy</description><styleUrl>#pin</styleUrl><Point><coordinates>141.964,39.629,0</coordinates></Point></Placemark>
+<Placemark><name>Frankfurt LAB</name><description>Frankfurt LAB · Schmidtstraße 12, 60326 Frankfurt am Main, Germany
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/frlab</description><styleUrl>#pin</styleUrl><Point><coordinates>8.618,50.105,0</coordinates></Point></Placemark>
 <Placemark><name>Issigeac · France (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 On Board Music
 https://keigoyoshida7.github.io/Q/#index?city=Issigeac</description><styleUrl>#pin</styleUrl><Point><coordinates>0.605,44.729,0</coordinates></Point></Placemark>
@@ -85,8 +118,8 @@ https://keigoyoshida7.github.io/Q/#index?city=Rotterdam</description><styleUrl>#
 <Placemark><name>Berlin · Germany (18)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Triangle Agency / disconnect / LittleBig / sub / Outer Agency / CTM Festival / In Listening / Refuge Worldwide / Dasha Rush / Laura BCR / Polygonia / KMRU / Billy Bultheel / Carin Abdulá / Mark Rhein / Ned Beckett / Niklas Bildstein Zaar / Jan Rohlf
 https://keigoyoshida7.github.io/Q/#index?city=Berlin</description><styleUrl>#pin</styleUrl><Point><coordinates>13.405,52.52,0</coordinates></Point></Placemark>
-<Placemark><name>London · United Kingdom (9)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
-OMNI Artists / The Vinyl Factory / United Visual Artists / NTS Radio / Forest Drive West / Call Super / Charles Green / Matt Clark / Graham Diprose
+<Placemark><name>London · United Kingdom (14)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+OMNI Artists / The Vinyl Factory / United Visual Artists / NTS Radio / Forest Drive West / Call Super / Charles Green / Matt Clark / Graham Diprose / Marcus Pearce / Queen Mary University of London / Josh Reiss / ADAPT-AI / Anna Xambó
 https://keigoyoshida7.github.io/Q/#index?city=London</description><styleUrl>#pin</styleUrl><Point><coordinates>-0.1276,51.5074,0</coordinates></Point></Placemark>
 <Placemark><name>Amsterdam · Netherlands (4)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Octopus Agents / Dekmantel / Wata Igarashi / Dekmantel Soundsystem
@@ -106,8 +139,8 @@ https://keigoyoshida7.github.io/Q/#index?city=Venice</description><styleUrl>#pin
 <Placemark><name>Lyon · France (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Nuits sonores / Vincent Carry
 https://keigoyoshida7.github.io/Q/#index?city=Lyon</description><styleUrl>#pin</styleUrl><Point><coordinates>4.8357,45.764,0</coordinates></Point></Placemark>
-<Placemark><name>Tokyo · Japan (4)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
-Rhizomatiks / Daito Manabe / Keigo Yoshida / Kazunao Abe
+<Placemark><name>Tokyo · Japan (5)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Rhizomatiks / Daito Manabe / Keigo Yoshida / Kazunao Abe / アーツカウンシル東京
 https://keigoyoshida7.github.io/Q/#index?city=Tokyo</description><styleUrl>#pin</styleUrl><Point><coordinates>139.7671,35.6812,0</coordinates></Point></Placemark>
 <Placemark><name>Paris · France (6)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Spat / Vincent Carry / Paola Palumbo / Tove Grimstad Bang / Mirna Zordan / Joseph Haldane
@@ -142,14 +175,14 @@ https://keigoyoshida7.github.io/Q/#index?city=Switzerland</description><styleUrl
 <Placemark><name>United Kingdom (4)</name><description>活動国の代表点。個人の住所や所在地を示しません。
 Djrum / Batu / Max Cooper / Autechre
 https://keigoyoshida7.github.io/Q/#index?city=UK</description><styleUrl>#pin</styleUrl><Point><coordinates>-2.9,54.7,0</coordinates></Point></Placemark>
-<Placemark><name>Hamburg · Germany (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
-DJ MELL G / Helena Hauff
+<Placemark><name>Hamburg · Germany (3)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+DJ MELL G / Helena Hauff / Kieran McAuliffe
 https://keigoyoshida7.github.io/Q/#index?city=Hamburg</description><styleUrl>#pin</styleUrl><Point><coordinates>9.994,53.55,0</coordinates></Point></Placemark>
 <Placemark><name>Italy (3)</name><description>活動国の代表点。個人の住所や所在地を示しません。
 Donato Dozzy / Voices From The Lake / Caterina Barbieri
 https://keigoyoshida7.github.io/Q/#index?city=Italy</description><styleUrl>#pin</styleUrl><Point><coordinates>12.53,42.78,0</coordinates></Point></Placemark>
-<Placemark><name>Japan (1)</name><description>活動国の代表点。個人の住所や所在地を示しません。
-Ryoji Ikeda
+<Placemark><name>Japan (4)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Ryoji Ikeda / かけはし芸術文化振興財団 / 日本学術振興会 · 特別研究員 / 花王財団
 https://keigoyoshida7.github.io/Q/#index?city=Japan</description><styleUrl>#pin</styleUrl><Point><coordinates>138.25,36.2,0</coordinates></Point></Placemark>
 <Placemark><name>Germany (2)</name><description>活動国の代表点。個人の住所や所在地を示しません。
 Carsten Nicolai / Anne Imhof
@@ -178,8 +211,8 @@ https://keigoyoshida7.github.io/Q/#index?city=Helsinki</description><styleUrl>#p
 <Placemark><name>Vancouver · Canada (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Philippe Pasquier
 https://keigoyoshida7.github.io/Q/#index?city=Vancouver</description><styleUrl>#pin</styleUrl><Point><coordinates>-123.12,49.283,0</coordinates></Point></Placemark>
-<Placemark><name>Oslo · Norway (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
-Nanette Nielsen
+<Placemark><name>Oslo · Norway (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Nanette Nielsen / Norwegian Academy of Music
 https://keigoyoshida7.github.io/Q/#index?city=Oslo</description><styleUrl>#pin</styleUrl><Point><coordinates>10.752,59.914,0</coordinates></Point></Placemark>
 <Placemark><name>Leipzig · Germany (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 David Unbehaun
@@ -190,6 +223,30 @@ https://keigoyoshida7.github.io/Q/#index?city=Siegen</description><styleUrl>#pin
 <Placemark><name>Osaka · Japan (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Joseph Haldane
 https://keigoyoshida7.github.io/Q/#index?city=Osaka</description><styleUrl>#pin</styleUrl><Point><coordinates>135.5023,34.6937,0</coordinates></Point></Placemark>
+<Placemark><name>Vienna · Austria (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+W. Tecumseh Fitch / University of Vienna · METRA
+https://keigoyoshida7.github.io/Q/#index?city=Vienna</description><styleUrl>#pin</styleUrl><Point><coordinates>16.374,48.208,0</coordinates></Point></Placemark>
+<Placemark><name>Cambridge · United Kingdom (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Cambridge · Music &amp; Science / Peter Harrison
+https://keigoyoshida7.github.io/Q/#index?city=Cambridge</description><styleUrl>#pin</styleUrl><Point><coordinates>0.121,52.205,0</coordinates></Point></Placemark>
+<Placemark><name>Bauru · Brazil (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+USP · Music &amp; Neuroscience
+https://keigoyoshida7.github.io/Q/#index?city=Bauru</description><styleUrl>#pin</styleUrl><Point><coordinates>-49.061,-22.315,0</coordinates></Point></Placemark>
+<Placemark><name>Copenhagen · Denmark (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+University of Copenhagen
+https://keigoyoshida7.github.io/Q/#index?city=Copenhagen</description><styleUrl>#pin</styleUrl><Point><coordinates>12.568,55.676,0</coordinates></Point></Placemark>
+<Placemark><name>Yokohama · Japan (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+黄金町 AIR
+https://keigoyoshida7.github.io/Q/#index?city=Yokohama</description><styleUrl>#pin</styleUrl><Point><coordinates>139.64,35.451,0</coordinates></Point></Placemark>
+<Placemark><name>Tilburg · Netherlands (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Het Concreet
+https://keigoyoshida7.github.io/Q/#index?city=Tilburg</description><styleUrl>#pin</styleUrl><Point><coordinates>5.091,51.56,0</coordinates></Point></Placemark>
+<Placemark><name>United States (1)</name><description>活動国の代表点。個人の住所や所在地を示しません。
+Renée Fleming Neuroarts Awards
+https://keigoyoshida7.github.io/Q/#index?city=USA</description><styleUrl>#pin</styleUrl><Point><coordinates>-98.58,39.82,0</coordinates></Point></Placemark>
+<Placemark><name>Frankfurt · Germany (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Christine A. Knoop
+https://keigoyoshida7.github.io/Q/#index?city=Frankfurt</description><styleUrl>#pin</styleUrl><Point><coordinates>8.682,50.11,0</coordinates></Point></Placemark>
 <Placemark><name>On Board Music — Laura BCR +2</name><description>On Board Music — Laura BCR · 創設者・レーベル運営
 https://keigoyoshida7.github.io/Q/#map/on?link=lau
 On Board Music — Polygonia · Point D、Point Eに参加
@@ -426,4 +483,20 @@ https://keigoyoshida7.github.io/Q/#map/sys?link=icm</description><styleUrl>#trac
 https://keigoyoshida7.github.io/Q/#map/aims?link=nano</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>10.72,59.94,0 10.752,59.914,0</coordinates></LineString></Placemark>
 <Placemark><name>DementiaLab — David Unbehaun</name><description>DementiaLab — David Unbehaun · 2027年のGeneral Chairsの一人
 https://keigoyoshida7.github.io/Q/#map/dem?link=dav</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>12.388,51.333,0 12.374,51.34,0</coordinates></LineString></Placemark>
+<Placemark><name>Aesthetics in the Plural — W. Tecumseh Fitch</name><description>Aesthetics in the Plural — W. Tecumseh Fitch · 第1回年次大会の招待登壇者
+https://keigoyoshida7.github.io/Q/#map/aes?link=fitch</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>8.673,50.121,0 16.374,48.208,0</coordinates></LineString></Placemark>
+<Placemark><name>Peter Harrison — Marcus Pearce</name><description>Peter Harrison — Marcus Pearce · ISMIR 2018で和声の感覚理論を計算モデルで検討した共著論文
+https://keigoyoshida7.github.io/Q/#map/harrison?link=pearce</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>0.121,52.205,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>NIME — Anna Xambó</name><description>NIME — Anna Xambó · 2026年《Sensing the Alice Holt Forest》を発表
+https://keigoyoshida7.github.io/Q/#map/nime?link=xambo</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>2.223,48.895,0 -0.1276,51.5074,0</coordinates></LineString></Placemark>
+<Placemark><name>Kieran McAuliffe — ligeti center</name><description>Kieran McAuliffe — ligeti center · 2027年のライブ立体音響課題の担当者
+https://keigoyoshida7.github.io/Q/#map/kieran?link=lg</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>9.994,53.55,0 9.985,53.464,0</coordinates></LineString></Placemark>
+<Placemark><name>Kieran McAuliffe — IRCAM Forum</name><description>Kieran McAuliffe — IRCAM Forum · 2025年パリのIRCAM Forum Workshopsで発表
+https://keigoyoshida7.github.io/Q/#map/kieran?link=ir</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>9.994,53.55,0 2.3516,48.8593,0</coordinates></LineString></Placemark>
+<Placemark><name>ligeti center — IRCAM Forum</name><description>ligeti center — IRCAM Forum · 2025年パリでKieran McAuliffeとKonstantina Orlandatouが登壇
+https://keigoyoshida7.github.io/Q/#map/lg?link=ir</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>9.985,53.464,0 2.3516,48.8593,0</coordinates></LineString></Placemark>
+<Placemark><name>日本学術振興会 · 特別研究員 — RIKEN CBS</name><description>日本学術振興会 · 特別研究員 — RIKEN CBS · 学振PD・RPD・CPDを雇用型で受け入れる制度
+https://keigoyoshida7.github.io/Q/#map/jsps?link=riken</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>138.25,36.2,0 139.614,35.779,0</coordinates></LineString></Placemark>
+<Placemark><name>Aesthetics in the Plural — Christine A. Knoop</name><description>Aesthetics in the Plural — Christine A. Knoop · 年次大会の共同議長
+https://keigoyoshida7.github.io/Q/#map/aes?link=knoop</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>8.673,50.121,0 8.682,50.11,0</coordinates></LineString></Placemark>
 </Document></kml>
