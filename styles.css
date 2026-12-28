@@ -435,8 +435,7 @@ noscript{position:absolute;inset:30%;background:#000;z-index:6}
 #map{container-type:inline-size}
 .modes,.regions,.kml{display:flex;position:absolute;z-index:2;align-items:center}
 .modes{top:25px;left:12px;gap:19px}
-.modes button{font-size:14px;color:#999;border-bottom:1px solid transparent;padding:1px 0 4px}
-.modes button[aria-pressed=true]{color:white;border-color:#eee}
+.modes button{font-size:14px;color:#ccc;padding:1px 0 4px}
 .regions{bottom:21px;left:50%;transform:translateX(-50%);gap:clamp(11px,2cqw,27px);white-space:nowrap;padding:4px 9px;background:#000a}
 .regions button,.kml{color:#b5b5b5;font-size:13px;text-shadow:0 0 5px #000}
 .regions button:hover,.modes button:hover,.kml:hover{color:white}
@@ -535,14 +534,9 @@ body:not(.earth) .regions,body:not(.earth) .kml{display:none}
 #tags{gap:5px}
 #filters .field input{font-size:15px}
 #stats,.status,.date{font-size:11px}
-.modes button,.relief button,.regions button,#map .switches button,.nameOption{position:relative}
-.modes button:after,.relief button:after,.regions button:after,#map .switches button:after,.nameOption:after{content:"";position:absolute;inset:-7px -4px}
-.relief{display:flex;position:absolute;z-index:1;align-items:baseline;gap:15px;left:47%;top:27px;transform:translateX(-50%);white-space:nowrap;font-size:11px}
-.relief>span{letter-spacing:.08em;color:#909090}
-.relief button{border-bottom:1px solid transparent;padding-bottom:4px;color:#999;letter-spacing:.03em}
-.relief button[aria-pressed=true]{border-color:#ddd;color:white}
-.relief button:hover,.nameOption:hover{color:white}
-body:not(.earth) .relief{display:none}
+.modes button,.regions button,#map .switches button,.nameOption{position:relative}
+.modes button:after,.regions button:after,#map .switches button:after,.nameOption:after{content:"";position:absolute;inset:-7px -4px}
+.nameOption:hover{color:white}
 .nameOption{display:inline-flex;align-items:center;color:#c6c6c6;cursor:pointer;gap:6px;font-size:12px}
 .nameOption input{appearance:none;width:6px;height:6px;border-radius:50%;border:1px solid #aaa;cursor:pointer;margin:0}
 .nameOption input:checked{background:#eee;border-color:#eee}
@@ -560,7 +554,6 @@ body:not(.earth) .relief{display:none}
 @container (max-width:785px){
  #map .switches{gap:13px}
  .switches i{width:12px}
- .relief{top:53px;left:12px;transform:none;background:#000a}
 }
 @container (max-width:550px){
  #map .modes{top:15px;left:15px;gap:13px}
@@ -569,12 +562,11 @@ body:not(.earth) .relief{display:none}
  #map .switches button,.nameOption{font-size:10.5px;gap:4px}
  .nameOption input{height:5px;width:5px}
  .switches i{width:10px}
- .relief{left:15px;top:47px;font-size:10px;gap:13px}
  .earth .controls{bottom:78px}
 }
 @container (max-width:372px){#map .nameOption{display:none}#map .modes button{font-size:12px}}
 @container (max-width:300px){#map .switches{display:none}}
-@media(max-height:560px){.relief{left:50%;transform:translateX(-50%);top:auto;bottom:3px;background:#000d}.earth .tips,.earth #scale{display:none}}
+@media(max-height:560px){.earth .tips,.earth #scale{display:none}}
 
 /* Reference reader. Keep the upper controls visible while scrolling long entries. */
 #details{background:rgba(4,4,4,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:0 10px 32px 23px;margin:28px 0;box-shadow:none}
@@ -616,7 +608,6 @@ body.compact #details{display:none}
  #folded{left:0;right:0;width:auto;max-width:none;bottom:12px}
  body.inspecting #map,body.inspecting #page{bottom:calc(53% + 18px)}
  body.compact.inspecting #map,body.compact.inspecting #page{bottom:68px}
- body.inspecting .relief{display:none}
  body.inspecting #map .modes{top:10px;left:17px}
  body.inspecting #map .modes button{font-size:12px}
  body:not(.inspecting) #map .controls{right:10px}
@@ -652,9 +643,8 @@ body.compact #details{display:none}
 #details .pills{margin-top:18px}
 @container(max-width:575px){.callrow{padding:15px 20px 15px 0}.calltime{margin-bottom:5px}.callbody h4{font-size:18px}.calltime time{font-size:16px}}
 
-#map .modes,#map .relief,#map .switches{isolation:isolate}
-#map .modes:before,#map .relief:before,#map .switches:before{content:"";position:absolute;inset:-5px -8px;background:#000d;z-index:-1}
-#map .modes button[aria-pressed=true]{color:white}
+#map .modes,#map .switches{isolation:isolate}
+#map .modes:before,#map .switches:before{content:"";position:absolute;inset:-5px -8px;background:#000d;z-index:-1}
 #map .regions{background:#000d}
 @media(min-width:761px) and (max-height:780px){
  #filterStack section,#filterStack section:first-child{padding:10px 0}

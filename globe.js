@@ -6,12 +6,12 @@ class Globe {
   const ctx=canvas.getContext('2d',{alpha:false}),el=id=>document.getElementById(id);
   const D=Math.PI/180,P=Math.PI,TAU=2*P,limit=(v,a,b)=>Math.max(a,Math.min(b,v));
   const face=getComputedStyle(document.documentElement).getPropertyValue('--serif');
-  const {a:earthRadius,e2,height,smooth}=QGeoid;
-  let amplified=false;
+  const {a:earthRadius,e2,smooth}=QGeoid;
+  const gain=5000;
   // Geodetic coordinates: the geoid height is a distance along the ellipsoid normal.
   function unit(phi,lambda){
    const s=Math.sin(phi*D),c=Math.cos(phi*D),N=1/Math.sqrt(1-e2*s*s);
-   const h=(amplified?5000*smooth(phi,lambda):height(phi,lambda))/earthRadius;
+   const h=gain*smooth(phi,lambda)/earthRadius;
    const r=(N+h)*c;
    return [r*Math.sin(lambda*D),(N*(1-e2)+h)*s,r*Math.cos(lambda*D)];
   }
@@ -25,42 +25,31 @@ class Globe {
     out.push(v.map(x=>x*size));
    }return out;
   };
-  let base,grid;
-  function makeLand(){
-  base=EARTH.map(([name,jp,lng,lat,rank,rings])=>({name,jp,rank,p:unit(lat,lng),rings:rings.map(r=>{
+  const base=EARTH.map(([name,jp,lng,lat,rank,rings])=>({name,jp,rank,p:unit(lat,lng),rings:rings.map(r=>{
    const a=[];for(let i=0;i<r.length;i+=2)a.push(unit(r[i+1]/100,r[i]/100));return a;
   })}));
-  grid=[];
+  const grid=[];
   for(let lat=-75;lat<=75;lat+=15)grid.push(Array.from({length:181},(_,i)=>unit(lat,i*2)));
   for(let lng=0;lng<360;lng+=15)grid.push(Array.from({length:91},(_,i)=>unit(i*2-90,lng)));
-  }
-  makeLand();
-  // Trace the projected outer edge as a function of screen angle. In relief mode
-  // sample surrounding rays too: elevated portions can extend past the horizon.
+  // Trace the projected outer edge as a function of screen angle.
+  // Sample surrounding rays too, as high points can extend past the horizon.
   const count=720,inc=TAU/count,limb=new Float64Array(count);
   const angX=limb.map((_,i)=>Math.cos(i*inc)),angY=limb.map((_,i)=>Math.sin(i*inc));
   const offsets=Array.from({length:27},(_,i)=>[Math.cos((i-13)*2*D),Math.sin((i-13)*2*D)]);
   let lastShape='';
   function traceLimb(sf,cf){
-   const key=lat+'/'+lng+'/'+amplified;
+   const key=lat+'/'+lng;
    if(lastShape===key)return;
    lastShape=key;
    const ratio=e2/(1-e2);
    for(let i=0;i<count;i++){
     const u=angX[i],v=-angY[i];
-    if(!amplified){
-     const b2=1-e2*cf*cf;
-     const r=1/Math.sqrt(u*u+v*v/b2);
-     const phi=Math.asin(limit(r*v*cf/b2,-1,1))/D;
-     limb[i]=r+height(phi,lng+Math.atan2(u,-v*sf/b2)/D)/earthRadius;
-     continue;
-    }
     let peak=0;
     for(const [c,s] of offsets){
      const y=limit(v*c*cf+s*sf,-1,1);
      const phi=Math.atan2(y,Math.sqrt(1-y*y)*(1-e2))/D;
      const lambda=lng+Math.atan2(u*c,s*cf-v*c*sf)/D;
-     const r=1/Math.sqrt(1+ratio*y*y)+5000*smooth(phi,lambda)/earthRadius;
+     const r=1/Math.sqrt(1+ratio*y*y)+gain*smooth(phi,lambda)/earthRadius;
      peak=Math.max(peak,r*c);
     }
     limb[i]=peak;
@@ -99,8 +88,7 @@ class Globe {
   this.reset=restore;
   const presets={world:[58,29,1],europe:[50,9,3.05],asia:[35,122,2.1],america:[17,-75,1.25],south:[-21,139,1.65]};
   this.region=k=>{if(!presets[k])return;[lat,lng,scale]=presets[k];spin=false;status();paint()};
-  this.set=(nodes,links,person,edge,area,join,doc,sug,show,city,relief)=>{
-   if(amplified!==relief){amplified=relief;makeLand()}
+  this.set=(nodes,links,person,edge,area,join,doc,sug,show,city)=>{
    const entering=show&&!active;active=show;hot=null;
    if(!show){spin=false;return}
    el('tooltip').hidden=true;
@@ -223,7 +211,6 @@ class Globe {
     boxes.push([m.x-r-2,m.y-r-2,r*2+4,r*2+4]);
    }
    const top=tiny?38:phone?75:61,bot=H-(tiny?15:phone?72:58);
-   if(W<=785&&!tiny)boxes.push([0,0,190,83]);
    const connected=new Set(arcs.filter(g=>g.special).flatMap(g=>[g.a,g.b]));
    const faceOf=fs=>fs+'px '+face;
    const room=(x,y,w,h)=>x>=8&&x+w<W-8&&y>top&&y+h<bot&&!overlap(x-3,y-2,w+6,h+4);

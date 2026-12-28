@@ -20,7 +20,7 @@ The site is static. Open `index.html` in a modern browser. No API keys, build st
 
 ## Geography
 
-The default Globe draws a local orthographic projection of the 1:110m Natural Earth country dataset (public domain). Credits are grouped at city / country level. Selected venues include public addresses for Google Maps searches. The Google Maps iframe loads on demand. The alternate Network view shows individual credits. Q.kml is a static export for Google Earth or My Maps. Its coordinates are approximate, including public venues, and are unsuitable for navigation. An artist's activity region does not identify a private address.
+Map draws a local orthographic projection of the 1:110m Natural Earth country dataset (public domain). Credits are grouped at city / country level. Selected venues include public addresses for Google Maps searches. The Google Maps iframe loads on demand. The alternate Network view shows individual credits. Q.kml is a static export for Google Earth or My Maps. Its coordinates are approximate, including public venues, and are unsuitable for navigation. An artist's activity region does not identify a private address.
 
 - [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
 - [Country polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson)
@@ -31,9 +31,9 @@ In Calls, compare doctoral funding, research jobs, postdoctoral appointments, ar
 
 ## Map controls and source data
 
-The globe opens with northern Europe, Japan and North America in view. Select a point or a name to read its profile. Select an arc to see the connection or the individual records grouped along it. The minus control collapses the reader, and the close control returns to the map. Names hides or restores point labels. The Network view places each entry separately. The Calls reader opens with the relevant application round, including eligibility and funding.
+The globe opens with northern Europe, Japan and North America in view. Select a point or a name to read its profile. Select an arc to see the connection or the individual records grouped along it. The minus control collapses the reader, and the close control returns to the map. Names hides or restores point labels. Network places each entry separately. Select Map to return to the raised surface. The Calls reader opens with the relevant application round, including eligibility and funding.
 
-Positions use WGS 84 geodetic coordinates with semi-major axis 6,378,137 m and inverse flattening 298.257223563. The default surface adds bilinearly interpolated EGM96 geoid heights along the ellipsoid normal. At this scale a difference of roughly 100 metres is subpixel. For the optional ×5,000 illustration, only the geoid heights are amplified. A Gaussian filter (approx. 2.35° standard deviation) and 2° sampling suppress high-frequency artifacts before exaggeration. An angular outline approximates the projected limb. This is a visualization of a gravity reference surface. It does not describe mountain or seabed terrain.
+Positions use WGS 84 geodetic coordinates with semi-major axis 6,378,137 m and inverse flattening 298.257223563. The map adds bilinearly interpolated EGM96 heights along the ellipsoid normal. Only the geoid heights are amplified, at a fixed factor of 5,000. A Gaussian filter (approx. 2.35° standard deviation) and 2° sampling suppress high-frequency artifacts before exaggeration. An angular outline approximates the projected limb. This is a visualization of a gravity reference surface. It does not describe mountain or seabed terrain.
 
 - [WGS 84 and Earth gravitational models](https://earth-info.nga.mil/index.php?action=wgs84&dir=wgs84)
 - [RTKLIB EGM96 1° grid](https://github.com/tomojitakasu/RTKLIB/blob/master/src/geoid.c). Attribution and redistribution terms are in `geoid.js`. Heights stored in centimetres.
