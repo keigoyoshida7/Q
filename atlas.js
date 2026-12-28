@@ -20,7 +20,7 @@ const graph=EDGES.map(([pair,label,ref])=>{
  const [a,b]=pair.split(' ').map(id=>idx[id]), suggested=ref==='~';
  return {a,b,suggested,label,ref};
 });
-const aliases={mari:'MAREAM MariTomita Mari Tomita mari_tomita マリ トミタ DJ Producer',rinko:'RinkoOka Oka Rinko 岡倫子 岡 倫子 NeuroMusicLab Neuro Music Lab Keio University vocal aesthetics empirical aesthetics cognitive neuroscience of aesthetics phonaesthetics',nime:'学会 New Interfaces for Musical Expression',icm:'ICMPC ESCOM',sys:'SysMus 2027',dem:'Dementia Lab',ky:'吉田慧悟',abe:'阿部一直',dm:'真鍋大度',we:'WeSA Seoul 韓国 ソウル',ven:'Venice Biennale ヴェネツィア',mus:'Venice Biennale',lb:'LB Agency',sim:'Simple Productions',ike:'池田亮司',nobu:'ノブ',jp:'ムテック',mu:'ムテック',plus:'ソナー',son:'ソナー',cod:'codexrec',fold:'fold.ldn',outer:'outer_agency',180:'180.studios',ir:'イカーム パリ',ars:'アルスエレクトロニカ',prix:'アルスエレクトロニカ'};
+const aliases={mari:'MariTomita Mari Tomita mari_tomita マリ トミタ DJ Producer',rinko:'RinkoOka Oka Rinko 岡倫子 岡 倫子 NeuroMusicLab Neuro Music Lab Keio University vocal aesthetics empirical aesthetics cognitive neuroscience of aesthetics phonaesthetics',nime:'学会 New Interfaces for Musical Expression',icm:'ICMPC ESCOM',sys:'SysMus 2027',dem:'Dementia Lab',ky:'吉田慧悟',abe:'阿部一直',dm:'真鍋大度',we:'WeSA Seoul 韓国 ソウル',ven:'Venice Biennale ヴェネツィア',mus:'Venice Biennale',lb:'LB Agency',sim:'Simple Productions',ike:'池田亮司',nobu:'ノブ',jp:'ムテック',mu:'ムテック',plus:'ソナー',son:'ソナー',cod:'codexrec',fold:'fold.ldn',outer:'outer_agency',180:'180.studios',ir:'イカーム パリ',ars:'アルスエレクトロニカ',prix:'アルスエレクトロニカ'};
 const placeJP={Frankfurt:'フランクフルト',Cambridge:'ケンブリッジ',Yokohama:'横浜',Vienna:'ウィーン',Copenhagen:'コペンハーゲン',Wako:'和光',Tsu:'津市',Miyako:'宮古',Mine:'美祢',Helsinki:'ヘルシンキ',Oslo:'オスロ',Leipzig:'ライプツィヒ',London:'ロンドン',Berlin:'ベルリン',Tokyo:'東京',Paris:'パリ',Amsterdam:'アムステルダム',Barcelona:'バルセロナ',Montréal:'モントリオール',Linz:'リンツ',Venice:'ベネチア',Seoul:'ソウル'};
 const trash=personalTrash(esc,refreshVisibility),alive=trash.visible,bin=trash.button;
 let items,edges,names;
@@ -316,7 +316,7 @@ function findPeople(){
  results.hidden=!q;
  if(!q){results.replaceChildren();return}
  const matches=names.filter(n=>isPerson(n)&&q.split(/\s+/).every(word=>norm(n.name+' '+(aliases[n.id]||'')).includes(word)));
- results.innerHTML=matches.map(n=>'<div class="personHit"><button data-id="'+n.id+'">'+esc(n.name)+' <small>'+esc(({mari:'MAREAM',rinko:'岡倫子'})[n.id]||n.types.join(' / '))+'</small></button>'+
+ results.innerHTML=matches.map(n=>'<div class="personHit"><button data-id="'+n.id+'">'+esc(n.name)+' <small>'+esc(n.id==='rinko'?'岡倫子':n.types.join(' / '))+'</small></button>'+
   '<button data-pivot="'+n.id+'">起点</button><button data-pair="'+s.from+' '+n.id+'" '+(n.id===s.from?'disabled':'')+'>行き先</button>'+bin(n)+'</div>').join('')||'<p class="tiny">一致する人物がいません。</p>';
 }
 page.addEventListener('input',e=>{

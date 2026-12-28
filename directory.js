@@ -102,9 +102,6 @@ const FUNDS = [
 // source → [label, URL]
 const SOURCES = {
   "mariLink": ["Mari Tomita · Linktree","https://linktr.ee/mari_tomita"],
-  "mariRA": ["MAREAM · Resident Advisor","https://ra.co/dj/maream"],
-  "mariContact": ["WOVEN × MAREAM · Contact","https://www.contacttokyo.com/schedule/woven-x-maream/"],
-  "mariMusic": ["MAREAM · Apple Music","https://music.apple.com/us/artist/maream/1494438127"],
   "rinkoJP": ["岡倫子 · NeuroMusicLab","https://neuromusic.sfc.keio.ac.jp/?page_id=3185&lang=ja"],
   "rinkoEN": ["NeuroMusicLab · Biography","https://neuromusic.sfc.keio.ac.jp/?page_id=3189&lang=en"],
   "liberated19": ["liberated frequencies · Flying Tokyo","https://keigoyoshida.jp/room19.html"],
@@ -519,7 +516,7 @@ const NODES = [
   ["em","33EMYBW","Artist","Shanghai","AV,Bass,Experimental","上海出身の音楽家・映像作家。2018年にSVBKVLTで『Golem』を発表。細かく分かれたリズムと民俗的な音の記憶を組み合わせる。","Outerの紹介からCTMやUnsoundなどのライブ歴と作品を追う。","outer"],
   ["im","Anne Imhof","Artist","Germany","Performance,Installation,Scenography","観客と演者の距離や、隔てる建築を作品の一部にする。2017年のFaustから2021年のパリでのNatures Mortesへ、展示と上演の境界を動かす。","ヴェネツィアの展示記録、subの空間設計、Billy Bultheelの作曲歴を照合。","faust im ipp outer"],
   ["dm","Daito Manabe","Artist","Tokyo","AV,Research,Performance","真鍋大度。身体の動きを電気信号や映像に変換し、人と機械のフィードバックを舞台や展示に組み込む。Rhizomatiks創設者。","MUTEK.JPのELEVENPLAYとの舞台、S+T+ARTSの共同研究、Sónarの出演記録をたどる。","dm muv bpu son26"],
-  ["mari","Mari Tomita","Artist","Tokyo","DJ,Techno,Producer,Mix,AV","MAREAM名義で活動するDJ、プロデューサー。東京のSOUND MUSEUM VISIONで「TECHNO INVADERS」のレジデントDJを務め、Contactでは「WOVEN × MAREAM」に出演。Oxytech PlanetからEP『Educated』を発表した。","2026年、FILでの展示《Dot Area》の制作をサポート。音源とミックスは本人のLinktreeから、出演歴はResident Advisorからたどれる。","mariLink mariRA mariContact mariMusic dot"],
+  ["mari","Mari Tomita","Artist","Tokyo","DJ,Techno,Producer,Mix,AV","東京を拠点に活動するDJ、プロデューサー。2026年、代官山のFILで開催された吉田慧悟の展示《Dot Area》に制作支援として参加した。","音源やミックスは本人のLinktreeから、展示の制作クレジットはIRCAM Forumの記録からたどれる。","mariLink dot"],
   ["rinko","Rinko Oka","Researcher+Artist","Tokyo","Neuroaesthetics,Research,Empirical Aesthetics,Phonaesthetics,AV,Installation","岡倫子。慶應義塾大学SFCのNeuroMusicLabで、美を感じるときの脳の働きを研究。実証美学の観点から、魅力と美しさの違い、声の美しさ、言葉の響きが与える美的印象を探る。吉田慧悟との共同作品《liberated frequencies》では脳波と音を扱い、展示《Dot Area》では制作を支援した。","東京生まれ。高校時代を米国、英国、香港で過ごす。上智大学国際教養学部（2016–2019年）を経て慶應義塾大学総合政策学部へ。馬術競技を引退し、2024年にNeuroMusicLabに参加。研究室の英文略歴には2026年卒業予定と記載。","rinkoJP rinkoEN liberated19 dot kumaKY"],
   ["ky","Keigo Yoshida","Artist","Tokyo","AV,Research,Sound Art,Installation","吉田慧悟。計算機科学と神経科学から音を扱う。脳波に応じて音を変える《liberated frequencies》をSónar+D 2026で展示し、東京では《Dot Area》を発表。","出演・展示・フォーラム関連企画の記録と、制作クレジットを会場別に比較する。","dotb sonex dot weh"],
   ["fra","France Jobin","Artist+Curator","Montréal","Spatial,Installation,Sound Art","微小な音の変化を空間に配置する作家・作曲家。2021年にMUTEKでMarkus HeckmannとEntanglementを始め、XRやドームへ展開。","MUTEK Forumで制作経緯、WeSAで共演の記録を確認。","muf mux wep"],
