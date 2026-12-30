@@ -318,6 +318,8 @@ const PLACES = {
 };
 // Entry, venue label, Google Maps search address, approximate latitude and longitude, source
 const VENUES = {
+ "ccbt": ["CCBT · 原宿","東京都渋谷区神宮前1-14-4 1/1(ONE) HARAJUKU “K” B1・3F",35.67113,139.70368,"ccVisit"],
+ "stms": ["IRCAM · STMS","1 place Igor-Stravinsky, 75004 Paris, France",48.8593,2.3516,"pirc"],
  "180": [
   "180 Studios",
   "180 Strand, London WC2R 1EA, UK",

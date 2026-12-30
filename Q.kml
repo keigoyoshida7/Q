@@ -4,7 +4,8 @@
 <Placemark><name>Simple</name><description>The Bullingdon · 公演会場 · 162 Cowley Road, Oxford OX4 1UE, UK
 会場の概略位置。公式住所は以下の詳細から確認。
 https://keigoyoshida7.github.io/Q/#map/sim</description><styleUrl>#pin</styleUrl><Point><coordinates>-1.235,51.747,0</coordinates></Point></Placemark>
-<Placemark><name>IRCAM Forum</name><description>IRCAM · 研究所 · 1 place Igor-Stravinsky, 75004 Paris, France
+<Placemark><name>IRCAM Forum / STMS</name><description>博士課程 · https://keigoyoshida7.github.io/Q/#map/stms
+IRCAM · 研究所 · 1 place Igor-Stravinsky, 75004 Paris, France
 会場の概略位置。公式住所は以下の詳細から確認。
 https://keigoyoshida7.github.io/Q/#map/ir</description><styleUrl>#pin</styleUrl><Point><coordinates>2.3516,48.8593,0</coordinates></Point></Placemark>
 <Placemark><name>WeSA Festival</name><description>THILA Ground · 2026年の会場 · 2 Tojeong-ro 9-gil, Mapo-gu, Seoul, South Korea
@@ -49,6 +50,9 @@ https://keigoyoshida7.github.io/Q/#map/kr</description><styleUrl>#pin</styleUrl>
 <Placemark><name>Arty Farty</name><description>Hôtel71 · 活動拠点 · 71 quai Perrache, Lyon, France
 会場の概略位置。公式住所は以下の詳細から確認。
 https://keigoyoshida7.github.io/Q/#map/af</description><styleUrl>#pin</styleUrl><Point><coordinates>4.8155,45.7357,0</coordinates></Point></Placemark>
+<Placemark><name>CCBT</name><description>CCBT · 原宿 · 東京都渋谷区神宮前1-14-4 1/1(ONE) HARAJUKU “K” B1・3F
+会場の概略位置。公式住所は以下の詳細から確認。
+https://keigoyoshida7.github.io/Q/#map/ccbt</description><styleUrl>#pin</styleUrl><Point><coordinates>139.70368,35.67113,0</coordinates></Point></Placemark>
 <Placemark><name>FIL</name><description>FIL · 東京都渋谷区恵比寿西1-33-18 コート代官山 B1
 会場の概略位置。公式住所は以下の詳細から確認。
 https://keigoyoshida7.github.io/Q/#map/fil</description><styleUrl>#pin</styleUrl><Point><coordinates>139.7046,35.6473,0</coordinates></Point></Placemark>
@@ -139,11 +143,11 @@ https://keigoyoshida7.github.io/Q/#index?city=Venice</description><styleUrl>#pin
 <Placemark><name>Lyon · France (2)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Nuits sonores / Vincent Carry
 https://keigoyoshida7.github.io/Q/#index?city=Lyon</description><styleUrl>#pin</styleUrl><Point><coordinates>4.8357,45.764,0</coordinates></Point></Placemark>
-<Placemark><name>Tokyo · Japan (7)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
-Rhizomatiks / Daito Manabe / Mari Tomita / Rinko Oka / Keigo Yoshida / Kazunao Abe / アーツカウンシル東京
+<Placemark><name>Tokyo · Japan (13)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Rhizomatiks / Daito Manabe / Mari Tomita / Rinko Oka / Keigo Yoshida / Kazunao Abe / アーツカウンシル東京 / 加藤明洋 / 小宮りさ麻吏奈 / 05（牧原依里＋和田夏実） / 高橋鴻介 / 楊いくみ / 四方幸子
 https://keigoyoshida7.github.io/Q/#index?city=Tokyo</description><styleUrl>#pin</styleUrl><Point><coordinates>139.7671,35.6812,0</coordinates></Point></Placemark>
-<Placemark><name>Paris · France (6)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
-Spat / Vincent Carry / Paola Palumbo / Tove Grimstad Bang / Mirna Zordan / Joseph Haldane
+<Placemark><name>Paris · France (13)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
+Spat / Vincent Carry / Paola Palumbo / Tove Grimstad Bang / Mirna Zordan / Joseph Haldane / Collegium Musicæ / ED3C · Sorbonne Université / EDITE · Paris / Frédéric Bevilacqua / Patrick Susini / Emmanuel Ponsot / Philippe Esling
 https://keigoyoshida7.github.io/Q/#index?city=Paris</description><styleUrl>#pin</styleUrl><Point><coordinates>2.3522,48.8566,0</coordinates></Point></Placemark>
 <Placemark><name>Toronto · Canada (1)</name><description>活動都市の代表点。個人の住所や所在地を示しません。
 Imaginary North
@@ -507,4 +511,6 @@ https://keigoyoshida7.github.io/Q/#map/lg?link=ir</description><styleUrl>#trace<
 https://keigoyoshida7.github.io/Q/#map/jsps?link=riken</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>138.25,36.2,0 139.614,35.779,0</coordinates></LineString></Placemark>
 <Placemark><name>Aesthetics in the Plural — Christine A. Knoop</name><description>Aesthetics in the Plural — Christine A. Knoop · 年次大会の共同議長
 https://keigoyoshida7.github.io/Q/#map/aes?link=knoop</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>8.673,50.121,0 8.682,50.11,0</coordinates></LineString></Placemark>
+<Placemark><name>四方幸子 — Prix Ars Electronica</name><description>Prix Ars Electronica 2006 · Net Vision部門の審査員
+https://keigoyoshida7.github.io/Q/#map/shikata?link=prix</description><styleUrl>#trace</styleUrl><LineString><tessellate>1</tessellate><coordinates>139.7671,35.6812,0 14.2858,48.3069,0</coordinates></LineString></Placemark>
 </Document></kml>

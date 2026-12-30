@@ -9,7 +9,10 @@ const categories={Agency:'Agencies',Label:'Labels',Event:'Festivals & Events',Co
 const titles={map:'Map',index:'Index',people:'People',funding:'Funding',calls:'Calls',access:'Access',timeline:'Timeline'};
 const ptype={Deadline:'締切',Opens:'受付開始',Event:'開催',News:'公式予定',Residency:'滞在制作',Review:'確認の目安'};
 const captions={unfixed:'期日未定',enquire:'研究相談',rolling:'随時・要確認',cancelled:'公募中止',any:'通年受付',watch:'次回確認',form:'投稿フォーム',policy:'提出要項',closed:'募集終了',archive:'資料・記録',book:'出演依頼',info:'案内・相談'};
-const deadlines={...{"qaes":["2026-11-04","2027-01-06","2027-01-06T23:59:59+01:00","Europe/Berlin","23:59 CET（日本 1/7 7:59）"],"qcms":["","2027-01-06","2027-01-06T23:59:59Z","Europe/London","23:59 GMT（日本 1/7 8:59）"],"qpear":["","2027-01-27","2027-01-27T16:00:00Z","Europe/London","16:00 GMT（日本 1/28 1:00）"],"qnmh":["","2027-02-01","2027-02-01T23:59:59+01:00","Europe/Oslo","23:59 CET（日本 2/2 7:59）"],"qadapt":["","2027-02-08","","Europe/London"],"qjam":["","2027-01-07","2027-01-07T23:59:59+09:00","Asia/Tokyo","23:59 JST"],"qjunt":["2026-12-02","2027-01-08","","Asia/Tokyo","必着・早期終了あり"],"qjpsych":["2026-11-30","2027-01-08","","Asia/Tokyo","必着・早期終了あり"],"qusp":["2026-12-18","2027-01-05","2027-01-05T23:59:59Z","America/Sao_Paulo","23:59 UTC（日本 1/6 8:59）・EURAXESS掲載時刻"],"qmetra":["","2027-01-11","","Europe/Vienna"],"qucph":["","2027-01-17","2027-01-17T23:59:59+01:00","Europe/Copenhagen","23:59 CET（日本 1/18 7:59）・転載情報"],"qmpd":["","2027-01-20","2027-01-20T23:59:59+01:00","Europe/Berlin","23:59 CET（日本 1/21 7:59）・EURAXESS掲載時刻"],"qaist":["2026-12-14","2027-03-31","","Asia/Tokyo","必着・決定次第終了"],"qhisai":["2026-12-02","2026-12-28","","Asia/Tokyo","必着・時刻未記載"],"qkog":["2026-12-06","2027-01-06","2027-01-06T18:00:00+09:00","Asia/Tokyo","18:00 JST"],"qlig":["2026-11-15","2027-01-10","","Europe/Berlin","原文 midnight CET・時刻の解釈に注意"],"qaiav":["2026-12-01","2027-01-17","2027-01-17T23:59:59+09:00","Asia/Tokyo","23:59 JST"],"qhet":["","2027-01-31","","Europe/Amsterdam","23:59・タイムゾーン記載なし"],"qmiy":["2027-01-06","2027-02-20","2027-02-20T17:00:00+09:00","Asia/Tokyo","17:00 JST"],"qkake":["","2027-01-06","2027-01-06T12:00:00+09:00","Asia/Tokyo","正午 JST"],"qact":["2027-01-07","2027-02-10","2027-02-10T18:00:00+09:00","Asia/Tokyo","18:00 JST","2027-01-07T10:00:00+09:00"],"qflem":["","2027-04-02","","America/New_York"]},...{"eva":["","2027-01-11","","Europe/London"],"evaw":["","2027-02-22","","Europe/London"],"pcahe":["","2027-01-15",""],"pcah":["","2027-03-26",""],"sys":["2026-11-16","2027-02-07","","Europe/Helsinki"],"aims":["","2027-03-12","","Europe/Oslo"],"nime":["2026-12-21","2027-01-24","2027-01-24T23:59:59-12:00"],"nimefull":["2026-12-21","2027-01-31","2027-01-31T23:59:59-12:00"],"exp":["","2027-04-05","2027-04-05T23:59:59-12:00"],"expfull":["","2027-04-20","2027-04-20T23:59:59-12:00"],"dem":["2027-01-15","2027-04-15","2027-04-15T23:59:59-12:00","Etc/GMT+12"]},av:['2026-11-14','2027-01-10',''],son:['2026-12-10','2027-01-17','2027-01-17T23:59:59+01:00'],ven:['2026-12-15','2027-01-17',''],mut:['2026-11-17','2027-01-24','2027-01-24T23:59:59-05:00'],ars:['2027-01-07','2027-03-03','2027-03-03T17:00:00+01:00']};
+const deadlines={
+ qcolmus:['2027-03-19','2027-04-25','','Europe/Paris','候補者の期限 · 締切時刻は未記載'],
+ qed3c:['2027-05-01','2027-05-30','','Europe/Paris','ADUM · 締切時刻は未記載'],
+ ...{"qaes":["2026-11-04","2027-01-06","2027-01-06T23:59:59+01:00","Europe/Berlin","23:59 CET（日本 1/7 7:59）"],"qcms":["","2027-01-06","2027-01-06T23:59:59Z","Europe/London","23:59 GMT（日本 1/7 8:59）"],"qpear":["","2027-01-27","2027-01-27T16:00:00Z","Europe/London","16:00 GMT（日本 1/28 1:00）"],"qnmh":["","2027-02-01","2027-02-01T23:59:59+01:00","Europe/Oslo","23:59 CET（日本 2/2 7:59）"],"qadapt":["","2027-02-08","","Europe/London"],"qjam":["","2027-01-07","2027-01-07T23:59:59+09:00","Asia/Tokyo","23:59 JST"],"qjunt":["2026-12-02","2027-01-08","","Asia/Tokyo","必着・早期終了あり"],"qjpsych":["2026-11-30","2027-01-08","","Asia/Tokyo","必着・早期終了あり"],"qusp":["2026-12-18","2027-01-05","2027-01-05T23:59:59Z","America/Sao_Paulo","23:59 UTC（日本 1/6 8:59）・EURAXESS掲載時刻"],"qmetra":["","2027-01-11","","Europe/Vienna"],"qucph":["","2027-01-17","2027-01-17T23:59:59+01:00","Europe/Copenhagen","23:59 CET（日本 1/18 7:59）・転載情報"],"qmpd":["","2027-01-20","2027-01-20T23:59:59+01:00","Europe/Berlin","23:59 CET（日本 1/21 7:59）・EURAXESS掲載時刻"],"qaist":["2026-12-14","2027-03-31","","Asia/Tokyo","必着・決定次第終了"],"qhisai":["2026-12-02","2026-12-28","","Asia/Tokyo","必着・時刻未記載"],"qkog":["2026-12-06","2027-01-06","2027-01-06T18:00:00+09:00","Asia/Tokyo","18:00 JST"],"qlig":["2026-11-15","2027-01-10","","Europe/Berlin","原文 midnight CET・時刻の解釈に注意"],"qaiav":["2026-12-01","2027-01-17","2027-01-17T23:59:59+09:00","Asia/Tokyo","23:59 JST"],"qhet":["","2027-01-31","","Europe/Amsterdam","23:59・タイムゾーン記載なし"],"qmiy":["2027-01-06","2027-02-20","2027-02-20T17:00:00+09:00","Asia/Tokyo","17:00 JST"],"qkake":["","2027-01-06","2027-01-06T12:00:00+09:00","Asia/Tokyo","正午 JST"],"qact":["2027-01-07","2027-02-10","2027-02-10T18:00:00+09:00","Asia/Tokyo","18:00 JST","2027-01-07T10:00:00+09:00"],"qflem":["","2027-04-02","","America/New_York"]},...{"eva":["","2027-01-11","","Europe/London"],"evaw":["","2027-02-22","","Europe/London"],"pcahe":["","2027-01-15",""],"pcah":["","2027-03-26",""],"sys":["2026-11-16","2027-02-07","","Europe/Helsinki"],"aims":["","2027-03-12","","Europe/Oslo"],"nime":["2026-12-21","2027-01-24","2027-01-24T23:59:59-12:00"],"nimefull":["2026-12-21","2027-01-31","2027-01-31T23:59:59-12:00"],"exp":["","2027-04-05","2027-04-05T23:59:59-12:00"],"expfull":["","2027-04-20","2027-04-20T23:59:59-12:00"],"dem":["2027-01-15","2027-04-15","2027-04-15T23:59:59-12:00","Etc/GMT+12"]},av:['2026-11-14','2027-01-10',''],son:['2026-12-10','2027-01-17','2027-01-17T23:59:59+01:00'],ven:['2026-12-15','2027-01-17',''],mut:['2026-11-17','2027-01-24','2027-01-24T23:59:59-05:00'],ars:['2027-01-07','2027-03-03','2027-03-03T17:00:00+01:00']};
 const formats=unique(['Open Call','Conference','PhD','Research','Postdoc','Residency','Grant',...ACCESS.map(r=>r[0])]);
 const catalog=NODES.map(([id,name,types,place,tags,body,note,refs],i)=>({
  id,name,types:types.split('+'),place,loc:place.split(' / '),tags:tags.split(','),body,note,refs:refs.split(' '),i,
@@ -20,7 +23,12 @@ const graph=EDGES.map(([pair,label,ref])=>{
  const [a,b]=pair.split(' ').map(id=>idx[id]), suggested=ref==='~';
  return {a,b,suggested,label,ref};
 });
-const aliases={mari:'MariTomita Mari Tomita mari_tomita マリ トミタ DJ Producer',rinko:'RinkoOka Oka Rinko 岡倫子 岡 倫子 NeuroMusicLab Neuro Music Lab Keio University vocal aesthetics empirical aesthetics cognitive neuroscience of aesthetics phonaesthetics',nime:'学会 New Interfaces for Musical Expression',icm:'ICMPC ESCOM',sys:'SysMus 2027',dem:'Dementia Lab',ky:'吉田慧悟',abe:'阿部一直',dm:'真鍋大度',we:'WeSA Seoul 韓国 ソウル',ven:'Venice Biennale ヴェネツィア',mus:'Venice Biennale',lb:'LB Agency',sim:'Simple Productions',ike:'池田亮司',nobu:'ノブ',jp:'ムテック',mu:'ムテック',plus:'ソナー',son:'ソナー',cod:'codexrec',fold:'fold.ldn',outer:'outer_agency',180:'180.studios',ir:'イカーム パリ',ars:'アルスエレクトロニカ',prix:'アルスエレクトロニカ'};
+const aliases={
+ ccbt:'Civic Creative Base Tokyo Art Incubation アートインキュベーション アーティストフェロー アーティスト フェロー Artist Fellow Fellowship CCBT 原宿',
+ shikata:'Yukiko Shikata',ccKato:'Akihiro Kato',ccKomiya:'Lisa Marina Komiya',cc05:'Eri Makihara Natsumi Wada 牧原依里 和田夏実',ccYang:'Ikumi Yang',
+ stms:'Sciences et Technologies de la Musique et du Son イルカム フランス国立音響音楽研究所 博士課程 博士後期課程 Sorbonne University',
+ colmus:'ソルボンヌ大学 Collegium Musicae I&I イルカム 博士課程',ed3c:'ソルボンヌ大学 ED158 脳 認知 行動 イルカム 博士課程',
+ edite:'ソルボンヌ大学 ED130 イルカム 博士課程',mari:'MariTomita Mari Tomita mari_tomita マリ トミタ DJ Producer',rinko:'RinkoOka Oka Rinko 岡倫子 岡 倫子 NeuroMusicLab Neuro Music Lab Keio University vocal aesthetics empirical aesthetics cognitive neuroscience of aesthetics phonaesthetics',nime:'学会 New Interfaces for Musical Expression',icm:'ICMPC ESCOM',sys:'SysMus 2027',dem:'Dementia Lab',ky:'吉田慧悟',abe:'阿部一直',dm:'真鍋大度',we:'WeSA Seoul 韓国 ソウル',ven:'Venice Biennale ヴェネツィア',mus:'Venice Biennale',lb:'LB Agency',sim:'Simple Productions',ike:'池田亮司',nobu:'ノブ',jp:'ムテック',mu:'ムテック',plus:'ソナー',son:'ソナー',cod:'codexrec',fold:'fold.ldn',outer:'outer_agency',180:'180.studios',ir:'イカーム パリ',ars:'アルスエレクトロニカ',prix:'アルスエレクトロニカ'};
 const placeJP={Frankfurt:'フランクフルト',Cambridge:'ケンブリッジ',Yokohama:'横浜',Vienna:'ウィーン',Copenhagen:'コペンハーゲン',Wako:'和光',Tsu:'津市',Miyako:'宮古',Mine:'美祢',Helsinki:'ヘルシンキ',Oslo:'オスロ',Leipzig:'ライプツィヒ',London:'ロンドン',Berlin:'ベルリン',Tokyo:'東京',Paris:'パリ',Amsterdam:'アムステルダム',Barcelona:'バルセロナ',Montréal:'モントリオール',Linz:'リンツ',Venice:'ベネチア',Seoul:'ソウル'};
 const trash=personalTrash(esc,refreshVisibility),alive=trash.visible,bin=trash.button;
 let items,edges,names;
@@ -37,20 +45,17 @@ for(const e of graph){
  const pair=[e.a.id,e.b.id].sort().join(':');
  trash.register(e,'edge:'+pair,e.a.name+' — '+e.b.name,'Connection',[e.suggested?'Suggested':'Documented',e.label]);
 }
-for(const r of ACCESS)trash.register(r,'route:'+r.slice(0,4).join('|'),idx[r[1]].name+' · '+r[2],'Access',[r[0],...idx[r[1]].tags.filter(t=>t!==r[0])]);
-for(const f of FUNDS)trash.register(f,'fund:'+f.slice(0,4).join('|'),f[3]+' · '+f[2],'Funding',[f[1],...f[0].split(' ').map(k=>idx[k].name)]);
-for(const d of DATES)trash.register(d,'date:'+[d[0],d[2],d[3],d[4]].join('|'),idx[d[2]].name+' · '+d[4],'Timeline',[d[0],ptype[d[3]]]);
-// Application dates follow the corresponding call. Separate events and review reminders stay independent.
-const dateOwners=new Map();
-for(const d of DATES){
- const slot={Opens:0,Deadline:1}[d[3]];
- if(slot===undefined&&d[3]!=='Residency')continue;
- const eligible=idx[d[2]].access.filter(r=>deadlines[r[3]]&&
-  (d[3]==='Residency'?r[5]===d[6]||r[0]==='Residency':deadlines[r[3]][slot]===d[0]));
- const owners=eligible.length>1?eligible.filter(r=>r[5]===d[6]):eligible;
- if(owners.length===1)dateOwners.set(d,owners[0]);
+// A shared credit belongs to its lead programme, never to every partner.
+// External funding references have no single host and remain independent.
+const leadFund={'ars prix':'prix','ars emap':'emap','180 vf ike':'vf','uva 180':'180'};
+function fundOwner(f){
+ if(f[1]==='外部制度')return f;
+ return idx[leadFund[f[0]]||f[0].split(' ')[0]];
 }
-const dateVisible=d=>alive(d)&&(!dateOwners.has(d)||alive(dateOwners.get(d)));
+for(const r of ACCESS)trash.register(r,'route:'+r.slice(0,4).join('|'),r[2],'Access',[],idx[r[1]]);
+for(const f of FUNDS)trash.register(f,'fund:'+f.slice(0,4).join('|'),f[3]+' · '+f[2],'Funding',[f[1],...f[0].split(' ').map(k=>idx[k].name)],fundOwner(f));
+for(const d of DATES)trash.register(d,'date:'+[d[0],d[2],d[3],d[4]].join('|'),d[0]+' · '+d[4],'Timeline',[],idx[d[2]]);
+trash.ready();
 // Rebuild every derived list from the same visible records, leaving the original tags intact.
 function rebuild(){
  items=catalog.filter(alive);
@@ -59,7 +64,7 @@ function rebuild(){
  for(const n of catalog){
   n.links=[];
   n.access=ACCESS.filter(r=>r[1]===n.id&&alive(r));
-  n.dates=DATES.filter(d=>d[2]===n.id&&dateVisible(d));
+  n.dates=DATES.filter(d=>d[2]===n.id&&alive(d));
   n.funds=FUNDS.filter(f=>f[0].split(' ').includes(n.id)&&alive(f));
  }
  for(const {a,b,label,suggested,ref} of edges){
@@ -80,7 +85,7 @@ function refreshVisibility(){
  if(!panel.hidden)panel.scrollTop=scroll;
 }
 rebuild();
-const tags=unique(['Open Call','Conference','AV','Funding','PhD','Postdoc','Residency','Grant','EEG','Neuroaesthetics','Album','Demo','Mix','Booking','Techno','Installation','Sound Art','Radio','Spatial','Research',...catalog.flatMap(n=>n.tags)]);
+const tags=unique(['Open Call','Conference','AV','Funding','PhD','Postdoc','Residency','Grant','Fellowship','CCBT','IRCAM PhD','EEG','Neuroaesthetics','Album','Demo','Mix','Booking','Techno','Installation','Sound Art','Radio','Spatial','Research',...catalog.flatMap(n=>n.tags)]);
 const cities=unique(catalog.flatMap(n=>n.loc)).sort(az);
 const zero=()=>({cats:[],tags:[],and:false,q:'',city:''});
 let s={...zero(),track:'',phase:'',csort:'date',from:'ky',to:'',fund:'',fsort:'kind',view:'map',id:'',format:'Open Call',year:'All',kind:'All',sort:'name',rsort:'route',go:'',doc:true,sug:true,only:false};
@@ -199,6 +204,7 @@ function act(r,compact=false){
 // A call can be an application round, a job or an invitation to contact a lab.
 const tracks={Research:'研究員・研究補助',Postdoc:'ポスドク',PhD:'博士課程',Residency:'滞在制作',Grant:'助成金',Conference:'学会','Open Call':'作品公募'};
 const trackOf=r=>r[3]==='av'||r[1]==='emap'?'Residency':r[0];
+const matchesTrack=(r,k)=>!k||trackOf(r)===k||(k==='Grant'&&r[1]==='ccbt');
 const phases={open:'受付中・随時',soon:'受付前',watch:'相談・次回確認',closed:'終了・中止'};
 const phaseOf=r=>{
  const t=state(r);
@@ -220,16 +226,17 @@ function callMoney(r){
 }
 function callsView(nodes){
  const available=callRows(nodes);
- const list=available.filter(r=>!s.track||trackOf(r)===s.track);
+ const list=available.filter(r=>matchesTrack(r,s.track));
  const weight=r=>phaseOf(r)==='closed'?3:state(r).date?0:phaseOf(r)==='open'?1:2;
  const rank=r=>state(r).date||'z';
  list.sort((a,b)=>s.csort==='name'?az(idx[a[1]].name,idx[b[1]].name):
    weight(a)-weight(b)||rank(a).localeCompare(rank(b))||az(idx[a[1]].name,idx[b[1]].name));
  const controls='<div class="sorts"><label class="select"><select aria-label="募集の状況" id="phase"><option value="">すべての状況</option>'+Object.entries(phases).map(([k,v])=>'<option value="'+k+'" '+(s.phase===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
  '<label class="select"><select aria-label="募集の並べ替え" id="csort"><option value="date">締切順</option><option value="name" '+(s.csort==='name'?'selected':'')+'>機関名順</option></select></label></div>';
- const group='<div class="pills granttypes callKinds">'+['',...Object.keys(tracks)].map(k=>'<button data-track="'+k+'" aria-pressed="'+(s.track===k)+'">'+(k||'All')+' <small>'+available.filter(r=>!k||trackOf(r)===k).length+'</small></button>').join('')+'</div>';
+ const group='<div class="pills granttypes callKinds">'+['',...Object.keys(tracks)].map(k=>'<button data-track="'+k+'" aria-pressed="'+(s.track===k)+'">'+(k||'All')+' <small>'+available.filter(r=>matchesTrack(r,k)).length+'</small></button>').join('')+'</div>';
  const headerHTML=header('Calls',list.length,controls)+group+
- '<div class="callintro"><div>'+(s.track?tracks[s.track]+'　/　':'')+'日付は現地の締切。時刻・資格・受付状況はリンク先でご確認ください。<br>「随時」は採用決定で終了する場合があります。情報は2026年12月27日調べです。</div><button class="share">Copy link</button></div>';
+  (s.tags.includes('IRCAM PhD')?'<p class="tiny">2027年の応募日は大学の博士契約選考の日程です。IRCAM・STMSの受入課題は各制度の課題公開時に確認してください。</p>':'')+
+ '<div class="callintro"><div>'+(s.track?tracks[s.track]+'　/　':'')+'日付は現地の締切。時刻・資格・受付状況はリンク先でご確認ください。<br>「随時」は採用決定で終了する場合があります。最終更新 2026年12月30日。</div><button class="share">Copy link</button></div>';
  if(!list.length)return headerHTML+'<div class="nothing">条件に合う募集がありません。<button data-reset>絞り込みを解除 ↺</button></div>';
  return headerHTML+'<section class="callList">'+list.map(r=>{
   const [type,id,title,k,desc,ref,qual]=r, n=idx[id],t=state(r),d=deadlines[k],track=trackOf(r),amount=callMoney(r);
@@ -245,6 +252,16 @@ function callsView(nodes){
  }).join('')+'</section>';
 }
 
+// Cross-links keep the fund, dates and application routes for each programme together.
+function relatedProgramme(n,offer=false){
+ const topic=n.id==='ir'||n.tags.includes('IRCAM PhD')?'IRCAM PhD':n.tags.includes('CCBT')?'CCBT':'';
+ if(!topic)return '';
+ const jump=(view,label)=>'<button data-topic="'+topic+'" data-section="'+view+'">'+label+' →</button>';
+ const center=topic==='CCBT'?'ccbt':'stms';
+ return '<div class="pills">'+(offer?'':jump('calls',topic==='CCBT'?'フェロー公募':'IRCAM PhD'))+
+  jump('timeline','日程')+jump('funding','資金')+
+  (alive(idx[center])?'<button data-pivot="'+center+'">'+(center==='ccbt'?'フェロー・審査員':'研究者')+' →</button>':'')+'</div>';
+}
 function callPopup(n,r){
  const [,id,title,k,desc,ref,qual,,extra=[]]=r, amount=callMoney(r),t=state(r),d=deadlines[k];
  return '<div class="topLine"><button data-id="'+id+'">団体・関連情報 →</button><button class="share">Copy link</button><button class="close" aria-label="詳細を閉じる">×</button></div>'+
@@ -252,11 +269,11 @@ function callPopup(n,r){
  '<h2 tabindex="-1">'+esc(n.name)+'</h2><div class="offerName">'+esc(title)+'</div>'+
  '<div class="deadline">'+esc(t.date?t.date.replaceAll("-",".")+"　"+t.label:t.label)+(d?.[4]?'<small>'+esc(d[4])+'</small>':'')+
  (d?.[0]&&phaseOf(r)==='soon'?'<small>'+d[0].replaceAll('-','.')+' 受付開始</small>':'')+'</div>'+
- '<div class="dlinks">'+ext(ref,'公式情報・応募先')+extra.map(k=>ext(k)).join('')+'</div>'+
+ '<div class="dlinks">'+ext(ref,id==='stms'?'IRCAM 求人一覧':id==='ccbt'?'公式プログラム':'公式情報・応募先')+extra.map(k=>ext(k)).join('')+'</div>'+
  (amount?'<h3>支援内容・待遇</h3><p>'+esc(amount)+'</p>':'')+
  (qual?'<h3>応募条件</h3><p>'+esc(qual)+'</p>':'')+
  '<h3>提出方法・注意点</h3><p>'+esc(desc)+'</p>'+
- '<div class="pills"><button data-id="'+id+'">関連情報・出典 →</button>'+(locations(n).length?'<button data-geo="'+id+'">Map ◎</button>':'')+'</div>';
+ relatedProgramme(n,true)+'<div class="pills"><button data-id="'+id+'">関連情報・出典 →</button>'+(locations(n).length?'<button data-geo="'+id+'">Map ◎</button>':'')+'</div>';
 }
 
 let flowObserver;
@@ -275,13 +292,13 @@ function drawFlow(){
 function accessView(nodes){
  const ids=new Set(nodes.map(n=>n.id));
  const rows=ACCESS.filter(r=>alive(r)&&ids.has(r[1])&&(!s.go||state(r).active));
- const matches=(r,f)=>r[0]===f||(f==='Residency'&&trackOf(r)==='Residency');
+ const matches=(r,f)=>r[0]===f||matchesTrack(r,f);
  const count=f=>rows.filter(r=>matches(r,f)).length;
  let chosen=rows.filter(r=>matches(r,s.format));
  if(s.rsort==='name')chosen.sort((a,b)=>az(idx[a[1]].name,idx[b[1]].name));
  if(s.rsort==='deadline')chosen.sort((a,b)=>(state(a).date||'z').localeCompare(state(b).date||'z'));
  const left=formats.map(f=>'<button data-format="'+f+'" aria-pressed="'+(s.format===f)+'">'+f+' <small>'+count(f)+'</small></button>').join('');
- const right=chosen.map((r,i)=>'<button data-jump="'+i+'"><span class="name">'+esc(idx[r[1]].name)+({qjunt:' · 解析',qjpsych:' · 計測',qpear:' · 知覚',unfixed:' · 制作',av:' · Avatar',eva:' · Main',evaw:' · Workshop',nime:' · 登録',nimefull:' · 本提出',pcahe:' · Early',pcah:' · Final',exp:' · 登録',expfull:' · 本提出'}[r[3]]||(r[1]==='jsps'?' · '+(r[2].endsWith('PD')?'PD':'DC'):r[1]==='nts'?(r[3]==='watch'?' · Mix':' · Show'):''))+'</span>'+badge(r)+'</button>').join('');
+ const right=chosen.map((r,i)=>'<button data-jump="'+i+'"><span class="name">'+esc(idx[r[1]].name)+({qjunt:' · 解析',qjpsych:' · 計測',qpear:' · 知覚',unfixed:' · 制作',av:' · Avatar',eva:' · Main',evaw:' · Workshop',nime:' · 登録',nimefull:' · 本提出',pcahe:' · Early',pcah:' · Final',exp:' · 登録',expfull:' · 本提出'}[r[3]]||(r[1]==='stms'?(r[3]==='closed'?' · PostGenAI':' · 求人') :r[1]==='jsps'?' · '+(r[2].endsWith('PD')?'PD':'DC'):r[1]==='nts'?(r[3]==='watch'?' · Mix':' · Show'):''))+'</span>'+badge(r)+'</button>').join('');
  return header('Access',rows.length,'<div class="sorts"><label class="select"><select id="scope" aria-label="受付種別"><option value="">すべての窓口</option><option value="active" '+(s.go?'selected':'')+'>受付・提出先のみ</option></select></label><label class="select"><select id="rsort" aria-label="窓口の並べ替え"><option value="route">掲載順</option><option value="deadline" '+(s.rsort==='deadline'?'selected':'')+'>締切順</option><option value="name" '+(s.rsort==='name'?'selected':'')+'>名前順</option></select></label></div>')+
  '<p class="tiny">目的を選び、線か接続先の名前を押すと要項が開きます。日付は各募集の基準日です。 <button class="callJump" data-view="calls">締切・支援額を比較　Calls →</button></p>'+
  '<div class="routeDiagram"><svg aria-hidden="true"></svg><div class="origins">'+left+'</div><div class="dest">'+(right||'<span class="tiny">別の目的を選択</span>')+'</div></div>'+
@@ -291,7 +308,7 @@ function day(d){
  return d[0].replaceAll('-','.')+(d[1]?' – '+d[1].slice(5).replace('-','.'):'');
 }
 function timelineView(nodes){
- const ids=new Set(nodes.map(n=>n.id)),dates=DATES.filter(d=>dateVisible(d)&&ids.has(d[2])&&(s.year==='All'||d[0].startsWith(s.year))&&(s.kind==='All'||s.kind===d[3]));
+ const ids=new Set(nodes.map(n=>n.id)),dates=DATES.filter(d=>alive(d)&&ids.has(d[2])&&(s.year==='All'||d[0].startsWith(s.year))&&(s.kind==='All'||s.kind===d[3]));
  let h=header('Timeline',dates.length,'<div class="pills">'+['All','2026','2027','2028'].map(y=>'<button data-year="'+y+'" aria-pressed="'+(s.year===y)+'">'+y+'</button>').join('')+'</div>')+
  '<div class="pathTools"><label class="select"><select id="kind" aria-label="日程の種類"><option value="All">All dates</option>'+Object.entries(ptype).map(([k,v])=>'<option '+(s.kind===k?'selected':'')+' value="'+k+'">'+k+' · '+v+'</option>').join('')+'</select></label><div>Local time</div></div>'+
  '<div class="timekey"><span>●　公式日程</span><span>○　確認の目安・未発表</span></div>';
@@ -416,6 +433,10 @@ function openPair(e,anchor){
 }
 function relationship(a,b,e){
  const contexts={
+ 'stms colmus':'演奏時の知覚・運動制御と身体感覚を扱う2026年度の研究で、STMSのFrédéric Bevilacquaが共同指導に入った。博士登録先はED3C。2027年度の受入研究室は3月19日の採択課題で確認する。',
+ 'stms ed3c':'Armand SchwarzはED3Cに在籍し、STMSで補聴時の聴覚的注意や時間処理を研究した。Patrick SusiniとEmmanuel Ponsotが指導した。2027年度の課題は4月1日に公開予定。',
+ 'stms edite':'Maximino Linaresはソルボンヌ大学EDITEに在籍し、STMSでニューラルネットによる楽器音合成を研究した。博士契約にはSCAIが資金を提供した。',
+ 'ccbt shikata':'2026年度は公募の選考後、メンターが企画の具体化を支援する。年度全体の担当として公表されており、特定の作家との個別の担当関係は示していない。',
  'mari rinko':'2026年、東京・代官山のFILで開かれた《Dot Area》の制作支援を担当。IRCAM Forumの展示記録には、2人の名前が同じ制作クレジットに並ぶ。',
  'ky rinko':'《liberated frequencies》は脳波の変化に応じて音が変わる作品。IRCAM Forumの記録では吉田慧悟と岡倫子を共同作家として掲載し、《Dot Area》全体では岡の制作支援も記している。',
  'ky mari':'Mari Tomitaは吉田慧悟による《Dot Area》に制作支援として参加。IRCAM Forumの展示記録から、会場のFILやほかの制作メンバーもたどれる。',
@@ -505,7 +526,7 @@ function detail(n){
  return '<div class="topLine"><button id="focusNode">'+(s.view==='map'?(s.mode==='globe'?'Network ◎':'Map ◎'):'View on map →')+'</button><button class="share">Copy link</button><button class="close" aria-label="詳細を閉じる">×</button></div>'+
  '<h2 tabindex="-1">'+esc(n.name)+'</h2><div class="meta">'+n.types.join(' + ')+'　/　'+esc(n.place)+'</div>'+
  '<div class="taglist">'+n.tags.map(t=>tag(t,s.tags.includes(t))).join('')+'</div>'+
- '<p>'+esc(n.body)+'</p><div class="dlinks">'+sources+'</div>'+geography(n)+
+ '<p>'+esc(n.body)+'</p>'+relatedProgramme(n)+'<div class="dlinks">'+sources+'</div>'+geography(n)+
  '<h3>Connections &nbsp; '+n.degree+'<button data-pivot="'+n.id+'">People　ここからたどる →</button></h3>'+doc+
  '<h3>'+({rinko:'Background',mari:'Activity'}[n.id]||'Access')+' '+(n.access.length?'<button data-goto="access">窓口一覧 →</button>':'')+'</h3><p>'+esc(n.note)+'</p>'+
  n.access.map(r=>act(r,true)).join('')+
@@ -618,6 +639,10 @@ document.addEventListener('click',async ev=>{
    Object.assign(s,zero(),{view:'people',from,to,id:'',only:false});mobile(false);render();
  }else if(d.fund!==undefined){s.fund=d.fund;s.id='';render()}
  else if(el.id==='swap'&&s.to){[s.from,s.to]=[s.to,s.from];s.id='';render()}
+ else if(d.topic){
+   Object.assign(s,zero(),{tags:[d.topic],view:d.section,track:d.topic==='IRCAM PhD'?'PhD':'',phase:'',go:'',fund:'',kind:'All',year:'All',format:d.topic==='IRCAM PhD'?'PhD':'Open Call',only:false,id:'',pin:'',arc:''});
+   mobile(false);render();
+ }
  else if(d.goto){
    const n=idx[s.id];Object.assign(s,zero(),{view:d.goto,q:n.name,fund:'',format:n.access[0]?.[0]||formats[0],kind:'All',year:'All',go:'',id:'',only:false});render();
  }else if(el.classList.contains('share')){

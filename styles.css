@@ -703,6 +703,10 @@ button.bin:hover,button.bin:focus-visible{color:#fff;background:#1b1b1b}
 #trashList{margin-top:20px}
 .trashRow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .trashRow h4{font-size:19px;line-height:1.42;margin:4px 0 8px;font-weight:400}
+.trashDetails{font-size:13px;line-height:1.75;color:#bdbdbd;margin:4px 0 10px}
+.trashDetails summary{cursor:pointer;padding:3px 0}
+.trashDetails summary:hover,.trashDetails[open] summary{color:white}
+.trashDetails div{margin:4px 0 4px 6px;padding-left:12px;border-left:1px solid #444}
 .oldTags{display:flex;flex-wrap:wrap;gap:4px;color:#bbb}
 .oldTags span{padding:3px 6px;border:1px solid #333;font-size:11px}
 .trashActions,#eraseWindow form{display:flex;align-items:center;gap:17px;white-space:nowrap}
